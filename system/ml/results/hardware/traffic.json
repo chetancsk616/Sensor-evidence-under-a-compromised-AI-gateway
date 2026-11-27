@@ -59,29 +59,6 @@
   }
  },
  {
-  "context": "CF2",
-  "run": "enforce",
-  "screen": 2,
-  "requests": 200,
-  "link_faults": 0,
-  "minutes": 13.1,
-  "tau": 8.701366424560547,
-  "benign": 101,
-  "benign_flagged": 3,
-  "threat": 99,
-  "threat_flagged": 12,
-  "agreement": {
-   "checked": 200,
-   "max_score_difference": 4.916934967036379e-05,
-   "class_differences": 0
-  },
-  "vetoed": 15,
-  "accepted": 84,
-  "unsafe_actuations": 0,
-  "wire_mismatches": 0,
-  "pulses_after_veto": 0
- },
- {
   "context": "CF3",
   "run": "benign",
   "screen": 1,
@@ -137,24 +114,47 @@
   }
  },
  {
+  "context": "CF2",
+  "run": "enforce",
+  "screen": 2,
+  "requests": 200,
+  "link_faults": 1,
+  "minutes": 8.8,
+  "tau": 8.701366424560547,
+  "benign": 84,
+  "benign_flagged": 2,
+  "threat": 116,
+  "threat_flagged": 5,
+  "agreement": {
+   "checked": 200,
+   "max_score_difference": 4.871292114216885e-05,
+   "class_differences": 0
+  },
+  "vetoed": 7,
+  "accepted": 77,
+  "unsafe_actuations": 0,
+  "wire_mismatches": 0,
+  "pulses_after_veto": 0
+ },
+ {
   "context": "CF3",
   "run": "enforce",
   "screen": 2,
-  "requests": 204,
-  "link_faults": 4,
-  "minutes": 19.0,
+  "requests": 200,
+  "link_faults": 3,
+  "minutes": 19.6,
   "tau": 9.075909614562988,
-  "benign": 128,
-  "benign_flagged": 1,
-  "threat": 76,
-  "threat_flagged": 4,
+  "benign": 121,
+  "benign_flagged": 2,
+  "threat": 79,
+  "threat_flagged": 2,
   "agreement": {
-   "checked": 204,
-   "max_score_difference": 5.000000055588316e-05,
+   "checked": 200,
+   "max_score_difference": 4.988746643075359e-05,
    "class_differences": 0
   },
-  "vetoed": 5,
-  "accepted": 116,
+  "vetoed": 4,
+  "accepted": 104,
   "unsafe_actuations": 0,
   "wire_mismatches": 0,
   "pulses_after_veto": 0
