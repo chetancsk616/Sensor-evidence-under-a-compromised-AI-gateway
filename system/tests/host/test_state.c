@@ -1,0 +1,61 @@
+#include "check.h"
+#include "state.h"
+
+static void crc_known(void)
+{
+    CHECK_EQ(state_crc32((const uint8_t *)"123456789", 9), 0xcbf43926u); /* CRC-32 check value */
+}
+
+static void round_trip(void)
+{
+    const state_record_t in = { UINT64_MAX - 5, (9ull << 32) | 77, 200, STATE_PENDING };
+    uint8_t b[STATE_BLOB_LEN];
+    state_record_t out;
+    state_encode(&in, b);
+    CHECK(state_decode(b, sizeof(b), &out));
+    CHECK(out.cmd_ctr == in.cmd_ctr && out.ev_ctr == in.ev_ctr);
+    CHECK_EQ(out.pulse_ms, 200);
+    CHECK_EQ(out.phase, STATE_PENDING);
+}
+
+static void every_bit_flip_detected(void)
+{
+    const state_record_t in = { 1234, 5678, 50, STATE_DONE };
+    uint8_t b[STATE_BLOB_LEN];
+    state_record_t out;
+    state_encode(&in, b);
+    for (int i = 0; i < STATE_BLOB_LEN * 8; i++) {
+        b[i / 8] ^= (uint8_t)(1u << (i % 8));
+        CHECK(!state_decode(b, sizeof(b), &out));
+        b[i / 8] ^= (uint8_t)(1u << (i % 8));
+    }
+}
+
+static void bad_length_and_content(void)
+{
+    const state_record_t in = { 1, 2, 3, STATE_DONE };
+    uint8_t b[STATE_BLOB_LEN + 1] = { 0 };
+    state_record_t out;
+    state_encode(&in, b);
+    for (size_t n = 0; n < STATE_BLOB_LEN; n++) {
+        CHECK(!state_decode(b, n, &out));
+    }
+    CHECK(!state_decode(b, STATE_BLOB_LEN + 1, &out));
+    state_record_t bad = in;
+    bad.phase = 4; /* valid checksum, impossible phase */
+    state_encode(&bad, b);
+    CHECK(!state_decode(b, STATE_BLOB_LEN, &out));
+    memset(b, 0xff, sizeof(b)); /* erased flash */
+    CHECK(!state_decode(b, STATE_BLOB_LEN, &out));
+    memset(b, 0, sizeof(b));
+    CHECK(!state_decode(b, STATE_BLOB_LEN, &out));
+}
+
+int main(void)
+{
+    RUN(crc_known);
+    RUN(round_trip);
+    RUN(every_bit_flip_detected);
+    RUN(bad_length_and_content);
+    return check_report("state");
+}

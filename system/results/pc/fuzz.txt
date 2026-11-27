@@ -1,0 +1,8 @@
+FUZZ,mutated_requests,1185335,answered_with_decision,996375,identical_skipped,11969,random_lines,493073
+FUZZ,recombined_authentic_parts,A,F0,generated,678,accepted,17
+FUZZ,recombined_authentic_parts,A,F1,generated,643,accepted,19
+FUZZ,recombined_authentic_parts,A,F2,generated,679,accepted,15
+FUZZ,recombined_authentic_parts,A,F3,generated,692,accepted,20
+FUZZ,recombined_authentic_parts,C,F0,generated,2,accepted,2
+FUZZ,recombined_authentic_parts,C,F2,generated,2,accepted,2
+RESULT,fuzz,12,2370710,0

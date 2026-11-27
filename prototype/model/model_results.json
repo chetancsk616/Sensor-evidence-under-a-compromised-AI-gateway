@@ -1,0 +1,559 @@
+{
+ "bounds": {
+  "commands": 2,
+  "evidence": 2,
+  "challenges": 2,
+  "resets": 2
+ },
+ "results": [
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "before",
+   "states": 330,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "after",
+   "states": 288,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "before",
+   "states": 270,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "reset",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "after",
+   "states": 268,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "before",
+   "states": 110,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "after",
+   "states": 224,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "before",
+   "states": 582,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "after",
+   "states": 582,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "before",
+   "states": 204,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "after",
+   "states": 183,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with own sensor; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "before",
+   "states": 188,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "reset",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "after",
+   "states": 187,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with own sensor; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "before",
+   "states": 84,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "reset"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "after",
+   "states": 158,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with own sensor; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "before",
+   "states": 522,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with own sensor; accepted",
+     "commit counter/challenge",
+     "reset"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "after",
+   "states": 522,
+   "violations": {}
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "before",
+   "states": 3210,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "after",
+   "states": 2688,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "before",
+   "states": 1494,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "after",
+   "states": 1460,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "before",
+   "states": 482,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "after",
+   "states": 1332,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate",
+     "reset",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "before",
+   "states": 6358,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "reset"
+    ],
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "commit counter/challenge",
+     "actuate"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "after",
+   "states": 6358,
+   "violations": {
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; accepted",
+     "actuate"
+    ]
+   }
+  }
+ ]
+}

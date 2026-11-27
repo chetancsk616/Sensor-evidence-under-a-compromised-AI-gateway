@@ -1,0 +1,1022 @@
+{
+ "bounds": {
+  "commands": 2,
+  "evidence": 2,
+  "challenges": 2,
+  "resets": 2
+ },
+ "results": [
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "before",
+   "journal": 0,
+   "states": 78,
+   "transitions": 1204,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "after",
+   "journal": 0,
+   "states": 78,
+   "transitions": 1204,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "before",
+   "journal": 0,
+   "states": 106,
+   "transitions": 808,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 5"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 8; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "after",
+   "journal": 0,
+   "states": 106,
+   "transitions": 808,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "before",
+   "journal": 0,
+   "states": 58,
+   "transitions": 474,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "after",
+   "journal": 0,
+   "states": 92,
+   "transitions": 748,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "before",
+   "journal": 0,
+   "states": 462,
+   "transitions": 2782,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 5"
+    ],
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "after",
+   "journal": 0,
+   "states": 462,
+   "transitions": 2782,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "before",
+   "journal": 0,
+   "states": 78,
+   "transitions": 868,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "after",
+   "journal": 0,
+   "states": 78,
+   "transitions": 868,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "before",
+   "journal": 0,
+   "states": 106,
+   "transitions": 664,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 5"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 8; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "after",
+   "journal": 0,
+   "states": 106,
+   "transitions": 664,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "before",
+   "journal": 0,
+   "states": 58,
+   "transitions": 384,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "after",
+   "journal": 0,
+   "states": 92,
+   "transitions": 598,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "before",
+   "journal": 0,
+   "states": 462,
+   "transitions": 2622,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 5"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "after",
+   "journal": 0,
+   "states": 462,
+   "transitions": 2622,
+   "violations": {}
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "before",
+   "journal": 0,
+   "states": 558,
+   "transitions": 13180,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "after",
+   "journal": 0,
+   "states": 558,
+   "transitions": 13180,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "before",
+   "journal": 0,
+   "states": 618,
+   "transitions": 5494,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 5"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 8; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 8; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "after",
+   "journal": 0,
+   "states": 618,
+   "transitions": 5494,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "before",
+   "journal": 0,
+   "states": 286,
+   "transitions": 2734,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6"
+    ],
+    "no_unreported_loss": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "after",
+   "journal": 0,
+   "states": 580,
+   "transitions": 5432,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "before",
+   "journal": 0,
+   "states": 5566,
+   "transitions": 43956,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 5"
+    ],
+    "no_unreported_loss": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 5"
+    ],
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "after",
+   "journal": 0,
+   "states": 5566,
+   "transitions": 43956,
+   "violations": {
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "before",
+   "journal": 1,
+   "states": 186,
+   "transitions": 3184,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 0,
+   "order": "after",
+   "journal": 1,
+   "states": 178,
+   "transitions": 2944,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "before",
+   "journal": 1,
+   "states": 162,
+   "transitions": 1428,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 10; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 1,
+   "order": "after",
+   "journal": 1,
+   "states": 168,
+   "transitions": 1446,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "before",
+   "journal": 1,
+   "states": 74,
+   "transitions": 568,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6"
+    ],
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 2,
+   "order": "after",
+   "journal": 1,
+   "states": 120,
+   "transitions": 878,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6; actuates",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "before",
+   "journal": 1,
+   "states": 678,
+   "transitions": 3918,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway, reset at point 6"
+    ],
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "A",
+   "fresh": 3,
+   "order": "after",
+   "journal": 1,
+   "states": 682,
+   "transitions": 3930,
+   "violations": {
+    "current_state": [
+     "physical value changes",
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with value claimed high by gateway; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "before",
+   "journal": 1,
+   "states": 186,
+   "transitions": 2214,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 0,
+   "order": "after",
+   "journal": 1,
+   "states": 178,
+   "transitions": 2054,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "before",
+   "journal": 1,
+   "states": 162,
+   "transitions": 1108,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 10; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 1,
+   "order": "after",
+   "journal": 1,
+   "states": 168,
+   "transitions": 1126,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "before",
+   "journal": 1,
+   "states": 74,
+   "transitions": 468,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 2,
+   "order": "after",
+   "journal": 1,
+   "states": 120,
+   "transitions": 718,
+   "violations": {
+    "once_command": [
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6; actuates",
+     "deliver command 1 with own sensor; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "before",
+   "journal": 1,
+   "states": 678,
+   "transitions": 3698,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "deliver command 1 with own sensor, reset at point 6"
+    ]
+   }
+  },
+  {
+   "arch": "B",
+   "fresh": 3,
+   "order": "after",
+   "journal": 1,
+   "states": 682,
+   "transitions": 3710,
+   "violations": {}
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "before",
+   "journal": 1,
+   "states": 1814,
+   "transitions": 52120,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 0,
+   "order": "after",
+   "journal": 1,
+   "states": 1574,
+   "transitions": 44038,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "before",
+   "journal": 1,
+   "states": 902,
+   "transitions": 9340,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 10; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 10; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 1,
+   "order": "after",
+   "journal": 1,
+   "states": 912,
+   "transitions": 9380,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "before",
+   "journal": 1,
+   "states": 350,
+   "transitions": 3198,
+   "violations": {
+    "no_lost_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6"
+    ],
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 2,
+   "order": "after",
+   "journal": 1,
+   "states": 720,
+   "transitions": 6254,
+   "violations": {
+    "current_state": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_command": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ],
+    "once_evidence": [
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6; actuates",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "before",
+   "journal": 1,
+   "states": 7046,
+   "transitions": 55152,
+   "violations": {
+    "no_lost_command": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "deliver command 1 with evidence 1, reset at point 6"
+    ],
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  },
+  {
+   "arch": "C",
+   "fresh": 3,
+   "order": "after",
+   "journal": 1,
+   "states": 7050,
+   "transitions": 55172,
+   "violations": {
+    "current_state": [
+     "gateway requests a challenge",
+     "operator issues a command",
+     "sensor signs evidence (high)",
+     "physical value changes",
+     "deliver command 1 with evidence 1; actuates"
+    ]
+   }
+  }
+ ],
+ "model_comparison": {
+  "compared": 80,
+  "differences": []
+ }
+}

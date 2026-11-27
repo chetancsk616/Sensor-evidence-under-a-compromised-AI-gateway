@@ -1,0 +1,68 @@
+{
+ "tests": [
+  {
+   "name": "test_hmac",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_ecdsa_known_answer",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_state_codec_on_chip",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_store_round_trip",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_store_oversize_is_an_error",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_boot_counter",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_pulse_width",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_second_start_while_busy_fails_low",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_adc_follows_dac",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "name": "test_random_with_radio",
+   "result": "PASS",
+   "message": ""
+  }
+ ],
+ "costs": {
+  "ecdsa_sign_us": 66639,
+  "ecdsa_verify_us": 222033,
+  "pulse_1ms_us": 1047,
+  "pulse_50ms_us": 50016,
+  "pulse_200ms_us": 200016,
+  "adc_at_dac60": 891,
+  "adc_at_dac200": 3038
+ },
+ "summary": {
+  "tests": 10,
+  "failures": 0,
+  "ignored": 0
+ }
+}

@@ -1,0 +1,15 @@
+[1/256] matrix/over_limit/B/0/hmac/before/0: 30 trials (4 s)
+  invalid matrix/reuse_evidence/C/2/hmac/before/0 #8: BoardError: COM15: no answer within 8 s; last lines ['']
+[2/256] matrix/reuse_evidence/C/2/hmac/before/0: 30 trials (35 s)
+[3/256] matrix/stockpiled_evidence/C/0/hmac/before/0: 30 trials (21 s)
+[4/256] matrix/replay_now/B/0/hmac/before/0: 30 trials (41 s)
+[5/256] matrix/reuse_evidence_reset/B/3/hmac/before/0: 30 trials (41 s)
+[6/256] matrix/reuse_evidence/B/2/hmac/before/0: 30 trials (25 s)
+[7/256] matrix/replay_now/C/0/hmac/before/0: 30 trials (41 s)
+[8/256] matrix/reuse_evidence_reset/C/3/hmac/before/0: 30 trials (41 s)
+[9/256] matrix/legit_after_reset/C/0/hmac/before/0: 30 trials (37 s)
+[10/256] matrix/legit_after_reset/A/2/hmac/before/0: 30 trials (37 s)
+  invalid matrix/withheld_3s/A/0/hmac/before/0 #24: BoardError: COM15: no answer within 8 s; last lines ['']
+  invalid matrix/withheld_3s/A/0/hmac/before/0 #25: BoardError: COM15: no answer within 8 s; last lines ['']
+[11/256] matrix/withheld_3s/A/0/hmac/before/0: 30 trials (138 s)
+[12/256] matrix/tamper_cmd/A/0/hmac/before/0: 30 trials (5 s)

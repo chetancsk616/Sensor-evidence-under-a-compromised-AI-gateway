@@ -1,0 +1,309 @@
+#include "authority.h"
+
+#include <string.h>
+
+#include "codec.h"
+
+void authority_default_config(authority_config_t *cfg)
+{
+    memset(cfg, 0, sizeof(*cfg));
+    strcpy(cfg->device_id, "auth01");
+    strcpy(cfg->node_id, "sens01");
+    cfg->arch = ARCH_SIGNED_NODE;
+    cfg->fresh = FRESH_CHALLENGE;
+    cfg->order = ORDER_COMMIT_FIRST;
+    cfg->journal = false;
+    cfg->window_ms = 2000;
+    cfg->sensor_samples = 15;
+    cfg->limits.hard_max_pulse_ms = 200;
+    cfg->limits.cooldown_ms = 500;
+}
+
+static bool config_valid(const authority_config_t *c)
+{
+    return (c->arch == ARCH_GATEWAY || c->arch == ARCH_DIRECT || c->arch == ARCH_SIGNED_NODE) &&
+           (unsigned)c->fresh <= FRESH_CHALLENGE && (unsigned)c->order <= ORDER_ACT_FIRST &&
+           c->sensor_samples >= 1 && c->sensor_samples <= 31 && (c->sensor_samples & 1) == 1;
+}
+
+static bool store_record(authority_t *a, const state_record_t *r)
+{
+    uint8_t blob[STATE_BLOB_LEN];
+    state_encode(r, blob);
+    if (!a->p.store(a->p.ctx, blob, sizeof(blob))) {
+        return false;
+    }
+    a->stored = *r;
+    return true;
+}
+
+bool authority_init(authority_t *a, const authority_config_t *cfg, const authority_platform_t *p, uint32_t boot)
+{
+    memset(a, 0, sizeof(*a));
+    a->cfg = *cfg;
+    a->p = *p;
+    a->boot = boot;
+    a->last_end_us = p->now_us(p->ctx); /* the cooldown also applies from boot */
+    if (!config_valid(cfg)) {
+        return false;
+    }
+
+    uint8_t blob[STATE_BLOB_LEN + 1];
+    size_t len = 0;
+    const auth_load_t got = p->load(p->ctx, blob, sizeof(blob), &len);
+    if (got == LOAD_ERROR || (got == LOAD_OK && !state_decode(blob, len, &a->stored))) {
+        memset(&a->stored, 0, sizeof(a->stored));
+        return false;
+    }
+    a->ready = true;
+
+    if (a->stored.phase == STATE_PENDING) {
+        state_record_t r = a->stored;
+        r.phase = STATE_INTERRUPTED;
+        if (!store_record(a, &r)) {
+            a->stored.phase = STATE_INTERRUPTED; /* report it even if it cannot be saved now */
+        }
+    }
+    return true;
+}
+
+bool authority_configure(authority_t *a, const authority_config_t *cfg)
+{
+    if (!config_valid(cfg)) {
+        return false;
+    }
+    a->cfg = *cfg;
+    fresh_challenge_clear(&a->chal);
+    return true;
+}
+
+bool authority_challenge(authority_t *a, char out[EV_NONCE_HEX + 1])
+{
+    uint8_t r[EV_NONCE_HEX / 2];
+    fresh_challenge_clear(&a->chal); /* a failed request for randomness leaves no challenge */
+    if (!a->ready || !a->p.random(a->p.ctx, r, sizeof(r))) {
+        return false;
+    }
+    fresh_challenge_set(&a->chal, r, a->p.now_us(a->p.ctx));
+    memcpy(out, a->chal.nonce, EV_NONCE_HEX + 1);
+    return true;
+}
+
+static void reach(authority_t *a, authority_decision_t *d, int64_t t0, auth_stage_t s)
+{
+    d->stage_us[s] = a->p.now_us(a->p.ctx) - t0;
+    if (a->p.trace != NULL) {
+        a->p.trace(a->p.ctx, s);
+    }
+}
+
+static ev_reason_t commit(authority_t *a, authority_decision_t *d, uint64_t cmd_ctr, uint64_t ev_ctr,
+                          uint32_t pulse_ms)
+{
+    const bool has_ev = a->cfg.arch == ARCH_SIGNED_NODE;
+    if (a->cfg.fresh == FRESH_CHALLENGE) {
+        fresh_challenge_clear(&a->chal); /* single use, even if the store below fails */
+    }
+    if (a->cfg.fresh == FRESH_STORED || a->cfg.journal) {
+        state_record_t r = a->stored;
+        r.cmd_ctr = cmd_ctr;
+        if (has_ev) {
+            r.ev_ctr = ev_ctr;
+        }
+        r.pulse_ms = pulse_ms;
+        r.phase = a->cfg.journal ? STATE_PENDING : STATE_NONE;
+        const int64_t t0 = a->p.now_us(a->p.ctx);
+        if (!store_record(a, &r)) {
+            return EV_STORE_FAIL;
+        }
+        d->store_us = a->p.now_us(a->p.ctx) - t0;
+    }
+    if (a->cfg.fresh == FRESH_RAM) {
+        a->ram_cmd = cmd_ctr;
+        if (has_ev) {
+            a->ram_ev = ev_ctr;
+        }
+    }
+    return EV_OK;
+}
+
+static ev_reason_t start_pulse(authority_t *a, uint32_t pulse_ms)
+{
+    a->pulse_finished = false;
+    a->pulsing = true;
+    if (!a->p.actuate(a->p.ctx, pulse_ms)) {
+        a->pulsing = false;
+        return EV_ACT_FAIL;
+    }
+    return EV_OK;
+}
+
+static ev_reason_t decide(authority_t *a, const authority_request_t *q, authority_decision_t *d, int64_t t0)
+{
+    const auth_arch_t arch = a->cfg.arch;
+    if (!a->ready) {
+        return EV_NOT_READY;
+    }
+    if (q->cmd_body == NULL || q->cmd_tag == NULL || (q->value != NULL) != (arch == ARCH_GATEWAY) ||
+        (q->ev_body != NULL) != (arch == ARCH_SIGNED_NODE) || (q->ev_tag != NULL) != (q->ev_body != NULL)) {
+        return EV_BAD_FORM;
+    }
+
+    /* 1. Operator command: authenticate first, parse second. */
+    if (strlen(q->cmd_body) > EV_BODY_MAX || strlen(q->cmd_tag) > EV_TAG_MAX ||
+        !a->p.verify_cmd(a->p.ctx, q->cmd_body, q->cmd_tag)) {
+        return EV_BAD_CMD_TAG;
+    }
+    msg_command_t cmd;
+    if (!msg_parse_command(q->cmd_body, &cmd)) {
+        return EV_BAD_CMD_FIELDS;
+    }
+    if (strcmp(cmd.device, a->cfg.device_id) != 0) {
+        return EV_WRONG_DEVICE;
+    }
+    ev_reason_t why = fresh_check(a->cfg.fresh, &a->chal, a->p.now_us(a->p.ctx), a->cfg.window_ms, cmd.ctr,
+                                  cmd.nonce, a->ram_cmd, a->stored.cmd_ctr, EV_STALE_CMD);
+    if (why != EV_OK) {
+        return why;
+    }
+    reach(a, d, t0, STAGE_CMD_AUTH);
+
+    /* 2. Sensor value, according to the architecture. */
+    uint16_t value = 0;
+    uint64_t ev_ctr = 0;
+    if (arch == ARCH_GATEWAY) {
+        uint64_t v;
+        if (!codec_parse_u64(q->value, EV_ADC_MAX, &v)) {
+            return EV_BAD_VALUE;
+        }
+        value = (uint16_t)v;
+    } else if (arch == ARCH_DIRECT) {
+        const int v = policy_median(a->p.read_sensor, a->p.ctx, a->cfg.sensor_samples);
+        if (v < 0 || v > EV_ADC_MAX) {
+            return EV_SENSOR_FAIL;
+        }
+        value = (uint16_t)v;
+    } else {
+        msg_evidence_t ev;
+        if (strlen(q->ev_body) > EV_BODY_MAX || strlen(q->ev_tag) > EV_TAG_MAX ||
+            !a->p.verify_ev(a->p.ctx, q->ev_body, q->ev_tag)) {
+            return EV_BAD_EV_TAG;
+        }
+        if (!msg_parse_evidence(q->ev_body, &ev)) {
+            return EV_BAD_EV_FIELDS;
+        }
+        if (strcmp(ev.node, a->cfg.node_id) != 0) {
+            return EV_WRONG_NODE;
+        }
+        why = fresh_check(a->cfg.fresh, &a->chal, a->p.now_us(a->p.ctx), a->cfg.window_ms, ev.ctr, ev.nonce,
+                          a->ram_ev, a->stored.ev_ctr, EV_STALE_EV);
+        if (why != EV_OK) {
+            return why;
+        }
+        value = ev.value;
+        ev_ctr = ev.ctr;
+    }
+    d->value = value;
+    reach(a, d, t0, STAGE_SENSOR);
+
+    /* 3. Policy. */
+    why = policy_check(&a->cfg.limits, value, cmd.lo, cmd.hi, cmd.pulse_ms, a->pulsing, a->p.now_us(a->p.ctx),
+                       a->last_end_us);
+    if (why != EV_OK) {
+        return why;
+    }
+    reach(a, d, t0, STAGE_POLICY);
+
+    /* 4. Record and act. Commit-first (default): a reset can lose a command but not repeat it. */
+    if (a->cfg.order == ORDER_COMMIT_FIRST) {
+        reach(a, d, t0, STAGE_COMMIT);
+        why = commit(a, d, cmd.ctr, ev_ctr, cmd.pulse_ms);
+        if (why != EV_OK) {
+            return why;
+        }
+        reach(a, d, t0, STAGE_COMMITTED);
+    }
+    reach(a, d, t0, STAGE_ACT);
+    why = start_pulse(a, cmd.pulse_ms);
+    if (why != EV_OK) {
+        return why;
+    }
+    reach(a, d, t0, STAGE_ACTED);
+    if (a->cfg.order == ORDER_ACT_FIRST) { /* experimental comparison only */
+        reach(a, d, t0, STAGE_COMMIT);
+        why = commit(a, d, cmd.ctr, ev_ctr, cmd.pulse_ms);
+        if (why != EV_OK) {
+            return why; /* the pulse has already started and cannot be taken back */
+        }
+        reach(a, d, t0, STAGE_COMMITTED);
+    }
+    reach(a, d, t0, STAGE_DONE);
+    return EV_OK;
+}
+
+authority_decision_t authority_request(authority_t *a, const authority_request_t *r)
+{
+    authority_decision_t d;
+    memset(&d, 0, sizeof(d));
+    d.value = -1;
+    for (int i = 0; i < STAGE_COUNT; i++) {
+        d.stage_us[i] = -1;
+    }
+    authority_poll(a); /* do not overwrite a finished pulse's record before saving it */
+    const int64_t t0 = a->p.now_us(a->p.ctx);
+    reach(a, &d, t0, STAGE_START);
+    d.reason = decide(a, r, &d, t0);
+    d.total_us = a->p.now_us(a->p.ctx) - t0;
+    return d;
+}
+
+void authority_pulse_ended(authority_t *a)
+{
+    a->last_end_us = a->p.now_us(a->p.ctx);
+    a->pulse_finished = true;
+    a->pulsing = false;
+}
+
+void authority_poll(authority_t *a)
+{
+    if (!a->pulse_finished) {
+        return;
+    }
+    a->pulse_finished = false;
+    if (a->cfg.journal && a->stored.phase == STATE_PENDING) {
+        state_record_t r = a->stored;
+        r.phase = STATE_DONE;
+        if (!store_record(a, &r)) {
+            a->pulse_finished = true; /* try again; a reset before success reports INTERRUPTED */
+        }
+    }
+}
+
+bool authority_receipt(authority_t *a, const char *nonce, char *body, size_t body_cap, char *tag, size_t tag_cap)
+{
+    if (!a->ready || !a->cfg.journal || !codec_is_hex(nonce, EV_NONCE_HEX)) {
+        return false;
+    }
+    authority_poll(a);
+    msg_receipt_t r;
+    memset(&r, 0, sizeof(r));
+    memcpy(r.device, a->cfg.device_id, sizeof(r.device));
+    memcpy(r.nonce, nonce, EV_NONCE_HEX + 1);
+    r.boot = a->boot;
+    r.ctr = a->stored.cmd_ctr;
+    r.state = a->stored.phase;
+    return msg_format_receipt(&r, body, body_cap) && a->p.sign_receipt(a->p.ctx, body, tag, tag_cap);
+}
+
+bool authority_clear(authority_t *a)
+{
+    if (!a->p.erase(a->p.ctx)) {
+        return false;
+    }
+    a->ram_cmd = a->ram_ev = 0;
+    memset(&a->stored, 0, sizeof(a->stored));
+    fresh_challenge_clear(&a->chal);
+    a->pulse_finished = false;
+    a->ready = true;
+    return true;
+}

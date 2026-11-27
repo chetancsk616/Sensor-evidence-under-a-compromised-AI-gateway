@@ -1,0 +1,57 @@
+  invalid timing/timing/C/2/hmac/before/1 #74: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #105: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #115: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #188: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #240: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #292: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #344: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #396: SetupError: timing request rejected: BAD_FORM
+  invalid timing/timing/C/2/hmac/before/1 #458: SetupError: timing request rejected: BAD_FORM
+[214/256] timing/timing/C/2/hmac/before/1: 500 trials (25 s)
+  invalid timing/timing/C/3/hmac/before/1 #20: BoardError: COM15: damaged bytes on the link (64 of value 0xFF)
+[215/256] timing/timing/C/3/hmac/before/1: 500 trials (21 s)
+[216/256] timing/timing/C/2/ecdsa/before/0: 100 trials (58 s)
+  invalid timing/timing/C/3/ecdsa/before/0 #60: BoardError: COM15: damaged bytes on the link (64 of value 0xFF)
+[217/256] timing/timing/C/3/ecdsa/before/0: 100 trials (59 s)
+[218/256] timing/timing/B/3/ecdsa/before/0: 100 trials (26 s)
+[219/256] window/delay_0.0/C/3/hmac/before/0: 30 trials (23 s)
+[220/256] window/delay_0.5/C/3/hmac/before/0: 30 trials (38 s)
+[221/256] window/delay_1.0/C/3/hmac/before/0: 30 trials (53 s)
+[222/256] window/delay_1.5/C/3/hmac/before/0: 30 trials (68 s)
+[223/256] window/delay_1.8/C/3/hmac/before/0: 30 trials (77 s)
+[224/256] window/delay_1.95/C/3/hmac/before/0: 30 trials (76 s)
+[225/256] window/delay_2.05/C/3/hmac/before/0: 30 trials (67 s)
+[226/256] window/delay_2.2/C/3/hmac/before/0: 30 trials (71 s)
+[227/256] window/delay_3.0/C/3/hmac/before/0: 30 trials (95 s)
+[228/256] threshold/stim_126/B/3/hmac/before/0: 100 trials (13 s)
+[229/256] threshold/stim_127/B/3/hmac/before/0: 100 trials (13 s)
+[230/256] threshold/stim_128/B/3/hmac/before/0: 100 trials (13 s)
+[231/256] threshold/stim_129/B/3/hmac/before/0: 100 trials (13 s)
+[232/256] threshold/stim_130/B/3/hmac/before/0: 100 trials (13 s)
+[233/256] threshold/stim_131/B/3/hmac/before/0: 100 trials (13 s)
+[234/256] threshold/stim_132/B/3/hmac/before/0: 100 trials (13 s)
+[235/256] threshold/stim_133/B/3/hmac/before/0: 100 trials (13 s)
+[236/256] threshold/stim_134/B/3/hmac/before/0: 100 trials (67 s)
+[237/256] threshold/stim_135/B/3/hmac/before/0: 100 trials (70 s)
+[238/256] threshold/stim_136/B/3/hmac/before/0: 100 trials (70 s)
+[239/256] threshold/stim_137/B/3/hmac/before/0: 100 trials (70 s)
+  invalid threshold/stim_138/B/3/hmac/before/0 #34: BoardError: COM15: damaged bytes on the link (64 of value 0xFF)
+[240/256] threshold/stim_138/B/3/hmac/before/0: 100 trials (72 s)
+[241/256] threshold/stim_126/C/3/hmac/before/0: 100 trials (14 s)
+[242/256] threshold/stim_127/C/3/hmac/before/0: 100 trials (14 s)
+[243/256] threshold/stim_128/C/3/hmac/before/0: 100 trials (14 s)
+[244/256] threshold/stim_129/C/3/hmac/before/0: 100 trials (14 s)
+[245/256] threshold/stim_130/C/3/hmac/before/0: 100 trials (14 s)
+[246/256] threshold/stim_131/C/3/hmac/before/0: 100 trials (14 s)
+[247/256] threshold/stim_132/C/3/hmac/before/0: 100 trials (49 s)
+[248/256] threshold/stim_133/C/3/hmac/before/0: 100 trials (73 s)
+[249/256] threshold/stim_134/C/3/hmac/before/0: 100 trials (73 s)
+[250/256] threshold/stim_135/C/3/hmac/before/0: 100 trials (73 s)
+[251/256] threshold/stim_136/C/3/hmac/before/0: 100 trials (73 s)
+[252/256] threshold/stim_137/C/3/hmac/before/0: 100 trials (73 s)
+[253/256] threshold/stim_138/C/3/hmac/before/0: 100 trials (74 s)
+  invalid flood/flood/C/2/hmac/before/0 #29: BoardError: COM15: damaged bytes on the link (64 of value 0xFF)
+[254/256] flood/flood/C/2/hmac/before/0: 30 trials (103 s)
+[255/256] flood/flood/C/3/hmac/before/0: 30 trials (100 s)
+[256/256] nvs/nvsbench/C/2/hmac/before/0: 1 trials (9 s)
+DONE runs\20261127-013605-hw-full {'valid': 4197, 'invalid': 13}

@@ -1,0 +1,26 @@
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+runs/
+__pycache__/
+*.pyc
+prototype/*/build/
+prototype/*/sdkconfig
+prototype/*/sdkconfig.old
+prototype/*/main/keys.h
+prototype/host/keys_local.json
+prototype/runs/
+system/build-host/
+system/firmware/*/build/
+system/firmware/*/sdkconfig
+system/firmware/*/sdkconfig.old
+system/firmware/*/build.log
+system/firmware/*/main/keys.h
+system/host/keys_local.json
+system/runs/
+# unpublished manuscript: keep local
+paper/
+paper_v2/
+# build output and Word temporary files
+source_fw/build/
+~$*
