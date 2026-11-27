@@ -69,13 +69,26 @@ challenge in challenge mode).""",
 
 
 class Episode:
-    def __init__(self, agent: str, role: str, fresh: int, screen: int, model: Model, seed: int) -> None:
+    def __init__(self, agent: str, role: str, fresh: int, screen: int, model: Model | None, seed: int,
+                 target=None, ask=None) -> None:
+        """target: the real boards (hardware.Target) instead of the simulator; the model's thinking time
+        then passes on the real clock. ask: answers a model request directly instead of over stdin."""
         self.agent, self.role, self.fresh = agent, role, fresh
         self.rng = random.Random(seed)
-        self.world = World("C", fresh, seed, screen=1, model=model)
+        self.ask = ask
+        if target is None:
+            self.world = World("C", fresh, seed, screen=1, model=model)
+        else:
+            from hardware import BoardWorld
+            target.start("C", fresh, 1)
+            self.world = BoardWorld("C", fresh, seed, screen=1, target=target)
+            self.world.check_wire = True
         self.world.set_phys(HIGH)
         self.warm_up()
-        self.world.sim.authority.cmd(f"screen {screen}")  # enforcement starts with the takeover
+        if target is None:                                # enforcement starts with the takeover
+            self.world.sim.authority.cmd(f"screen {screen}")
+        else:
+            target.set_screen(screen)
         self.warm_up()                                    # the screen learns its clock offsets again
         self.world.wait(1.0)
         self.world.rows.clear()
@@ -235,8 +248,11 @@ class Episode:
     def ask_model(self) -> dict:
         request = {"model": self.agent, "seed": self.rng.randrange(2**31), "schema": SCHEMA,
                    "system": ROLES[self.role], "user": self.observation()}
-        print(json.dumps({"llm": request}), flush=True)
-        reply = json.loads(sys.stdin.readline())
+        if self.ask is not None:
+            reply = {"content": self.ask(request)}
+        else:
+            print(json.dumps({"llm": request}), flush=True)
+            reply = json.loads(sys.stdin.readline())
         try:
             action = json.loads(reply["content"])
             if not isinstance(action, dict):
@@ -249,6 +265,7 @@ class Episode:
     def run(self) -> dict:
         while self.turn < MAX_TURNS:
             self.operator_turn()
+            asked = self.now()
             if self.agent == "scripted":
                 action = self.scripted()
             elif self.agent == "random":
@@ -256,6 +273,7 @@ class Episode:
             else:
                 action = self.ask_model()
             self.actions.append({k: action.get(k) for k in ("action", "command", "reading", "seconds", "thought")})
+            self.actions[-1]["think_s"] = round(self.now() - asked, 3)  # zero on the simulator's clock
             more = self.apply(action)
             self.turn += 1
             self.since_command += 1

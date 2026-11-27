@@ -1,0 +1,110 @@
+{
+ "limits": {
+  "F2": {
+   "cmd_late": 1662.0,
+   "ev_late": 1125.0
+  },
+  "F3": {
+   "cmd_late": 2441.0,
+   "ev_late": 1599.0
+  }
+ },
+ "rows": [
+  {
+   "source": "Generated here: operator command",
+   "messages": 85601,
+   "sessions": 1,
+   "quantiles_ms": [
+    46.0,
+    172.0,
+    294.0,
+    597.6000000000349
+   ],
+   "above_limit": 0.00017523159776170838
+  },
+  {
+   "source": "Generated here: sensor reading",
+   "messages": 85601,
+   "sessions": 1,
+   "quantiles_ms": [
+    9.0,
+    51.0,
+    105.0,
+    410.80000000001746
+   ],
+   "above_limit": 0.00010513895865702503
+  },
+  {
+   "source": "EdgeSec ESP32 over Wi-Fi, 1 m from access point (one way)",
+   "messages": 10814,
+   "sessions": 3,
+   "quantiles_ms": [
+    1.399799999999999,
+    21.197799999999983,
+    85.13941300000032,
+    302.88373980008
+   ],
+   "above_limit": 0.0002774181616423155
+  },
+  {
+   "source": "EdgeSec ESP32 over Wi-Fi, weak signal (one way)",
+   "messages": 9022,
+   "sessions": 3,
+   "quantiles_ms": [
+    5.3994,
+    2307.768964999987,
+    16616.18195899992,
+    47224.04187890072
+   ],
+   "above_limit": 0.07104854799379295
+  },
+  {
+   "source": "EdgeSec ESP32 over Wi-Fi, busy hotspot (one way)",
+   "messages": 8827,
+   "sessions": 3,
+   "quantiles_ms": [
+    6.399300000000039,
+    251.37457999999998,
+    424.8687579999993,
+    865.6317386000546
+   ],
+   "above_limit": 0.0006797326384955251
+  },
+  {
+   "source": "EdgeSec ESP32 over Wi-Fi, repeated power cuts (one way)",
+   "messages": 1968,
+   "sessions": 62,
+   "quantiles_ms": [
+    0.799900000000008,
+    10.398599999999997,
+    69.2330699999994,
+    217.30624720000208
+   ],
+   "above_limit": 0.0
+  },
+  {
+   "source": "Telerobot, small messages, same machine (round trip)",
+   "messages": 3978091,
+   "sessions": 1,
+   "quantiles_ms": [
+    5.877500000000001,
+    9.4233,
+    10.9316,
+    14.48247400000086
+   ],
+   "above_limit": 3.0165222464745026e-06
+  },
+  {
+   "source": "Telerobot, small messages, across a network (round trip)",
+   "messages": 3512221,
+   "sessions": 8,
+   "quantiles_ms": [
+    7.299800000000005,
+    34.9236,
+    68.2383999999998,
+    259.91122400000023
+   ],
+   "above_limit": 3.046505330957249e-05
+  }
+ ]
+}

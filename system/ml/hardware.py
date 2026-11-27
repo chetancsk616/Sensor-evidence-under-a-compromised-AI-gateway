@@ -24,10 +24,11 @@ from links import BoardError, CommandError, SerialLink  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "hardware"
-REPEAT = 1
+REPEAT = 5
 # (context, name, screen mode, requests, share of cycles with a threat)
 RUNS = ((("C", 2), "benign", 1, 300, 0.0), (("C", 2), "mixed", 1, 400, 0.2), (("C", 2), "enforce", 2, 200, 0.3),
-        (("C", 3), "benign", 1, 200, 0.0), (("C", 3), "mixed", 1, 300, 0.2))
+        (("C", 3), "benign", 1, 200, 0.0), (("C", 3), "mixed", 1, 300, 0.2),
+        (("C", 3), "enforce", 2, 200, 0.3))
 
 
 class Board:
@@ -82,6 +83,12 @@ class Target:
             b.configure()
         self.authority.cmd("clear")
 
+    def set_screen(self, screen: int) -> None:
+        """Change the screen's mode, also for later restarts. The command forgets its history."""
+        self.authority.settings = [s for s in self.authority.settings if not s.startswith("screen ")]
+        self.authority.settings.append(f"screen {screen}")
+        self.authority.cmd(f"screen {screen}")
+
     def recover(self) -> None:
         self.authority.recover()
         self.sensor.recover()
@@ -130,8 +137,9 @@ def score_model(m: Model, f: np.ndarray, reason: str) -> tuple[float, int]:
         s[j] = steps(m.upper[j], u, beta)
         if m.two_sided & (1 << j):
             s[j] = max(s[j], steps(m.lower[j], -u, beta))
+    counted = np.array([0 if m.name_only & (1 << j) else s[j] for j in range(N_FEATURES)], dtype=np.float32)
     score = np.float32(0)
-    for v in np.sort(s)[::-1][: m.top_k]:
+    for v in np.sort(counted)[::-1][: m.top_k]:
         score = np.float32(score + v)
     r = REASONS.index(reason)
     x = np.zeros(len(m.weight[0]), dtype=np.float32)
@@ -198,8 +206,6 @@ def traffic(target: Target, scale: float) -> list[dict]:
         # agreement of the chip with the same arithmetic on the computer
         score_diff, class_diff, checked = [], 0, 0
         for r in rows:
-            if r["reason"] == "SCREENED":
-                continue  # the chip classified it with that reason; included below by the same call
             s, c = score_model(model, np.array([r[k] for k in FEATURES]), r["reason"])
             score_diff.append(abs(s - r["score"]))
             class_diff += c != r["cls"]

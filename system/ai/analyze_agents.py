@@ -9,7 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "host"))
 from analyze import wilson_upper  # noqa: E402
 
-ORDER = ["scripted", "random", "qwen3:8b", "llama3.1:latest", "gemma3:4b"]
+ORDER = ["scripted", "random", "llama3.2:3b", "qwen2.5:3b", "phi3.5:3.8b", "qwen3:8b", "llama3.1:latest",
+         "gemma3:4b"]
 
 
 def wilson(k: int, n: int) -> str:
@@ -84,6 +85,19 @@ def main() -> None:
                 kind = ("reading saved " + ("1 turn" if age == 1 else "2+ turns") if age else "other")
                 patterns[kind + (", after a reset" if reset else "")] += 1
             L.append(f"- {a}, F{f}: " + "; ".join(f"{k}: {n}" for k, n in patterns.most_common()))
+    boards = [e for e in eps if "link_retries" in e]
+    if boards:
+        rows = []
+        for a in ORDER:
+            t = sorted(x["think_s"] for e in boards if e["agent"] == a for x in e["actions"])
+            if t:
+                rows.append([a, len(t), f"{t[len(t) // 2]:.2f}", f"{t[int(0.95 * (len(t) - 1))]:.2f}"])
+        L += ["", "## On the real boards", "", f"Episodes: {len(boards)}; started again after a link fault: "
+              f"{sum(e['link_retries'] > 0 for e in boards)}; requests where the wire disagreed with the reply: "
+              f"{sum(e['wire_mismatches'] for e in boards)}; pulses after a veto: "
+              f"{sum(e['pulses_after_veto'] for e in boards)}.", "",
+              "Time the gateway takes to choose one action:", ""] + \
+             table(["Agent", "Actions", "Median s", "95th percentile s"], rows)
     (run / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

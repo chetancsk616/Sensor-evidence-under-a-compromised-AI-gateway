@@ -84,15 +84,23 @@ static float clamp_nonneg(int64_t x)
     return x > 0 ? (float)x : 0.0f;
 }
 
+/* A smallest delay as it stands now: what was seen, plus the allowance for clock drift since. */
+static int64_t drifted(int64_t off_ms, int64_t seen_us, int64_t now_us)
+{
+    return off_ms + (now_us - seen_us) / SCREEN_DRIFT_US_PER_MS;
+}
+
 static void features(const screen_t *s, const screen_obs_t *o, float f[SCREEN_FEATURES])
 {
     memset(f, 0, SCREEN_FEATURES * sizeof(f[0]));
     const int64_t t_ms = o->t_us / 1000;
+    const int64_t cmd_off = drifted(s->cmd_off_ms, s->cmd_off_at_us, o->t_us);
+    const int64_t ev_off = drifted(s->ev_off_ms, s->ev_off_at_us, o->t_us);
     if (o->cmd_auth && s->have_cmd_off) {
-        f[F_CMD_LATE] = clamp_nonneg(t_ms - (int64_t)o->cmd_ctr - s->cmd_off_ms);
+        f[F_CMD_LATE] = clamp_nonneg(t_ms - (int64_t)o->cmd_ctr - cmd_off);
     }
     if (o->ev_auth && o->ev_has_ms && s->have_ev_off && s->ev_off_boot == (uint32_t)(o->ev_ctr >> 32)) {
-        f[F_EV_LATE] = clamp_nonneg(t_ms - (int64_t)o->ev_ms - s->ev_off_ms);
+        f[F_EV_LATE] = clamp_nonneg(t_ms - (int64_t)o->ev_ms - ev_off);
     }
     if (o->chal_valid) {
         f[F_CHAL_AGE] = clamp_nonneg((o->t_us - o->chal_issued_us) / 1000);
@@ -127,7 +135,7 @@ static void features(const screen_t *s, const screen_obs_t *o, float f[SCREEN_FE
      * moved to this clock with the smallest delays seen, so holding a message back changes nothing. */
     if (o->cmd_auth && o->ev_auth && o->ev_has_ms && s->have_cmd_off && s->have_ev_off &&
         s->ev_off_boot == (uint32_t)(o->ev_ctr >> 32)) {
-        f[F_LEAD] = (float)(((int64_t)o->cmd_ctr + s->cmd_off_ms) - ((int64_t)o->ev_ms + s->ev_off_ms));
+        f[F_LEAD] = (float)(((int64_t)o->cmd_ctr + cmd_off) - ((int64_t)o->ev_ms + ev_off));
     }
     if (o->value >= 0 && s->have_value) {
         const int d = o->value - s->last_value;
@@ -145,8 +153,19 @@ void screen_score(screen_t *s, const screen_obs_t *o)
         for (int j = 0; j < SCREEN_FEATURES; j++) {
             r->s[j] = screen_surprisal(s->model, j, r->f[j]);
         }
-        r->score = screen_top_sum(r->s, s->model->top_k);
-        r->vetoed = s->mode == SCREEN_ENFORCE && r->score > s->model->tau;
+        /* Features that describe what came before this request, or compare it with an earlier value
+         * (name_only), help to name a threat but never to veto: otherwise earlier traffic would get
+         * the next good request refused. */
+        float counted[SCREEN_FEATURES];
+        for (int j = 0; j < SCREEN_FEATURES; j++) {
+            counted[j] = (s->model->name_only & (1u << j)) ? 0.0f : r->s[j];
+        }
+        r->score = screen_top_sum(counted, s->model->top_k);
+        bool again = false; /* sending a refused command a second time does not get it through */
+        for (uint32_t i = 0; o->cmd_auth && i < s->vetoed_n; i++) {
+            again = again || s->vetoed[i] == o->cmd_ctr;
+        }
+        r->vetoed = s->mode == SCREEN_ENFORCE && (again || r->score > s->model->tau);
     }
     r->scored = true;
 }
@@ -196,8 +215,9 @@ void screen_finish(screen_t *s, const screen_obs_t *o, ev_reason_t reason)
     const int64_t t_ms = o->t_us / 1000;
     if (o->cmd_auth) {
         const int64_t off = t_ms - (int64_t)o->cmd_ctr;
-        if (!s->have_cmd_off || off < s->cmd_off_ms) {
+        if (!s->have_cmd_off || off <= drifted(s->cmd_off_ms, s->cmd_off_at_us, o->t_us)) {
             s->cmd_off_ms = off;
+            s->cmd_off_at_us = o->t_us;
             s->have_cmd_off = true;
         }
         s->dups[s->dups_next] = o->cmd_ctr;
@@ -207,20 +227,32 @@ void screen_finish(screen_t *s, const screen_obs_t *o, ev_reason_t reason)
     if (o->ev_auth && o->ev_has_ms) {
         const int64_t off = t_ms - (int64_t)o->ev_ms;
         const uint32_t boot = (uint32_t)(o->ev_ctr >> 32);
-        if (!s->have_ev_off || boot != s->ev_off_boot || off < s->ev_off_ms) {
+        /* Only a newer node boot replaces the estimate: a saved reading from an earlier boot must not
+         * be able to disturb it. */
+        if (!s->have_ev_off || boot > s->ev_off_boot ||
+            (boot == s->ev_off_boot && off <= drifted(s->ev_off_ms, s->ev_off_at_us, o->t_us))) {
             s->ev_off_ms = off;
+            s->ev_off_at_us = o->t_us;
             s->ev_off_boot = boot;
             s->have_ev_off = true;
         }
     }
+    /* Everything below depends on what the base rules said, not on the screen's own verdict: if a veto
+     * froze the reference points, each veto would make the next more likely, without end. */
+    const bool passed = reason == EV_OK || reason == EV_SCREENED;
+    if (reason == EV_SCREENED && o->cmd_auth) {
+        s->vetoed[s->vetoed_next] = o->cmd_ctr;
+        s->vetoed_next = (s->vetoed_next + 1) % SCREEN_VETOED;
+        s->vetoed_n += s->vetoed_n < SCREEN_VETOED;
+    }
     s->recent[s->recent_next].t_us = o->t_us;
-    s->recent[s->recent_next].bad = reason != EV_OK;
+    s->recent[s->recent_next].bad = !passed;
     s->recent_next = (s->recent_next + 1) % SCREEN_RECENT;
     s->recent_n += s->recent_n < SCREEN_RECENT;
     if (s->requests < UINT32_MAX) {
         s->requests++;
     }
-    if (reason == EV_OK) { /* only accepted requests move the reference points */
+    if (passed) { /* only requests the base rules pass move the reference points */
         s->chals = 0;
         if (o->value >= 0) {
             s->last_value = o->value;

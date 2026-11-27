@@ -7,7 +7,8 @@ import math
 
 import numpy as np
 
-from common import BINS, CLASSES, FEATURES, N_CLASSES, N_FEATURES, N_INPUTS, N_REASONS, N_UP, REASONS, Model, Steps
+from common import (BINS, CLASSES, FEATURES, N_CLASSES, N_FEATURES, N_INPUTS, N_REASONS, N_UP, NAME_ONLY, REASONS,
+                    Model, Steps)
 
 CMD_UNAUTH = {"BAD_FORM", "BAD_CMD_TAG", "BAD_CMD_FIELDS", "NOT_READY"}
 EV_UNAUTH = {"BAD_EV_TAG", "BAD_EV_FIELDS", "WRONG_NODE"}
@@ -36,9 +37,10 @@ def tail_beta(x: np.ndarray) -> float:
 
 class Cams:
     def __init__(self, two_sided: tuple[int, ...] = tuple(range(N_UP, N_FEATURES)), top_k: int = 2,
-                 tail: bool = True, drop: tuple[str, ...] = ()) -> None:
+                 tail: bool = True, drop: tuple[str, ...] = (), name_only: tuple[str, ...] = NAME_ONLY) -> None:
         self.two_sided, self.top_k, self.tail = two_sided, top_k, tail
-        self.drop = tuple(FEATURES.index(f) for f in drop)  # ablation: features left out of the score
+        self.drop = tuple(FEATURES.index(f) for f in drop)  # ablation: features left out altogether
+        self.name_only = tuple(FEATURES.index(f) for f in name_only)  # classifier inputs, not in the score
         self.tau = float("inf")
 
     def fit(self, X: np.ndarray) -> "Cams":
@@ -67,7 +69,9 @@ class Cams:
         return S
 
     def score(self, X: np.ndarray) -> np.ndarray:
-        top = -np.sort(-self.surprisals(X), axis=1)[:, : self.top_k]
+        counted = self.surprisals(X)
+        counted[:, list(self.name_only)] = 0
+        top = -np.sort(-counted, axis=1)[:, : self.top_k]
         total = np.zeros(len(X), dtype=np.float32)
         for i in range(top.shape[1]):  # same order of additions as the firmware
             total = total + top[:, i]
@@ -84,6 +88,7 @@ class Cams:
                 table.s[: table.n] = [float(np.float32(v)) for v in source[1]]
             m.tail_beta[j] = float(self.beta[j])
         m.two_sided = sum(1 << j for j in self.two_sided)
+        m.name_only = sum(1 << j for j in self.name_only)
         m.top_k = self.top_k
         m.tau = float(self.tau)
         for c in range(N_CLASSES):

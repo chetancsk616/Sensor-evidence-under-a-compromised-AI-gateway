@@ -137,3 +137,31 @@ and temperature 0.7; the model names and digests are recorded.
    and model gateways operate in turns, so the quantity can fall between a reading and its delivery;
    an unsafe actuation in the honest role is therefore not an attack. The random agent has no role
    and is run as hostile only. In challenge mode the operator pauses before each command.
+4. 2026-11-27, after the first held-out results, the first AI test and the first board test. **Three
+   defects were found.** (a) The ≈1% false-veto figure held only on attack-free traffic: with threats
+   mixed in, 8–13% of good requests were flagged, on the boards and in the simulator. (b) While
+   enforcing, the screen could lock itself: reference points moved only on accepted requests, so one
+   veto made the next more likely (development simulation, challenge mode without any attack: 20.9% of
+   good requests vetoed, up to 319 in a row). (c) A genuine reading from an earlier node boot reset the
+   node clock estimate. The board logs also showed the smallest delay creeping upward by about
+   18 ppm, which over a day would have had the same effect as (b). Changes, chosen on repeat 0 only:
+   - The score uses only features of the request itself: cmd_late, ev_late, chal_age, dup_cmd,
+     ev_back, lead, pulse_ms. chals, bad_recent, rate, young, ev_gap and value_jump are inputs to the
+     classifier only. (Three sets were compared on repeat 0: leaving out bad_recent, rate and young;
+     also chals and ev_gap; also value_jump. The last was chosen.)
+   - Reference points move for every request that passes the base rules, whether or not it is vetoed;
+     a vetoed command counter is remembered (last 16) and stays vetoed.
+   - Only a newer node boot replaces the node clock estimate.
+   - Each smallest delay may grow by 1 ms per 10 s (100 ppm).
+   - Comparison methods get the same seven features. Added measures: false vetoes among the good
+     requests of mixed traffic; a simulation with the screen enforcing (`closedloop.py`), including
+     recovery after forged floods, unused readings and extra challenges. Added ablation: history
+     features in the score.
+   - New property P-isolate: requests in which nothing authenticates, and extra challenges, change no
+     later score.
+   - The AI test uses small language models (llama3.2:3b, qwen2.5:3b, phi3.5:3.8b) in place of the
+     8B-class models, with the same episode seeds.
+   **All results reported after this amendment use repeats 5 to 9, which did not exist when these
+   changes were made.** New limitations: a reset clears the screen's memory, including vetoed
+   commands; after a long silence a gateway can hide a delay of up to 1 ms per 10 s of silence; an
+   attack that shows only in the six classifier-only features is named but not vetoed.

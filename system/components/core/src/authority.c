@@ -130,6 +130,37 @@ static ev_reason_t commit(authority_t *a, authority_decision_t *d, uint64_t cmd_
     return EV_OK;
 }
 
+/* A command the screen refuses is used up like an executed one, so that restarting the authority does
+ * not bring it back. No pulse follows, so nothing is marked pending. Only stored freshness needs a write,
+ * and at most one per genuine command, because the next delivery fails the freshness check. The refusal
+ * stands even if the write fails. */
+static void consume(authority_t *a, authority_decision_t *d, uint64_t cmd_ctr, uint64_t ev_ctr, uint32_t pulse_ms)
+{
+    const bool has_ev = a->cfg.arch == ARCH_SIGNED_NODE;
+    if (a->cfg.fresh == FRESH_CHALLENGE) {
+        fresh_challenge_clear(&a->chal);
+    }
+    if (a->cfg.fresh == FRESH_RAM) {
+        a->ram_cmd = cmd_ctr;
+        if (has_ev) {
+            a->ram_ev = ev_ctr;
+        }
+    }
+    if (a->cfg.fresh == FRESH_STORED) {
+        state_record_t r = a->stored;
+        r.cmd_ctr = cmd_ctr;
+        if (has_ev) {
+            r.ev_ctr = ev_ctr;
+        }
+        r.pulse_ms = pulse_ms;
+        r.phase = STATE_NONE;
+        const int64_t t0 = a->p.now_us(a->p.ctx);
+        if (store_record(a, &r)) {
+            d->store_us = a->p.now_us(a->p.ctx) - t0;
+        }
+    }
+}
+
 static ev_reason_t start_pulse(authority_t *a, uint32_t pulse_ms)
 {
     a->pulse_finished = false;
@@ -237,6 +268,7 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
     if (screening(a)) {
         screen_score(a->screen, obs);
         if (a->screen->last.vetoed) {
+            consume(a, d, cmd.ctr, ev_ctr, cmd.pulse_ms);
             return EV_SCREENED;
         }
     }

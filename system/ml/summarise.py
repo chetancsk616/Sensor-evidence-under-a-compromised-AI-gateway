@@ -44,13 +44,14 @@ def main() -> None:
         for n in names:
             a = [r["detectors"][n]["0.01"] for r in runs]
             five = [r["detectors"][n]["0.05"] for r in runs]
-            rows.append([n, stat([x["fpr_benign"] for x in a]), stat([x["detect_accepted"] for x in a]),
+            rows.append([n, stat([x["fpr_benign"] for x in a]), stat([x["fpr_mixed"] for x in a]),
+                         stat([x["detect_accepted"] for x in a]),
                          stat([x["unsafe_caught"] / x["unsafe_total"] if x["unsafe_total"] else None for x in a]),
                          stat([r["detectors"][n].get("auroc_accepted") for r in runs]),
                          stat([x["evasion"] for x in a]), stat([x["fpr_shift"] for x in a]),
                          stat([x["limit_detect"] for x in a]), stat([x["detect_accepted"] for x in five])])
         L += ["### Detectors (α = 0.01 unless stated)", ""] + table(
-            ["Method", "False vetoes", "Accepted threats detected", "Unsafe actuations stopped", "AUROC",
+            ["Method", "False vetoes", "False vetoes among threats", "Accepted threats detected", "Unsafe actuations stopped", "AUROC",
              "Evaded", "False vetoes, slower network", "Held-from-start detected", "Detected at α = 0.05"], rows)
         labels = sorted({k for r in runs for k in r["detectors"]["CAMS"]["0.01"]["accepted_by_label"]})
         if labels:

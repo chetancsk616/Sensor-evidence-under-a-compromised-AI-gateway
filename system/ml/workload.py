@@ -330,11 +330,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "data"))
     ap.add_argument("--repeats", type=int, default=5)
+    ap.add_argument("--first", type=int, default=0, help="number of the first repeat")
     ap.add_argument("--scale", type=float, default=1.0)
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    jobs = [(out, c, s, k, args.scale) for c in CONTEXTS for s in SPLITS for k in range(args.repeats)]
+    jobs = [(out, c, s, k, args.scale) for c in CONTEXTS for s in SPLITS
+            for k in range(args.first, args.first + args.repeats)]
     from multiprocessing import Pool
     with Pool(8) as pool:
         pool.starmap(generate, jobs)

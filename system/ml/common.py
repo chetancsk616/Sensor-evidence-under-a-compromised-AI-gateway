@@ -13,6 +13,8 @@ sys.path.insert(0, str(SYSTEM / "host"))
 FEATURES = ("cmd_late", "ev_late", "chal_age", "chals", "bad_recent", "dup_cmd", "rate", "young", "ev_gap",
             "ev_back", "lead", "value_jump", "pulse_ms")
 N_UP = 11  # the first eleven are suspicious only when high
+# These describe what happened before a request; they name threats but never veto (SPEC_ML.md, amendment 4).
+NAME_ONLY = ("chals", "bad_recent", "rate", "young", "ev_gap", "value_jump")
 CLASSES = ("benign", "replay", "delay", "stale_evidence", "evidence_reuse", "forgery", "flood", "reset_replay",
            "burst")
 REASONS = ("OK", "BAD_FORM", "BAD_CMD_TAG", "BAD_CMD_FIELDS", "WRONG_DEVICE", "NO_CHAL", "CHAL_EXPIRED",
@@ -32,6 +34,7 @@ class Model(ctypes.Structure):
     """Mirrors screen_model_t; its size is checked against the compiled code before use."""
     _fields_ = [("upper", Steps * N_FEATURES), ("lower", Steps * N_FEATURES),
                 ("tail_beta", ctypes.c_float * N_FEATURES), ("two_sided", ctypes.c_uint32),
+                ("name_only", ctypes.c_uint32),
                 ("top_k", ctypes.c_uint32), ("tau", ctypes.c_float),
                 ("weight", (ctypes.c_float * N_INPUTS) * N_CLASSES), ("bias", ctypes.c_float * N_CLASSES),
                 ("mask", ctypes.c_uint32 * N_REASONS)]

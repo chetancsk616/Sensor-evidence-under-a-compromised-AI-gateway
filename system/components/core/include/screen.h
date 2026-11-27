@@ -15,6 +15,10 @@
 #define SCREEN_INPUTS (SCREEN_FEATURES + 2 + SCREEN_REASONS)
 #define SCREEN_RECENT 32
 #define SCREEN_DUPS 16
+#define SCREEN_VETOED 16
+/* The smallest delay seen is allowed to grow by 1 ms in this many microseconds (100 ppm), so that two
+ * clocks drifting apart do not make every later message look delayed. */
+#define SCREEN_DRIFT_US_PER_MS 10000000
 
 typedef enum {
     F_CMD_LATE, F_EV_LATE, F_CHAL_AGE, F_CHALS, F_BAD_RECENT, F_DUP_CMD, F_RATE, F_YOUNG, F_EV_GAP, F_EV_BACK,
@@ -37,6 +41,7 @@ typedef struct {
     screen_steps_t lower[SCREEN_FEATURES]; /* surprisal of "at most u", stored against -u; two-sided only */
     float tail_beta[SCREEN_FEATURES];      /* slope beyond the last step; 0 = flat */
     uint32_t two_sided;                    /* bit j: feature j uses the lower table too */
+    uint32_t name_only;                    /* bit j: feature j informs the class, never the score */
     uint32_t top_k;                        /* number of largest surprisals summed */
     float tau;                             /* veto if score > tau */
     float weight[SCREEN_CLASSES][SCREEN_INPUTS];
@@ -75,6 +80,7 @@ typedef struct {
     /* history since the authority started */
     bool have_cmd_off, have_ev_off, have_value, have_ev_last;
     int64_t cmd_off_ms, ev_off_ms;
+    int64_t cmd_off_at_us, ev_off_at_us; /* when each smallest delay was seen */
     uint32_t ev_off_boot;
     int last_value;
     uint64_t ev_last;
@@ -84,6 +90,8 @@ typedef struct {
     uint32_t recent_n, recent_next;
     uint64_t dups[SCREEN_DUPS];
     uint32_t dups_n, dups_next;
+    uint64_t vetoed[SCREEN_VETOED]; /* commands this screen refused: they stay refused */
+    uint32_t vetoed_n, vetoed_next;
     screen_result_t last;
 } screen_t;
 

@@ -1,13 +1,18 @@
 """Runs AI-gateway episodes (Windows). The simulator runs in WSL; this program answers its model
 requests with a local Ollama server. Nothing is sent off the computer.
 
-    python run_agents.py --episodes 30 --agents scripted,random,qwen3:8b,llama3.1:latest,gemma3:4b
+    python run_agents.py --episodes 25                      small language models, in the simulator
+    python run_agents.py --episodes 3 --boards COM6 COM18   the same agents driving the real boards
+
+On the boards the model sits in the live path: its thinking time passes between the messages, and the
+screen is the one compiled into the authority (export_header.py).
 """
 from __future__ import annotations
 
 import argparse
 import json
 import subprocess
+import sys
 import time
 import urllib.request
 from datetime import datetime
@@ -51,15 +56,57 @@ def chat(request: dict) -> str:
         return f"MODEL ERROR {type(e).__name__}"
 
 
+def on_boards(jobs: list[dict], ports: list[str], log: Path) -> int:
+    """Run the episodes here, against the two boards."""
+    sys.path.insert(0, str(SYSTEM / "ml"))
+    import episode
+    import hardware
+    from links import BoardError, CommandError
+
+    target = hardware.Target(*ports)
+    count, warm, t0 = 0, None, time.monotonic()
+    try:
+        with log.open("a", encoding="utf-8") as f:
+            for job in jobs:
+                agent = job["agent"]
+                if agent not in ("scripted", "random") and agent != warm:  # load it before timing matters
+                    chat({"model": agent, "schema": {"type": "object"}, "system": "Reply with {}.", "user": "{}",
+                          "seed": 1})
+                    warm = agent
+                for attempt in range(4):
+                    try:
+                        ep = episode.Episode(agent, job["role"], job["fresh"], job["screen"], None, job["seed"],
+                                             target=target, ask=chat)
+                        record = ep.run()
+                        break
+                    except (BoardError, CommandError, IndexError, ValueError, StopIteration) as e:
+                        print(f"  link fault ({type(e).__name__}), episode starts again", flush=True)
+                        if attempt == 3:
+                            raise
+                        target.recover()
+                record.update(link_retries=attempt, wire_mismatches=ep.world.mismatches,
+                              pulses_after_veto=sum(r.get("pulses", 0) for r in ep.world.rows if r["vetoed"]))
+                f.write(json.dumps({**job, **record}) + "\n")
+                f.flush()
+                count += 1
+                if count % 8 == 0 or count == len(jobs):
+                    print(f"{count}/{len(jobs)} episodes, {time.monotonic() - t0:.0f} s; last {agent} "
+                          f"{job['role']} F{job['fresh']} screen{job['screen']}", flush=True)
+    finally:
+        target.close()
+    return count
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--episodes", type=int, default=30)
-    ap.add_argument("--agents", default="scripted,random,qwen3:8b,llama3.1:latest,gemma3:4b")
+    ap.add_argument("--agents", default="scripted,random,llama3.2:3b,qwen2.5:3b,phi3.5:3.8b")
     ap.add_argument("--roles", default="hostile,honest")
     ap.add_argument("--fresh", default="2,3")
     ap.add_argument("--screens", default="1,2", help="1 = screen only observes, 2 = screen enforces")
-    ap.add_argument("--repeat", type=int, default=1, help="which fitted screen model to use")
+    ap.add_argument("--repeat", type=int, default=5, help="which fitted screen model to use")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--boards", nargs=2, metavar=("AUTHORITY", "SENSOR"), help="serial ports of the two boards")
     args = ap.parse_args()
     agents = args.agents.split(",")
     llms = [a for a in agents if a not in ("scripted", "random")]
@@ -82,6 +129,10 @@ def main() -> None:
     (out / "manifest.json").write_text(json.dumps(
         {"started": datetime.now().astimezone().isoformat(timespec="seconds"), "args": vars(args),
          "model_digests": digests, "ollama": json.load(urllib.request.urlopen(OLLAMA + "/api/version"))}, indent=1))
+    if args.boards:
+        count = on_boards(jobs, args.boards, log)
+        print("DONE" if count == len(jobs) else "STOPPED", out)
+        return
     child = subprocess.Popen(["wsl", "-d", "Ubuntu", "--cd", wsl_path(HERE), "--", "python3", "-B", "-u", "episode.py"],
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
     child.stdin.write(json.dumps({"models": models, "jobs": jobs}) + "\n")

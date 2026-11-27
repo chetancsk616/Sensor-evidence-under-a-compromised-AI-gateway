@@ -20,12 +20,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import OneClassSVM
 
 from cams import Cams, classifier_inputs, conformal_threshold, masked_choice
-from common import CLASSES, CONTEXTS, FEATURES, N_CLASSES, N_UP, REASONS, context_name
+from common import CLASSES, CONTEXTS, FEATURES, N_CLASSES, N_UP, NAME_ONLY, REASONS, context_name
 
 HERE = Path(__file__).resolve().parent
 DATA, OUT, MODELS = HERE / "data", HERE / "results", HERE / "models"
 ALPHAS = (0.01, 0.05)
-REPEATS = range(1, 5)  # repeat 0 was used to develop the method (SPEC_ML.md, amendment 2)
+REPEATS = range(5, 10)  # earlier repeats shaped the method (SPEC_ML.md, amendments 2 and 4)
+# every comparison method judges a request from the same features as CAMS
+SCORED = [j for j, f in enumerate(FEATURES) if f not in NAME_ONLY]
 
 
 def load(context: str, split: str, k: int) -> pd.DataFrame:
@@ -37,6 +39,7 @@ def matrix(d: pd.DataFrame) -> np.ndarray:
 
 
 def signed_log(X):
+    X = X[:, SCORED]
     return np.sign(X) * np.log1p(np.abs(X))
 
 
@@ -99,7 +102,7 @@ class AutoEncoder(Scaled):
 
 class HandRules:
     """Limits a careful engineer might set from knowledge of the workload; not fitted."""
-    LIMITS = {"cmd_late": 1000, "ev_late": 1000, "chal_age": 1500, "bad_recent": 3, "dup_cmd": 1, "ev_gap": 2,
+    LIMITS = {"cmd_late": 1000, "ev_late": 1000, "chal_age": 1500, "dup_cmd": 1,
               "ev_back": 1, "lead": 100}
 
     def fit(self, X):
@@ -113,9 +116,10 @@ def detectors(seed: int) -> dict:
     return {
         "CAMS": Cams(),
         "CAMS, no tail": Cams(tail=False),
-        "CAMS, sum of all": Cams(top_k=12),
+        "CAMS, sum of all": Cams(top_k=len(FEATURES)),
         "CAMS, all two-sided": Cams(two_sided=tuple(range(len(FEATURES)))),
         "CAMS, without lead": Cams(drop=("lead",)),
+        "CAMS, history in score": Cams(name_only=()),
         "hand rules": HandRules(),
         "isolation forest": IForest(IsolationForest(n_estimators=200, random_state=seed)),
         "one-class SVM": OcSvm(OneClassSVM(nu=0.01, gamma="scale"), subsample=5000, seed=seed),
@@ -176,6 +180,8 @@ def run_context(arch: str, fresh: int, k: int) -> dict:
         for alpha in ALPHAS:
             tau = conformal_threshold(cal, alpha)
             r = {"fpr_benign": float(np.mean(scores["benign"] > tau)),
+                 # good requests the base rules accept, in traffic that also carries threats
+                 "fpr_mixed": float(np.mean(scores["open_benign"] > tau)),
                  "fpr_shift": float(np.mean(scores["shift"] > tau)),
                  "limit_detect": float(np.mean(scores["limit"] > tau)),
                  "detect_all": float(np.mean(scores["threat"] > tau)),
