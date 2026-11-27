@@ -86,6 +86,9 @@ bool authority_challenge(authority_t *a, char out[EV_NONCE_HEX + 1])
     }
     fresh_challenge_set(&a->chal, r, a->p.now_us(a->p.ctx));
     memcpy(out, a->chal.nonce, EV_NONCE_HEX + 1);
+    if (a->screen != NULL) {
+        screen_challenge_issued(a->screen);
+    }
     return true;
 }
 
@@ -138,7 +141,13 @@ static ev_reason_t start_pulse(authority_t *a, uint32_t pulse_ms)
     return EV_OK;
 }
 
-static ev_reason_t decide(authority_t *a, const authority_request_t *q, authority_decision_t *d, int64_t t0)
+static bool screening(const authority_t *a)
+{
+    return a->screen != NULL && a->screen->mode != SCREEN_OFF;
+}
+
+static ev_reason_t decide(authority_t *a, const authority_request_t *q, authority_decision_t *d, int64_t t0,
+                          screen_obs_t *obs)
 {
     const auth_arch_t arch = a->cfg.arch;
     if (!a->ready) {
@@ -158,6 +167,9 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
     if (!msg_parse_command(q->cmd_body, &cmd)) {
         return EV_BAD_CMD_FIELDS;
     }
+    obs->cmd_auth = true;
+    obs->cmd_ctr = cmd.ctr;
+    obs->pulse_ms = cmd.pulse_ms;
     if (strcmp(cmd.device, a->cfg.device_id) != 0) {
         return EV_WRONG_DEVICE;
     }
@@ -185,6 +197,7 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         value = (uint16_t)v;
     } else {
         msg_evidence_t ev;
+        obs->ev_present = true;
         if (strlen(q->ev_body) > EV_BODY_MAX || strlen(q->ev_tag) > EV_TAG_MAX ||
             !a->p.verify_ev(a->p.ctx, q->ev_body, q->ev_tag)) {
             return EV_BAD_EV_TAG;
@@ -195,6 +208,11 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         if (strcmp(ev.node, a->cfg.node_id) != 0) {
             return EV_WRONG_NODE;
         }
+        obs->ev_auth = true;
+        obs->ev_ctr = ev.ctr;
+        obs->ev_has_ms = ev.has_ms;
+        obs->ev_ms = ev.ms;
+        obs->value = ev.value;
         why = fresh_check(a->cfg.fresh, &a->chal, a->p.now_us(a->p.ctx), a->cfg.window_ms, ev.ctr, ev.nonce,
                           a->ram_ev, a->stored.ev_ctr, EV_STALE_EV);
         if (why != EV_OK) {
@@ -204,6 +222,7 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         ev_ctr = ev.ctr;
     }
     d->value = value;
+    obs->value = value;
     reach(a, d, t0, STAGE_SENSOR);
 
     /* 3. Policy. */
@@ -213,6 +232,14 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         return why;
     }
     reach(a, d, t0, STAGE_POLICY);
+
+    /* 3b. Optional screen. It can only refuse what the rules above would accept. */
+    if (screening(a)) {
+        screen_score(a->screen, obs);
+        if (a->screen->last.vetoed) {
+            return EV_SCREENED;
+        }
+    }
 
     /* 4. Record and act. Commit-first (default): a reset can lose a command but not repeat it. */
     if (a->cfg.order == ORDER_COMMIT_FIRST) {
@@ -252,8 +279,17 @@ authority_decision_t authority_request(authority_t *a, const authority_request_t
     authority_poll(a); /* do not overwrite a finished pulse's record before saving it */
     const int64_t t0 = a->p.now_us(a->p.ctx);
     reach(a, &d, t0, STAGE_START);
-    d.reason = decide(a, r, &d, t0);
+    screen_obs_t obs;
+    memset(&obs, 0, sizeof(obs));
+    obs.t_us = t0;
+    obs.value = -1;
+    obs.chal_valid = a->chal.valid;
+    obs.chal_issued_us = a->chal.issued_us;
+    d.reason = decide(a, r, &d, t0, &obs);
     d.total_us = a->p.now_us(a->p.ctx) - t0;
+    if (screening(a)) {
+        screen_finish(a->screen, &obs, d.reason);
+    }
     return d;
 }
 
@@ -299,6 +335,9 @@ bool authority_clear(authority_t *a)
 {
     if (!a->p.erase(a->p.ctx)) {
         return false;
+    }
+    if (a->screen != NULL) {
+        screen_reset(a->screen);
     }
     a->ram_cmd = a->ram_ev = 0;
     memset(&a->stored, 0, sizeof(a->stored));

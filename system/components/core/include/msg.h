@@ -1,6 +1,7 @@
 /* The three signed message bodies. Tags are computed over the exact body text.
  *   command  C1|device|counter|nonce|pulse_ms|lo|hi
  *   evidence E1|node|counter|nonce|value
+ *   timed    E2|node|counter|nonce|value|node_ms   (node clock at the reading; used by the screen)
  *   receipt  R1|device|nonce|boot|counter|state
  * The leading type field separates the domains even if two roles ever shared a key. */
 #pragma once
@@ -21,6 +22,8 @@ typedef struct {
     uint64_t ctr;
     char nonce[EV_NONCE_HEX + 1];
     uint16_t value;
+    bool has_ms;
+    uint64_t ms; /* node clock at the reading, E2 only */
 } msg_evidence_t;
 
 typedef struct {

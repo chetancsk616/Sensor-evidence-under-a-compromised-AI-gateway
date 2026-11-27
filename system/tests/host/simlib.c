@@ -62,6 +62,21 @@ const char *simlib_sensor(sim_t *s, const char *line)
     return s->out;
 }
 
+size_t simlib_model_size(void)
+{
+    return sizeof(screen_model_t);
+}
+
+void simlib_set_model(sim_t *s, const void *model)
+{
+    if (model == NULL) {
+        s->screen.model = NULL;
+        return;
+    }
+    memcpy(&s->model, model, sizeof(s->model));
+    s->screen.model = &s->model;
+}
+
 void simlib_advance(sim_t *s, int64_t us)
 {
     sim_advance(s, us);

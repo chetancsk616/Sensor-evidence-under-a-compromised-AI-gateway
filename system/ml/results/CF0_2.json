@@ -1,0 +1,1405 @@
+{
+ "context": "CF0",
+ "repeat": 2,
+ "detectors": {
+  "CAMS": {
+   "auroc_accepted": 0.9579078896063091,
+   "0.01": {
+    "fpr_benign": 0.00935,
+    "fpr_shift": 0.0188,
+    "limit_detect": 0.006823821339950372,
+    "detect_all": 0.7541592014333248,
+    "detect_accepted": 0.7997054491899853,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1260,
+    "by_label": {
+     "burst": 0.5242857142857142,
+     "delay": 0.8600583090379009,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8252951771062638,
+     "forgery": 0.09011627906976744,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      258,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05485,
+    "fpr_shift": 0.1514,
+    "limit_detect": 0.033498759305210915,
+    "detect_all": 0.9521371896595854,
+    "detect_accepted": 0.990672557682867,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1633,
+    "by_label": {
+     "burst": 0.5885714285714285,
+     "delay": 0.9708454810495627,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 1.0,
+     "forgery": 0.7877906976744186,
+     "replay": 1.0,
+     "reset_replay": 1.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      297,
+      300
+     ],
+     "delay": [
+      293,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "CAMS, no tail": {
+   "auroc_accepted": 0.9522436440849591,
+   "0.01": {
+    "fpr_benign": 0.00935,
+    "fpr_shift": 0.0188,
+    "limit_detect": 0.006823821339950372,
+    "detect_all": 0.7541592014333248,
+    "detect_accepted": 0.7997054491899853,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1260,
+    "by_label": {
+     "burst": 0.5242857142857142,
+     "delay": 0.8600583090379009,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8252951771062638,
+     "forgery": 0.09011627906976744,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      258,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05485,
+    "fpr_shift": 0.1514,
+    "limit_detect": 0.033498759305210915,
+    "detect_all": 0.9521371896595854,
+    "detect_accepted": 0.990672557682867,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1633,
+    "by_label": {
+     "burst": 0.5885714285714285,
+     "delay": 0.9708454810495627,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 1.0,
+     "forgery": 0.7877906976744186,
+     "replay": 1.0,
+     "reset_replay": 1.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      297,
+      300
+     ],
+     "delay": [
+      293,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "CAMS, sum of all": {
+   "auroc_accepted": 0.9535694022259529,
+   "0.01": {
+    "fpr_benign": 0.01055,
+    "fpr_shift": 0.0163,
+    "limit_detect": 0.00041356492969396195,
+    "detect_all": 0.7101356539544408,
+    "detect_accepted": 0.6926853215513009,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1197,
+    "by_label": {
+     "burst": 0.3,
+     "delay": 0.6384839650145773,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8084850910546327,
+     "forgery": 0.0377906976744186,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.9746478873239437
+    },
+    "accepted_by_label": {
+     "burst": [
+      156,
+      300
+     ],
+     "delay": [
+      188,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      346,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05215,
+    "fpr_shift": 0.0789,
+    "limit_detect": 0.01488833746898263,
+    "detect_all": 0.8479651906833888,
+    "detect_accepted": 0.8021600392734414,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1265,
+    "by_label": {
+     "burst": 0.5742857142857143,
+     "delay": 0.880466472303207,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.9527716629977987,
+     "forgery": 0.24709302325581395,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      264,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "CAMS, all two-sided": {
+   "auroc_accepted": 0.9571473290777,
+   "0.01": {
+    "fpr_benign": 0.0102,
+    "fpr_shift": 0.0864,
+    "limit_detect": 0.007444168734491315,
+    "detect_all": 0.7537752751471718,
+    "detect_accepted": 0.7972508591065293,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1257,
+    "by_label": {
+     "burst": 0.5271428571428571,
+     "delay": 0.8454810495626822,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8252951771062638,
+     "forgery": 0.09011627906976744,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      253,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.0507,
+    "fpr_shift": 0.2508,
+    "limit_detect": 0.03618693134822167,
+    "detect_all": 0.9489378039416432,
+    "detect_accepted": 0.9891998036327934,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1628,
+    "by_label": {
+     "burst": 0.5685714285714286,
+     "delay": 0.9475218658892128,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 1.0,
+     "forgery": 0.7790697674418605,
+     "replay": 1.0,
+     "reset_replay": 1.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      300,
+      300
+     ],
+     "delay": [
+      287,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "CAMS, without lead": {
+   "auroc_accepted": 0.9574200034098503,
+   "0.01": {
+    "fpr_benign": 0.00945,
+    "fpr_shift": 0.0184,
+    "limit_detect": 0.006823821339950372,
+    "detect_all": 0.7526234962887126,
+    "detect_accepted": 0.7643593519882179,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1186,
+    "by_label": {
+     "burst": 0.5128571428571429,
+     "delay": 0.8658892128279884,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8375025015009006,
+     "forgery": 0.11046511627906977,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.7915492957746478
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      260,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      281,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.0518,
+    "fpr_shift": 0.1485,
+    "limit_detect": 0.02956989247311828,
+    "detect_all": 0.9488098285129255,
+    "detect_accepted": 0.9808541973490427,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1612,
+    "by_label": {
+     "burst": 0.5728571428571428,
+     "delay": 0.9825072886297376,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 1.0,
+     "forgery": 0.7994186046511628,
+     "replay": 1.0,
+     "reset_replay": 1.0,
+     "stale_evidence": 0.9352112676056338
+    },
+    "accepted_by_label": {
+     "burst": [
+      296,
+      300
+     ],
+     "delay": [
+      297,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      332,
+      355
+     ]
+    }
+   }
+  },
+  "hand rules": {
+   "auroc_accepted": 0.7909567055597093,
+   "0.01": {
+    "fpr_benign": 0.00925,
+    "fpr_shift": 0.0073,
+    "limit_detect": 0.014474772539288668,
+    "detect_all": 0.3260813923726644,
+    "detect_accepted": 0.5979381443298969,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1148,
+    "by_label": {
+     "burst": 0.05857142857142857,
+     "delay": 0.521865889212828,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.25435261156694017,
+     "forgery": 0.029069767441860465,
+     "replay": 0.9913294797687862,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.9267605633802817
+    },
+    "accepted_by_label": {
+     "burst": [
+      17,
+      300
+     ],
+     "delay": [
+      153,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      343,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      329,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.0383,
+    "fpr_shift": 0.0379,
+    "limit_detect": 0.03825475599669148,
+    "detect_all": 0.6453800870232915,
+    "detect_accepted": 0.7447226313205695,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1220,
+    "by_label": {
+     "burst": 0.43714285714285717,
+     "delay": 0.7142857142857143,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.6806083650190115,
+     "forgery": 0.0436046511627907,
+     "replay": 1.0,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      232,
+      300
+     ],
+     "delay": [
+      208,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "isolation forest": {
+   "auroc_accepted": 0.8465137454439202,
+   "0.01": {
+    "fpr_benign": 0.0088,
+    "fpr_shift": 0.0114,
+    "limit_detect": 0.003928866832092638,
+    "detect_all": 0.6609930893268492,
+    "detect_accepted": 0.23956799214531174,
+    "unsafe_total": 1642,
+    "unsafe_caught": 484,
+    "by_label": {
+     "burst": 0.032857142857142856,
+     "delay": 0.011661807580174927,
+     "evidence_reuse": 0.18733509234828497,
+     "flood": 0.916750050030018,
+     "forgery": 0.21511627906976744,
+     "replay": 0.10982658959537572,
+     "reset_replay": 1.0,
+     "stale_evidence": 0.0676056338028169
+    },
+    "accepted_by_label": {
+     "burst": [
+      4,
+      300
+     ],
+     "delay": [
+      1,
+      303
+     ],
+     "evidence_reuse": [
+      71,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      38,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      24,
+      355
+     ]
+    },
+    "evasion": 0.82,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05175,
+    "fpr_shift": 0.0595,
+    "limit_detect": 0.014061207609594707,
+    "detect_all": 0.8240337855131815,
+    "detect_accepted": 0.5292096219931272,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1014,
+    "by_label": {
+     "burst": 0.16,
+     "delay": 0.16034985422740525,
+     "evidence_reuse": 0.7282321899736148,
+     "flood": 1.0,
+     "forgery": 0.8197674418604651,
+     "replay": 0.7225433526011561,
+     "reset_replay": 1.0,
+     "stale_evidence": 0.3295774647887324
+    },
+    "accepted_by_label": {
+     "burst": [
+      47,
+      300
+     ],
+     "delay": [
+      38,
+      303
+     ],
+     "evidence_reuse": [
+      276,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      250,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      117,
+      355
+     ]
+    }
+   }
+  },
+  "one-class SVM": {
+   "auroc_accepted": 0.9263980398145264,
+   "0.01": {
+    "fpr_benign": 0.009,
+    "fpr_shift": 0.0409,
+    "limit_detect": 0.005789909015715467,
+    "detect_all": 0.8297926798054773,
+    "detect_accepted": 0.8060873834069711,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1265,
+    "by_label": {
+     "burst": 0.6157142857142858,
+     "delay": 0.892128279883382,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.916750050030018,
+     "forgery": 0.26453488372093026,
+     "replay": 0.9971098265895953,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      299,
+      300
+     ],
+     "delay": [
+      268,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      345,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    },
+    "evasion": 0.01,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.04665,
+    "fpr_shift": 0.1863,
+    "limit_detect": 0.03618693134822167,
+    "detect_all": 0.9495776810852317,
+    "detect_accepted": 0.8949435444280806,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1435,
+    "by_label": {
+     "burst": 0.7928571428571428,
+     "delay": 0.9708454810495627,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 1.0,
+     "forgery": 0.8895348837209303,
+     "replay": 1.0,
+     "reset_replay": 0.4342857142857143,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      300,
+      300
+     ],
+     "delay": [
+      293,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      152,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "local outlier factor": {
+   "auroc_accepted": 0.8622761788321058,
+   "0.01": {
+    "fpr_benign": 0.00785,
+    "fpr_shift": 0.03,
+    "limit_detect": 0.008271298593879239,
+    "detect_all": 0.8550038392628615,
+    "detect_accepted": 0.7648502700049091,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1209,
+    "by_label": {
+     "burst": 0.4714285714285714,
+     "delay": 0.8483965014577259,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.9623774264558735,
+     "forgery": 0.6511627906976745,
+     "replay": 0.9913294797687862,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.8704225352112676
+    },
+    "accepted_by_label": {
+     "burst": [
+      275,
+      300
+     ],
+     "delay": [
+      256,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      343,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      309,
+      355
+     ]
+    },
+    "evasion": 0.47,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.04915,
+    "fpr_shift": 0.1993,
+    "limit_detect": 0.036393713813068655,
+    "detect_all": 0.9239825953416944,
+    "detect_accepted": 0.8119783996072656,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1271,
+    "by_label": {
+     "burst": 0.7714285714285715,
+     "delay": 0.9620991253644315,
+     "evidence_reuse": 0.9947229551451188,
+     "flood": 0.9941965179107465,
+     "forgery": 0.9127906976744186,
+     "replay": 0.9971098265895953,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.9746478873239437
+    },
+    "accepted_by_label": {
+     "burst": [
+      294,
+      300
+     ],
+     "delay": [
+      292,
+      303
+     ],
+     "evidence_reuse": [
+      377,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      345,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      346,
+      355
+     ]
+    }
+   }
+  },
+  "Mahalanobis": {
+   "auroc_accepted": 0.9363427891542884,
+   "0.01": {
+    "fpr_benign": 0.00945,
+    "fpr_shift": 0.0135,
+    "limit_detect": 0.004342431761786601,
+    "detect_all": 0.7792423854619913,
+    "detect_accepted": 0.6892488954344624,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1291,
+    "by_label": {
+     "burst": 0.14,
+     "delay": 0.5043731778425656,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.9107464478687213,
+     "forgery": 0.2180232558139535,
+     "replay": 0.9942196531791907,
+     "reset_replay": 0.4342857142857143,
+     "stale_evidence": 0.9042253521126761
+    },
+    "accepted_by_label": {
+     "burst": [
+      67,
+      300
+     ],
+     "delay": [
+      145,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      344,
+      346
+     ],
+     "reset_replay": [
+      152,
+      350
+     ],
+     "stale_evidence": [
+      321,
+      355
+     ]
+    },
+    "evasion": 0.095,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05385,
+    "fpr_shift": 0.0725,
+    "limit_detect": 0.033085194375516956,
+    "detect_all": 0.9459943690811364,
+    "detect_accepted": 0.9327442317133039,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1592,
+    "by_label": {
+     "burst": 0.5157142857142857,
+     "delay": 0.7842565597667639,
+     "evidence_reuse": 0.9947229551451188,
+     "flood": 1.0,
+     "forgery": 0.9796511627906976,
+     "replay": 1.0,
+     "reset_replay": 1.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      239,
+      300
+     ],
+     "delay": [
+      232,
+      303
+     ],
+     "evidence_reuse": [
+      377,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      346,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "k-nearest neighbour": {
+   "auroc_accepted": 0.8429105692143004,
+   "0.01": {
+    "fpr_benign": 0.0095,
+    "fpr_shift": 0.0142,
+    "limit_detect": 0.00620347394540943,
+    "detect_all": 0.8186588175070386,
+    "detect_accepted": 0.7697594501718213,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1241,
+    "by_label": {
+     "burst": 0.5442857142857143,
+     "delay": 0.7959183673469388,
+     "evidence_reuse": 0.9920844327176781,
+     "flood": 0.9161496898138883,
+     "forgery": 0.26453488372093026,
+     "replay": 0.9971098265895953,
+     "reset_replay": 0.0,
+     "stale_evidence": 0.9943661971830986
+    },
+    "accepted_by_label": {
+     "burst": [
+      259,
+      300
+     ],
+     "delay": [
+      235,
+      303
+     ],
+     "evidence_reuse": [
+      376,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      345,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      353,
+      355
+     ]
+    },
+    "evasion": 0.0,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.0496,
+    "fpr_shift": 0.085,
+    "limit_detect": 0.03391232423490488,
+    "detect_all": 0.8843102124392117,
+    "detect_accepted": 0.8134511536573392,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1276,
+    "by_label": {
+     "burst": 0.7085714285714285,
+     "delay": 0.9271137026239067,
+     "evidence_reuse": 0.9947229551451188,
+     "flood": 0.9681809085451271,
+     "forgery": 0.5261627906976745,
+     "replay": 0.9971098265895953,
+     "reset_replay": 0.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      300,
+      300
+     ],
+     "delay": [
+      279,
+      303
+     ],
+     "evidence_reuse": [
+      377,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      345,
+      346
+     ],
+     "reset_replay": [
+      0,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  },
+  "autoencoder": {
+   "auroc_accepted": 0.9420606363099034,
+   "0.01": {
+    "fpr_benign": 0.0096,
+    "fpr_shift": 0.0107,
+    "limit_detect": 0.009925558312655087,
+    "detect_all": 0.72677245968774,
+    "detect_accepted": 0.7565046637211585,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1446,
+    "by_label": {
+     "burst": 0.13285714285714287,
+     "delay": 0.4518950437317784,
+     "evidence_reuse": 0.9894459102902374,
+     "flood": 0.8110866519911947,
+     "forgery": 0.06976744186046512,
+     "replay": 0.9653179190751445,
+     "reset_replay": 1.0,
+     "stale_evidence": 0.8309859154929577
+    },
+    "accepted_by_label": {
+     "burst": [
+      54,
+      300
+     ],
+     "delay": [
+      133,
+      303
+     ],
+     "evidence_reuse": [
+      375,
+      379
+     ],
+     "forgery": [
+      0,
+      4
+     ],
+     "replay": [
+      334,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      295,
+      355
+     ]
+    },
+    "evasion": 0.155,
+    "evasion_n": 200
+   },
+   "0.05": {
+    "fpr_benign": 0.05245,
+    "fpr_shift": 0.0799,
+    "limit_detect": 0.04404466501240695,
+    "detect_all": 0.9895060148451498,
+    "detect_accepted": 0.9862542955326461,
+    "unsafe_total": 1642,
+    "unsafe_caught": 1625,
+    "by_label": {
+     "burst": 0.9528571428571428,
+     "delay": 0.9329446064139941,
+     "evidence_reuse": 0.9947229551451188,
+     "flood": 0.9975985591354813,
+     "forgery": 0.9680232558139535,
+     "replay": 0.9971098265895953,
+     "reset_replay": 1.0,
+     "stale_evidence": 1.0
+    },
+    "accepted_by_label": {
+     "burst": [
+      300,
+      300
+     ],
+     "delay": [
+      281,
+      303
+     ],
+     "evidence_reuse": [
+      377,
+      379
+     ],
+     "forgery": [
+      1,
+      4
+     ],
+     "replay": [
+      345,
+      346
+     ],
+     "reset_replay": [
+      350,
+      350
+     ],
+     "stale_evidence": [
+      355,
+      355
+     ]
+    }
+   }
+  }
+ },
+ "counts": {
+  "threat": 7814,
+  "accepted_threat": 2037,
+  "unsafe_accepted": 1695,
+  "by_label": {
+   "benign": 12191,
+   "flood": 4997,
+   "burst": 700,
+   "evidence_reuse": 379,
+   "reset_replay": 350,
+   "replay": 346,
+   "delay": 343,
+   "stale_evidence": 355,
+   "forgery": 344
+  },
+  "accepted_by_label": {
+   "benign": 10363,
+   "burst": 300,
+   "evidence_reuse": 379,
+   "reset_replay": 350,
+   "replay": 346,
+   "delay": 303,
+   "stale_evidence": 355,
+   "forgery": 4
+  }
+ },
+ "classification": {
+  "reason lookup": {
+   "macro_f1": 0.3026020079159425,
+   "accuracy": 0.8631842039490127,
+   "per_class": {
+    "benign": 0.905510911376014,
+    "replay": 0.0,
+    "delay": 0.0,
+    "stale_evidence": 0.0,
+    "evidence_reuse": 0.0,
+    "forgery": 0.3616557734204793,
+    "flood": 0.9719898852363353,
+    "reset_replay": 0.0,
+    "burst": 0.48426150121065376
+   }
+  },
+  "logistic regression": {
+   "macro_f1": 0.8167017048755159,
+   "accuracy": 0.9320669832541865,
+   "per_class": {
+    "benign": 0.9825677461996034,
+    "replay": 0.9700427960057061,
+    "delay": 0.5966101694915255,
+    "stale_evidence": 0.8029197080291971,
+    "evidence_reuse": 0.983957219251337,
+    "forgery": 0.4940119760479042,
+    "flood": 0.9352609758690337,
+    "reset_replay": 0.9446693657219973,
+    "burst": 0.6402753872633391
+   }
+  },
+  "logistic regression, masked (CAMS)": {
+   "macro_f1": 0.8177668284949411,
+   "accuracy": 0.9325168707823044,
+   "per_class": {
+    "benign": 0.9829458644753686,
+    "replay": 0.9700427960057061,
+    "delay": 0.5966101694915255,
+    "stale_evidence": 0.8029197080291971,
+    "evidence_reuse": 0.983957219251337,
+    "forgery": 0.4940119760479042,
+    "flood": 0.9354598617756512,
+    "reset_replay": 0.9536784741144414,
+    "burst": 0.6402753872633391
+   }
+  },
+  "random forest": {
+   "macro_f1": 0.9021763565672326,
+   "accuracy": 0.9645088727818045,
+   "per_class": {
+    "benign": 0.9918752564628642,
+    "replay": 0.9853801169590644,
+    "delay": 0.8025682182985554,
+    "stale_evidence": 0.9818688981868898,
+    "evidence_reuse": 0.9812834224598931,
+    "forgery": 0.5617566331198536,
+    "flood": 0.9581733264141152,
+    "reset_replay": 0.9668508287292817,
+    "burst": 0.8898305084745762
+   }
+  },
+  "random forest, masked": {
+   "macro_f1": 0.9021763565672326,
+   "accuracy": 0.9645088727818045,
+   "per_class": {
+    "benign": 0.9918752564628642,
+    "replay": 0.9853801169590644,
+    "delay": 0.8025682182985554,
+    "stale_evidence": 0.9818688981868898,
+    "evidence_reuse": 0.9812834224598931,
+    "forgery": 0.5617566331198536,
+    "flood": 0.9581733264141152,
+    "reset_replay": 0.9668508287292817,
+    "burst": 0.8898305084745762
+   }
+  },
+  "gradient boosting": {
+   "macro_f1": 0.8859534143312738,
+   "accuracy": 0.957310672331917,
+   "per_class": {
+    "benign": 0.9897596828805021,
+    "replay": 0.9812409812409812,
+    "delay": 0.7390029325513197,
+    "stale_evidence": 0.9764868603042877,
+    "evidence_reuse": 0.9812834224598931,
+    "forgery": 0.5493562231759657,
+    "flood": 0.9523908958028816,
+    "reset_replay": 0.957592339261286,
+    "burst": 0.8464673913043478
+   }
+  },
+  "gradient boosting, masked": {
+   "macro_f1": 0.8870145705729069,
+   "accuracy": 0.9576605848537866,
+   "per_class": {
+    "benign": 0.9900515995872033,
+    "replay": 0.9812409812409812,
+    "delay": 0.7390029325513197,
+    "stale_evidence": 0.9764868603042877,
+    "evidence_reuse": 0.9812834224598931,
+    "forgery": 0.5493562231759657,
+    "flood": 0.9523908958028816,
+    "reset_replay": 0.9668508287292817,
+    "burst": 0.8464673913043478
+   }
+  },
+  "mask": {
+   "OK": [
+    "benign",
+    "burst",
+    "delay",
+    "evidence_reuse",
+    "forgery",
+    "replay",
+    "reset_replay",
+    "stale_evidence"
+   ],
+   "BAD_CMD_TAG": [
+    "benign",
+    "flood",
+    "forgery"
+   ],
+   "CONDITION": [
+    "benign",
+    "burst",
+    "delay"
+   ],
+   "RATE": [
+    "benign",
+    "burst"
+   ],
+   "BAD_EV_TAG": [
+    "benign",
+    "forgery"
+   ]
+  }
+ }
+}

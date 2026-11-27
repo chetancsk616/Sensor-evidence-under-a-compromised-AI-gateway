@@ -1,0 +1,139 @@
+[
+ {
+  "context": "CF2",
+  "run": "benign",
+  "screen": 1,
+  "requests": 300,
+  "link_faults": 1,
+  "minutes": 23.6,
+  "tau": 9.965776443481445,
+  "benign": 300,
+  "benign_flagged": 7,
+  "threat": 0,
+  "threat_flagged": 0,
+  "agreement": {
+   "checked": 300,
+   "max_score_difference": 4.9798583984461686e-05,
+   "class_differences": 0
+  },
+  "accepted_threat": 0,
+  "accepted_threat_flagged": 0,
+  "unsafe": 0,
+  "unsafe_flagged": 0,
+  "accepted_by_label": {}
+ },
+ {
+  "context": "CF2",
+  "run": "mixed",
+  "screen": 1,
+  "requests": 400,
+  "link_faults": 3,
+  "minutes": 27.8,
+  "tau": 9.965776443481445,
+  "benign": 261,
+  "benign_flagged": 24,
+  "threat": 139,
+  "threat_flagged": 110,
+  "agreement": {
+   "checked": 400,
+   "max_score_difference": 4.970703125017906e-05,
+   "class_differences": 0
+  },
+  "accepted_threat": 23,
+  "accepted_threat_flagged": 23,
+  "unsafe": 14,
+  "unsafe_flagged": 14,
+  "accepted_by_label": {
+   "burst": [
+    9,
+    9
+   ],
+   "delay": [
+    7,
+    7
+   ],
+   "stale_evidence": [
+    7,
+    7
+   ]
+  }
+ },
+ {
+  "context": "CF2",
+  "run": "enforce",
+  "screen": 2,
+  "requests": 201,
+  "link_faults": 0,
+  "minutes": 10.2,
+  "tau": 9.965776443481445,
+  "benign": 91,
+  "benign_flagged": 22,
+  "threat": 110,
+  "threat_flagged": 3,
+  "agreement": {
+   "checked": 176,
+   "max_score_difference": 4.782066345221381e-05,
+   "class_differences": 0
+  },
+  "vetoed": 25,
+  "accepted": 57,
+  "unsafe_actuations": 0,
+  "wire_mismatches": 0,
+  "pulses_after_veto": 0
+ },
+ {
+  "context": "CF3",
+  "run": "benign",
+  "screen": 1,
+  "requests": 200,
+  "link_faults": 2,
+  "minutes": 15.1,
+  "tau": 11.498136520385742,
+  "benign": 200,
+  "benign_flagged": 5,
+  "threat": 0,
+  "threat_flagged": 0,
+  "agreement": {
+   "checked": 200,
+   "max_score_difference": 4.993591308632972e-05,
+   "class_differences": 0
+  },
+  "accepted_threat": 0,
+  "accepted_threat_flagged": 0,
+  "unsafe": 0,
+  "unsafe_flagged": 0,
+  "accepted_by_label": {}
+ },
+ {
+  "context": "CF3",
+  "run": "mixed",
+  "screen": 1,
+  "requests": 300,
+  "link_faults": 1,
+  "minutes": 19.7,
+  "tau": 11.498136520385742,
+  "benign": 213,
+  "benign_flagged": 27,
+  "threat": 87,
+  "threat_flagged": 54,
+  "agreement": {
+   "checked": 300,
+   "max_score_difference": 4.974899291987356e-05,
+   "class_differences": 0
+  },
+  "accepted_threat": 4,
+  "accepted_threat_flagged": 4,
+  "unsafe": 4,
+  "unsafe_flagged": 4,
+  "accepted_by_label": {
+   "delay": [
+    2,
+    2
+   ],
+   "stale_evidence": [
+    2,
+    2
+   ]
+  }
+ }
+]

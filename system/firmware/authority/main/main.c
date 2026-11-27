@@ -1,8 +1,9 @@
 /* Authority (board 1). Connects the portable core to the hardware modules.
  *
  * Platform commands, all test instrumentation outside the attacker model:
- *   suite <hmac|ecdsa> | sys | restart | resetat <us> | nvsbench <n>
- * Everything else is handled by shell_authority(). */
+ *   suite <hmac|ecdsa> | sys | restart | resetat <us> | nvsbench <n> | screenbench <n>
+ * Everything else is handled by shell_authority(). The screen (off by default) uses the model
+ * compiled in for the current architecture and freshness, if there is one. */
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
@@ -16,6 +17,7 @@
 #include "bsp.h"
 #include "keyring.h"
 #include "keys.h"
+#include "screen_model.h"
 #include "shell.h"
 
 #define ACT_GPIO GPIO_NUM_25
@@ -27,6 +29,7 @@
 static authority_t s_auth;
 static authority_keys_t s_keys;
 static bsp_adc_t s_adc;
+static screen_t s_screen;
 
 /* Progress through the latest request, kept in RTC memory so it survives an injected reset. */
 static RTC_NOINIT_ATTR uint32_t s_magic, s_stage, s_mask;
@@ -139,6 +142,47 @@ static void cmd_sys(void)
     bsp_console_print(NULL, "#OK");
 }
 
+/* The compiled-in model for the current configuration, or NULL (features only). */
+static void select_model(void)
+{
+    s_screen.model = NULL;
+    for (size_t i = 0; i < sizeof(SCREEN_MODELS) / sizeof(SCREEN_MODELS[0]); i++) {
+        if (SCREEN_MODELS[i].arch == (char)s_auth.cfg.arch && SCREEN_MODELS[i].fresh == (int)s_auth.cfg.fresh) {
+            s_screen.model = (const screen_model_t *)(const void *)SCREEN_MODELS[i].words;
+        }
+    }
+}
+
+/* Times n scorings and classifications on a copy of the screen, so its history is untouched. */
+static void cmd_screenbench(uint64_t n)
+{
+    static screen_t copy;
+    if (s_screen.model == NULL) {
+        bsp_console_print(NULL, "#ERR,no model");
+        return;
+    }
+    copy = s_screen;
+    screen_obs_t o = { .cmd_auth = true, .cmd_ctr = 1, .pulse_ms = 50, .ev_present = true, .ev_auth = true,
+                       .ev_ctr = 1, .ev_has_ms = true, .ev_ms = 1, .value = 3000 };
+    for (uint64_t i = 1; i <= n; i++) {
+        o.t_us = (int64_t)i * 1000000;
+        o.cmd_ctr = i * 1000;
+        o.ev_ms = i * 997;
+        o.ev_ctr = ((uint64_t)1 << 32) | i;
+        const int64_t t0 = esp_timer_get_time();
+        screen_score(&copy, &o);
+        const int64_t t1 = esp_timer_get_time();
+        screen_finish(&copy, &o, EV_OK);
+        printf("BENCH,%" PRId64 ",%" PRId64 "\n", t1 - t0, esp_timer_get_time() - t1);
+        if (i % 100 == 0) {
+            vTaskDelay(1);
+        }
+    }
+    printf("INFO,screen_state_bytes,%u\nINFO,screen_model_bytes,%u\n", (unsigned)sizeof(screen_t),
+           (unsigned)sizeof(screen_model_t));
+    bsp_console_print(NULL, "#OK");
+}
+
 /* Times n writes of a state record, in a separate namespace. */
 static void cmd_nvsbench(uint64_t n)
 {
@@ -174,6 +218,8 @@ static void platform_command(char *line)
         bsp_console_print(NULL, "#OK");
     } else if (argc == 2 && strcmp(argv[0], "nvsbench") == 0 && codec_parse_u64(argv[1], 100000, &v)) {
         cmd_nvsbench(v);
+    } else if (argc == 2 && strcmp(argv[0], "screenbench") == 0 && codec_parse_u64(argv[1], 100000, &v)) {
+        cmd_screenbench(v);
     } else if (argc == 1 && strcmp(argv[0], "restart") == 0) {
         bsp_console_print(NULL, "#OK");
         bsp_console_drain();
@@ -210,6 +256,9 @@ void app_main(void)
     authority_config_t cfg;
     authority_default_config(&cfg);
     const bool ready = authority_init(&s_auth, &cfg, &p, boot);
+    screen_reset(&s_screen); /* off until the harness selects a mode */
+    s_auth.screen = &s_screen;
+    select_model();
     bsp_console_print(NULL, ready ? "BOOT,ready" : "BOOT,ready,state_unreadable");
 
     static codec_line_t line;
@@ -228,6 +277,7 @@ void app_main(void)
             if (!shell_authority(&s_auth, line.buf, bsp_console_print, NULL)) {
                 platform_command(line.buf);
             }
+            select_model(); /* the configuration may have changed */
         }
     }
 }

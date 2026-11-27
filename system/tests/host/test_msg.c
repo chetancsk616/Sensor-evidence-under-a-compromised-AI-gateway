@@ -39,7 +39,7 @@ static void command_bad(void)
 
 static void evidence_round_trip(void)
 {
-    msg_evidence_t e = { "sens01", (7ull << 32) | 3, N, 3021 }, back;
+    msg_evidence_t e = { "sens01", (7ull << 32) | 3, N, 3021, false, 0 }, back;
     char body[EV_BODY_MAX + 1];
     CHECK(msg_format_evidence(&e, body, sizeof(body)));
     CHECK_STR(body, "E1|sens01|30064771075|" N "|3021");

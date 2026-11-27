@@ -38,6 +38,8 @@ sensor_status_t sensor_read(sensor_node_t *s, const char *nonce, char *body, siz
     memcpy(e.nonce, nonce, EV_NONCE_HEX + 1);
     e.ctr = ((uint64_t)s->boot << 32) | ++s->seq;
     e.value = (uint16_t)v;
+    e.has_ms = s->timed;
+    e.ms = s->timed ? (uint64_t)(s->p.now_us(s->p.ctx) / 1000) : 0;
     const bool formatted = msg_format_evidence(&e, body, body_cap);
     const int64_t t0 = s->p.now_us(s->p.ctx);
     if (!formatted || !s->p.sign(s->p.ctx, body, tag, tag_cap)) {

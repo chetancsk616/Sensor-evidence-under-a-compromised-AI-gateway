@@ -29,7 +29,7 @@ static void cmd_req(authority_t *a, int argc, char **argv, shell_out_fn out, voi
     }
     const authority_decision_t d = authority_request(a, &q);
 
-    char l[200];
+    char l[256];
     static const auth_stage_t SHOWN[] = { STAGE_CMD_AUTH, STAGE_SENSOR, STAGE_POLICY, STAGE_COMMITTED, STAGE_ACTED };
     int w = snprintf(l, sizeof(l), "TIM");
     for (size_t i = 0; i < sizeof(SHOWN) / sizeof(SHOWN[0]); i++) {
@@ -39,6 +39,15 @@ static void cmd_req(authority_t *a, int argc, char **argv, shell_out_fn out, voi
     snprintf(l, sizeof(l), "RES,%s,%s,%" PRId64 ",%d,%" PRId64, d.reason == EV_OK ? "ACCEPT" : "REJECT",
              ev_reason_name(d.reason), d.total_us, d.value, d.store_us);
     out(ctx, l);
+    if (a->screen != NULL && a->screen->mode != SCREEN_OFF) {
+        const screen_result_t *s = &a->screen->last;
+        const float tau = a->screen->model != NULL ? a->screen->model->tau : 0.0f;
+        int n = snprintf(l, sizeof(l), "SCR,%.4f,%.4f,%d,%d,", (double)s->score, (double)tau, s->cls, s->vetoed);
+        for (int i = 0; i < SCREEN_FEATURES && n > 0 && (size_t)n < sizeof(l); i++) {
+            n += snprintf(l + n, sizeof(l) - (size_t)n, i ? ";%.0f" : "%.0f", (double)s->f[i]);
+        }
+        out(ctx, l);
+    }
     out(ctx, "#OK");
 }
 
@@ -105,7 +114,8 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
     }
     memcpy(name, line, head);
     if (strcmp(name, "req") != 0 && strcmp(name, "chal") != 0 && strcmp(name, "receipt") != 0 &&
-        strcmp(name, "mode") != 0 && strcmp(name, "clear") != 0 && strcmp(name, "info") != 0 && !is_option(name)) {
+        strcmp(name, "mode") != 0 && strcmp(name, "clear") != 0 && strcmp(name, "info") != 0 &&
+        strcmp(name, "screen") != 0 && !is_option(name)) {
         return false;
     }
     const int argc = codec_split_args(line, argv, SHELL_MAX_ARGS);
@@ -136,6 +146,15 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
         c.arch = (auth_arch_t)argv[1][0];
         c.fresh = (fresh_mode_t)(argv[2][0] - '0');
         out(ctx, argv[2][0] >= '0' && authority_configure(a, &c) ? "#OK" : "#ERR,bad mode");
+    } else if (strcmp(name, "screen") == 0 && argc == 2) { /* 0 off, 1 observe, 2 enforce */
+        uint64_t v = 0;
+        if (a->screen != NULL && codec_parse_u64(argv[1], SCREEN_ENFORCE, &v)) {
+            a->screen->mode = (screen_mode_t)v;
+            screen_reset(a->screen);
+            out(ctx, "#OK");
+        } else {
+            out(ctx, "#ERR,no screen");
+        }
     } else if (strcmp(name, "clear") == 0 && argc == 1) {
         out(ctx, authority_clear(a) ? "#OK" : "#ERR,clear failed");
     } else if (strcmp(name, "info") == 0 && argc == 1) {
@@ -151,6 +170,11 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
 
 bool shell_sensor(sensor_node_t *s, char *line, shell_out_fn out, void *ctx)
 {
+    if (strcmp(line, "timed 0") == 0 || strcmp(line, "timed 1") == 0) { /* instrumentation */
+        s->timed = line[6] == '1';
+        out(ctx, "#OK");
+        return true;
+    }
     if (strncmp(line, "read", 4) != 0 || (line[4] != ' ' && line[4] != '\0')) {
         return false;
     }

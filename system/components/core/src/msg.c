@@ -47,13 +47,17 @@ bool msg_parse_command(const char *body, msg_command_t *out)
 bool msg_parse_evidence(const char *body, msg_evidence_t *out)
 {
     char buf[EV_BODY_MAX + 1];
-    char *f[5];
-    uint64_t value;
-    if (!copy_body(body, buf) || !codec_split_fields(buf, f, 5) || strcmp(f[0], "E1") != 0 ||
-        !copy_id(f[1], out->node) || !codec_parse_u64(f[2], UINT64_MAX, &out->ctr) ||
-        !codec_is_hex(f[3], EV_NONCE_HEX) || !codec_parse_u64(f[4], EV_ADC_MAX, &value)) {
+    char *f[6];
+    uint64_t value, ms = 0;
+    const bool timed = strncmp(body, "E2|", 3) == 0;
+    if (!copy_body(body, buf) || !codec_split_fields(buf, f, timed ? 6 : 5) ||
+        strcmp(f[0], timed ? "E2" : "E1") != 0 || !copy_id(f[1], out->node) ||
+        !codec_parse_u64(f[2], UINT64_MAX, &out->ctr) || !codec_is_hex(f[3], EV_NONCE_HEX) ||
+        !codec_parse_u64(f[4], EV_ADC_MAX, &value) || (timed && !codec_parse_u64(f[5], UINT64_MAX, &ms))) {
         return false;
     }
+    out->has_ms = timed;
+    out->ms = ms;
     memcpy(out->nonce, f[3], EV_NONCE_HEX + 1);
     out->value = (uint16_t)value;
     return true;
@@ -61,7 +65,12 @@ bool msg_parse_evidence(const char *body, msg_evidence_t *out)
 
 bool msg_format_evidence(const msg_evidence_t *e, char *out, size_t n)
 {
-    const int w = snprintf(out, n, "E1|%s|%" PRIu64 "|%s|%u", e->node, e->ctr, e->nonce, (unsigned)e->value);
+    int w = snprintf(out, n, "%s|%s|%" PRIu64 "|%s|%u", e->has_ms ? "E2" : "E1", e->node, e->ctr, e->nonce,
+                     (unsigned)e->value);
+    if (e->has_ms && w > 0 && (size_t)w < n) {
+        const int more = snprintf(out + w, n - (size_t)w, "|%" PRIu64, e->ms);
+        w = more > 0 ? w + more : -1;
+    }
     return w > 0 && (size_t)w < n;
 }
 

@@ -6,6 +6,7 @@
 #include "freshness.h"
 #include "msg.h"
 #include "policy.h"
+#include "screen.h"
 #include "state.h"
 
 typedef enum { ARCH_GATEWAY = 'A', ARCH_DIRECT = 'B', ARCH_SIGNED_NODE = 'C' } auth_arch_t;
@@ -66,6 +67,7 @@ typedef struct {
     volatile bool pulsing;
     volatile bool pulse_finished;     /* set by authority_pulse_ended, consumed by authority_poll */
     volatile int64_t last_end_us;
+    screen_t *screen; /* optional, set by the platform after authority_init; NULL = none */
 } authority_t;
 
 typedef struct {

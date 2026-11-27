@@ -156,12 +156,16 @@ static void boot_authority(sim_t *s, const authority_config_t *cfg)
     };
     authority_config_t copy = *cfg;
     authority_init(&s->auth, &copy, &p, ++s->auth_boot);
+    s->auth.screen = &s->screen;
+    screen_reset(&s->screen); /* history is in RAM; mode and model are configuration */
 }
 
 static void boot_sensor(sim_t *s)
 {
     const sensor_platform_t p = { .ctx = s, .now_us = p_now, .read_sensor = p_read, .sign = p_sensor_sign };
+    const bool timed = s->sensor.timed; /* the harness restores its settings after a restart */
     sensor_init(&s->sensor, "sens01", &p, ++s->sensor_boot);
+    s->sensor.timed = timed;
 }
 
 void sim_init(sim_t *s)

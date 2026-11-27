@@ -5,7 +5,7 @@
 static const char *const REASONS[EV_REASON_COUNT] = {
     "OK",           "BAD_FORM",  "BAD_CMD_TAG", "BAD_CMD_FIELDS", "WRONG_DEVICE",  "NO_CHAL",    "CHAL_EXPIRED",
     "STALE_CMD",    "BAD_VALUE", "SENSOR_FAIL", "BAD_EV_TAG",     "BAD_EV_FIELDS", "WRONG_NODE", "STALE_EV",
-    "CONDITION",    "OVER_LIMIT", "RATE",       "STORE_FAIL",     "ACT_FAIL",      "NOT_READY",
+    "CONDITION",    "OVER_LIMIT", "RATE",       "STORE_FAIL",     "ACT_FAIL",      "NOT_READY",  "SCREENED",
 };
 
 const char *ev_reason_name(ev_reason_t r)

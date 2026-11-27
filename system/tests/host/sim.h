@@ -23,6 +23,9 @@ typedef struct {
     sensor_node_t sensor;
     sensor_keys_t skeys;
 
+    screen_t screen;
+    screen_model_t model; /* used when screen.model points here */
+
     uint8_t flash[STATE_BLOB_LEN];  /* authority non-volatile record */
     size_t flash_len;               /* 0 = empty */
     uint32_t auth_boot, sensor_boot;

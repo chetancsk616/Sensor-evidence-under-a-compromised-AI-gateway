@@ -53,9 +53,9 @@ record() { # name, log, exit status
     if [ "$3" -ne 0 ]; then fail=1; echo "FAILED: $1 (see $2)"; grep -E 'FAIL|ERROR|runtime error' "$2" | head -20; fi
 }
 
-for t in codec msg state freshness policy suite authority sensor crash; do
+for t in codec msg state freshness policy suite authority sensor crash screen; do
     extra=()
-    case "$t" in authority | sensor | crash) extra=("$HERE/sim.c") ;; esac
+    case "$t" in authority | sensor | crash | screen) extra=("$HERE/sim.c") ;; esac
     gcc -std=c11 -D_POSIX_C_SOURCE=200809L -g -O0 -Wall -Wextra -Wno-unused-function --coverage "${INC[@]}" \
         "$HERE/test_$t.c" "${extra[@]}" "$OUT"/cov/*.o "$OUT/mbed/libmbed.a" -o "$OUT/test_$t"
     set +e
@@ -81,7 +81,7 @@ grep '^CRASH,' "$REPORT/crash.log" | cut -d, -f2- > "$REPORT/crash.csv" || true
 
 # The same tests again under AddressSanitizer and UndefinedBehaviorSanitizer, then the fuzzer.
 SAN=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
-for t in codec msg state freshness policy suite authority sensor crash; do
+for t in codec msg state freshness policy suite authority sensor crash screen; do
     gcc -std=c11 -D_POSIX_C_SOURCE=200809L -g -O1 -w "${SAN[@]}" "${INC[@]}" "$HERE/test_$t.c" "$HERE/sim.c" \
         "${SRC[@]}" "$OUT/mbed/libmbed.a" -o "$OUT/san/test_$t"
     set +e

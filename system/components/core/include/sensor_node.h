@@ -15,6 +15,7 @@ typedef struct {
     uint32_t boot; /* persisted by the platform and increased on every start */
     uint32_t seq;
     int samples;
+    bool timed; /* sign the reading time too (E2) */
 } sensor_node_t;
 
 typedef enum { SENSOR_OK, SENSOR_BAD_NONCE, SENSOR_READ_FAIL, SENSOR_EXHAUSTED, SENSOR_SIGN_FAIL } sensor_status_t;

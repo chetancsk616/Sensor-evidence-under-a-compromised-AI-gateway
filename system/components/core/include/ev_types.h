@@ -32,6 +32,7 @@ typedef enum {
     EV_STORE_FAIL,
     EV_ACT_FAIL,
     EV_NOT_READY,
+    EV_SCREENED, /* vetoed by the optional screen after every base check had passed */
     EV_REASON_COUNT
 } ev_reason_t;
 
