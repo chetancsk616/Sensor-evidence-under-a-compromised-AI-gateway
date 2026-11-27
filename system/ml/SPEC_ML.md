@@ -165,3 +165,13 @@ and temperature 0.7; the model names and digests are recorded.
    changes were made.** New limitations: a reset clears the screen's memory, including vetoed
    commands; after a long silence a gateway can hide a delay of up to 1 ms per 10 s of silence; an
    attack that shows only in the six classifier-only features is named but not vetoed.
+5. 2026-11-27, after the small-model test on the boards: both unsafe actuations with the screen blocking
+   came from a command that had been vetoed and was sent again after the gateway reset the authority.
+   The veto was held only in memory. Change: **a vetoed command is now used up** like an executed one,
+   under every freshness mechanism (stored counter: the command and reading counters are written,
+   with nothing marked pending; memory counter: updated; challenge: destroyed). This replaces "before
+   anything is recorded" in 3.2 step 6 for vetoes. It closes that path only: **a command held back and
+   first delivered just after a reset still meets a screen without a clock estimate** (shown by a
+   module test). Detection figures come from observing runs, which the change does not touch. The
+   blocking simulation, the simulated and live blocking gateway episodes and the live blocking
+   traffic were repeated with the same seeds; the earlier ones are kept (results/v2, slm-*-v2).

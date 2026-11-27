@@ -1,17 +1,17 @@
 {
- "when": "2026-11-27T14:34:38+05:30",
+ "when": "2026-11-27T23:49:42+05:30",
  "n": 2000,
  "screen_state_bytes": 984,
  "screen_model_bytes": 15020,
  "score_us": {
-  "median": 41.0,
-  "p99": 47.0,
-  "max": 414
+  "median": 50.0,
+  "p99": 55.0,
+  "max": 399
  },
  "classify_and_update_us": {
-  "median": 55.0,
-  "p99": 61.0,
-  "max": 216
+  "median": 59.0,
+  "p99": 65.0,
+  "max": 217
  },
  "authority_sys": [
   "INFO,idf_version,v5.3.1-dirty",
@@ -22,7 +22,7 @@
   "INFO,prev_stage,0",
   "INFO,prev_stage_mask,0",
   "INFO,free_heap,218572",
-  "INFO,min_free_heap,218216",
+  "INFO,min_free_heap,218344",
   "INFO,stack_free_min,14676"
  ]
 }

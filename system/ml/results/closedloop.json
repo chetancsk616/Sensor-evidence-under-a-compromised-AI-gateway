@@ -24,7 +24,7 @@
      "vetoed": 195
     },
     "mixed, observing": {
-     "accepted": 5132,
+     "accepted": 5131,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -59,7 +59,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5103,
+     "accepted": 5100,
      "good": 4852,
      "good_vetoed": 0,
      "longest_run": 0,
@@ -102,7 +102,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5030,
+     "accepted": 5031,
      "good": 4810,
      "good_vetoed": 0,
      "longest_run": 0,
@@ -110,7 +110,7 @@
      "vetoed": 202
     },
     "mixed, observing": {
-     "accepted": 5062,
+     "accepted": 5063,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -145,15 +145,15 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 4979,
+     "accepted": 4983,
      "good": 4770,
-     "good_vetoed": 2,
+     "good_vetoed": 1,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 211
+     "vetoed": 210
     },
     "mixed, observing": {
-     "accepted": 5025,
+     "accepted": 5026,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -188,7 +188,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5161,
+     "accepted": 5167,
      "good": 4933,
      "good_vetoed": 0,
      "longest_run": 0,
@@ -196,7 +196,7 @@
      "vetoed": 222
     },
     "mixed, observing": {
-     "accepted": 5206,
+     "accepted": 5203,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -244,15 +244,15 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5460,
-     "good": 5162,
-     "good_vetoed": 54,
+     "accepted": 5459,
+     "good": 5161,
+     "good_vetoed": 55,
      "longest_run": 2,
      "unsafe": 178,
-     "vetoed": 874
+     "vetoed": 875
     },
     "mixed, observing": {
-     "accepted": 6164,
+     "accepted": 6163,
      "unsafe": 816,
      "vetoed": 0
     },
@@ -298,7 +298,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5649,
+     "accepted": 5651,
      "good": 5311,
      "good_vetoed": 67,
      "longest_run": 2,
@@ -311,8 +311,8 @@
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4300,
-     "good": 4328,
+     "accepted": 4301,
+     "good": 4329,
      "good_vetoed": 28,
      "longest_run": 2,
      "unsafe": 0,
@@ -334,7 +334,7 @@
      ],
      "later_vetoed": [
       8,
-      779
+      778
      ],
      "trials_all_vetoed": 0
     },
@@ -352,7 +352,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5656,
+     "accepted": 5655,
      "good": 5370,
      "good_vetoed": 90,
      "longest_run": 2,
@@ -360,7 +360,7 @@
      "vetoed": 902
     },
     "mixed, observing": {
-     "accepted": 6398,
+     "accepted": 6397,
      "unsafe": 851,
      "vetoed": 0
     },
@@ -373,8 +373,8 @@
      "vetoed": 27
     },
     "quiet, observing": {
-     "accepted": 4319,
-     "unsafe": 20,
+     "accepted": 4318,
+     "unsafe": 19,
      "vetoed": 0
     }
    }
@@ -406,16 +406,16 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5478,
+     "accepted": 5480,
      "good": 5187,
-     "good_vetoed": 79,
+     "good_vetoed": 78,
      "longest_run": 2,
      "unsafe": 221,
      "vetoed": 882
     },
     "mixed, observing": {
-     "accepted": 6235,
-     "unsafe": 884,
+     "accepted": 6233,
+     "unsafe": 883,
      "vetoed": 0
     },
     "quiet, enforcing": {
@@ -465,10 +465,10 @@
      "good_vetoed": 68,
      "longest_run": 3,
      "unsafe": 222,
-     "vetoed": 891
+     "vetoed": 892
     },
     "mixed, observing": {
-     "accepted": 6342,
+     "accepted": 6344,
      "unsafe": 870,
      "vetoed": 0
     },
@@ -504,7 +504,7 @@
     },
     "unused_readings": {
      "first_vetoed": [
-      1,
+      0,
       99
      ],
      "later_vetoed": [
@@ -516,25 +516,25 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5259,
-     "good": 5140,
-     "good_vetoed": 54,
+     "accepted": 5257,
+     "good": 5138,
+     "good_vetoed": 52,
      "longest_run": 2,
      "unsafe": 8,
-     "vetoed": 542
+     "vetoed": 540
     },
     "mixed, observing": {
-     "accepted": 5638,
+     "accepted": 5635,
      "unsafe": 290,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4185,
-     "good": 4201,
-     "good_vetoed": 16,
-     "longest_run": 2,
+     "accepted": 4183,
+     "good": 4200,
+     "good_vetoed": 17,
+     "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 16
+     "vetoed": 17
     },
     "quiet, observing": {
      "accepted": 4200,
@@ -562,7 +562,7 @@
       99
      ],
      "later_vetoed": [
-      2,
+      1,
       756
      ],
      "trials_all_vetoed": 0
@@ -571,14 +571,14 @@
    "traffic": {
     "mixed, enforcing": {
      "accepted": 5337,
-     "good": 5210,
-     "good_vetoed": 34,
+     "good": 5209,
+     "good_vetoed": 33,
      "longest_run": 2,
      "unsafe": 6,
-     "vetoed": 497
+     "vetoed": 496
     },
     "mixed, observing": {
-     "accepted": 5683,
+     "accepted": 5685,
      "unsafe": 276,
      "vetoed": 0
     },
@@ -616,23 +616,23 @@
       98
      ],
      "later_vetoed": [
-      6,
-      795
+      5,
+      794
      ],
      "trials_all_vetoed": 0
     }
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5283,
-     "good": 5165,
-     "good_vetoed": 64,
+     "accepted": 5280,
+     "good": 5162,
+     "good_vetoed": 62,
      "longest_run": 2,
      "unsafe": 6,
-     "vetoed": 582
+     "vetoed": 580
     },
     "mixed, observing": {
-     "accepted": 5690,
+     "accepted": 5689,
      "unsafe": 302,
      "vetoed": 0
     },
@@ -678,23 +678,23 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5229,
+     "accepted": 5228,
      "good": 5118,
-     "good_vetoed": 52,
+     "good_vetoed": 53,
      "longest_run": 2,
      "unsafe": 13,
-     "vetoed": 517
+     "vetoed": 518
     },
     "mixed, observing": {
-     "accepted": 5601,
+     "accepted": 5597,
      "unsafe": 286,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4191,
-     "good": 4211,
+     "accepted": 4190,
+     "good": 4210,
      "good_vetoed": 20,
-     "longest_run": 2,
+     "longest_run": 1,
      "unsafe": 0,
      "vetoed": 20
     },
@@ -732,25 +732,25 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5281,
-     "good": 5132,
-     "good_vetoed": 43,
+     "accepted": 5278,
+     "good": 5130,
+     "good_vetoed": 42,
      "longest_run": 2,
      "unsafe": 6,
-     "vetoed": 553
+     "vetoed": 552
     },
     "mixed, observing": {
-     "accepted": 5654,
+     "accepted": 5652,
      "unsafe": 299,
      "vetoed": 0
     },
     "quiet, enforcing": {
      "accepted": 4316,
-     "good": 4334,
-     "good_vetoed": 18,
-     "longest_run": 2,
+     "good": 4333,
+     "good_vetoed": 17,
+     "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 18
+     "vetoed": 17
     },
     "quiet, observing": {
      "accepted": 4333,
@@ -769,8 +769,8 @@
       100
      ],
      "later_vetoed": [
-      6,
-      764
+      5,
+      763
      ],
      "trials_all_vetoed": 0
     },
@@ -799,25 +799,25 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 6105,
-     "good": 5950,
-     "good_vetoed": 65,
+     "accepted": 6103,
+     "good": 5949,
+     "good_vetoed": 64,
      "longest_run": 3,
      "unsafe": 6,
-     "vetoed": 172
+     "vetoed": 171
     },
     "mixed, observing": {
-     "accepted": 6273,
+     "accepted": 6276,
      "unsafe": 97,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4354,
+     "accepted": 4353,
      "good": 4383,
-     "good_vetoed": 29,
+     "good_vetoed": 30,
      "longest_run": 2,
      "unsafe": 0,
-     "vetoed": 29
+     "vetoed": 30
     },
     "quiet, observing": {
      "accepted": 4383,
@@ -864,25 +864,25 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5994,
-     "good": 5876,
-     "good_vetoed": 48,
+     "accepted": 5996,
+     "good": 5874,
+     "good_vetoed": 45,
      "longest_run": 2,
      "unsafe": 3,
-     "vetoed": 172
+     "vetoed": 169
     },
     "mixed, observing": {
-     "accepted": 6164,
+     "accepted": 6163,
      "unsafe": 104,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4230,
+     "accepted": 4229,
      "good": 4257,
-     "good_vetoed": 27,
+     "good_vetoed": 28,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 27
+     "vetoed": 28
     },
     "quiet, observing": {
      "accepted": 4257,
@@ -930,14 +930,14 @@
    "traffic": {
     "mixed, enforcing": {
      "accepted": 5894,
-     "good": 5777,
+     "good": 5776,
      "good_vetoed": 52,
-     "longest_run": 2,
+     "longest_run": 1,
      "unsafe": 5,
      "vetoed": 156
     },
     "mixed, observing": {
-     "accepted": 6050,
+     "accepted": 6049,
      "unsafe": 87,
      "vetoed": 0
     },
@@ -994,12 +994,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5947,
-     "good": 5793,
-     "good_vetoed": 32,
-     "longest_run": 2,
+     "accepted": 5945,
+     "good": 5792,
+     "good_vetoed": 31,
+     "longest_run": 1,
      "unsafe": 3,
-     "vetoed": 137
+     "vetoed": 136
     },
     "mixed, observing": {
      "accepted": 6080,
@@ -1007,10 +1007,10 @@
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4222,
-     "good": 4245,
+     "accepted": 4221,
+     "good": 4244,
      "good_vetoed": 23,
-     "longest_run": 2,
+     "longest_run": 1,
      "unsafe": 0,
      "vetoed": 23
     },
@@ -1029,8 +1029,8 @@
       100
      ],
      "later_vetoed": [
-      8,
-      764
+      7,
+      763
      ],
      "trials_all_vetoed": 0
     },
@@ -1059,12 +1059,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5903,
-     "good": 5766,
-     "good_vetoed": 40,
+     "accepted": 5907,
+     "good": 5763,
+     "good_vetoed": 37,
      "longest_run": 2,
      "unsafe": 4,
-     "vetoed": 141
+     "vetoed": 138
     },
     "mixed, observing": {
      "accepted": 6044,
@@ -1072,10 +1072,10 @@
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4207,
-     "good": 4227,
+     "accepted": 4206,
+     "good": 4226,
      "good_vetoed": 20,
-     "longest_run": 2,
+     "longest_run": 1,
      "unsafe": 0,
      "vetoed": 20
     },

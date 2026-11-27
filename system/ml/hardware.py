@@ -173,10 +173,15 @@ def bench(target: Target) -> dict:
     return out
 
 
-def traffic(target: Target, scale: float) -> list[dict]:
-    summaries = []
+def traffic(target: Target, scale: float, only: str | None = None) -> list[dict]:
+    """only: repeat just the runs of that name, keeping the other summaries."""
+    saved = OUT / "traffic.json"
+    summaries = json.loads(saved.read_text()) if only and saved.exists() else []
     for (arch, fresh), name, screen, requests, rate in RUNS:
+        if only and name != only:
+            continue
         ctx = context_name(arch, fresh)
+        summaries = [s for s in summaries if (s["context"], s["run"]) != (ctx, name)]
         model = Model.from_buffer_copy((HERE / "models" / f"{ctx}_{REPEAT}.bin").read_bytes())
         requests = max(20, int(requests * scale))
         target.start(arch, fresh, screen)
@@ -243,6 +248,7 @@ def main() -> None:
     ap.add_argument("--auth", required=True)
     ap.add_argument("--sensor", required=True)
     ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--only", choices=("benign", "mixed", "enforce"), help="repeat only these runs")
     ap.add_argument("what", choices=("bench", "traffic"))
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -254,7 +260,7 @@ def main() -> None:
             (OUT / "bench.json").write_text(json.dumps(out, indent=1))
             print(json.dumps(out, indent=1))
         else:
-            traffic(target, args.scale)
+            traffic(target, args.scale, args.only)
             print("DONE")
     finally:
         target.close()

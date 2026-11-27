@@ -1,4 +1,4 @@
-authority.c    lines 98.68% of 227  branches executed 100.00% of 148 taken 85.81% of 148
+authority.c    lines 98.79% of 247  branches executed 100.00% of 160 taken 85.00% of 160
 codec.c        lines 100.00% of 92  branches executed 100.00% of 72  taken 98.61% of 72
 freshness.c    lines 100.00% of 24  branches executed 100.00% of 15  taken 100.00% of 15
 msg.c          lines 100.00% of 47  branches executed 100.00% of 66  taken 87.88% of 66
