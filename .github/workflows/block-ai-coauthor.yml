@@ -1,0 +1,31 @@
+name: Block AI Co-Author Trailers
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check commit history for Claude/Anthropic attribution
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="${{ github.sha }}"
+          else
+            RANGE="${{ github.event.before }}..${{ github.sha }}"
+          fi
+
+          echo "Checking commit range: $RANGE"
+          if git log "$RANGE" --format="%H %an <%ae> %cn <%ce>%n%B" | grep -niE '(Co-Authored-By:.*(claude|anthropic)|noreply@anthropic\.com)'; then
+            echo "::error::Commit(s) contain Claude/Anthropic attribution. Remove Co-Authored-By and force-push."
+            exit 1
+          fi
