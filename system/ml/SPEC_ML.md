@@ -175,3 +175,13 @@ and temperature 0.7; the model names and digests are recorded.
    module test). Detection figures come from observing runs, which the change does not touch. The
    blocking simulation, the simulated and live blocking gateway episodes and the live blocking
    traffic were repeated with the same seeds; the earlier ones are kept (results/v2, slm-*-v2).
+6. 2026-11-28, after all results. **Section 4 (novelty) is replaced.** A targeted search found that the
+   per-feature score is the tail score of ECOD and COPOD (Li et al., 2023, 2020) and that summing the
+   two largest corresponds to the rank truncated product (Dudbridge and Koeleman, 2003). The detector
+   is therefore described as an adaptation of published ingredients to this setting, with no claim of a
+   new learning algorithm. No equivalent was found for the `lead` feature or for keeping history
+   features out of the veto, in a search that was not systematic. The tail extension and the class mask
+   changed no result materially. ECOD was added as a comparison (`compare_ecod.py`, same seven
+   features, same calibration, same repeats; CAMS figures reproduced exactly): accepted threats caught,
+   ECOD against CAMS, C F0 68.4% against 80.1%, C F2 94.7% against 96.9%, C F3 33.4% against 35.5%,
+   B F2 72.8% against 81.7%. The detector itself is unchanged.
