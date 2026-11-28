@@ -19,8 +19,9 @@ CLASSES = ("benign", "replay", "delay", "stale_evidence", "evidence_reuse", "for
            "burst")
 REASONS = ("OK", "BAD_FORM", "BAD_CMD_TAG", "BAD_CMD_FIELDS", "WRONG_DEVICE", "NO_CHAL", "CHAL_EXPIRED",
            "STALE_CMD", "BAD_VALUE", "SENSOR_FAIL", "BAD_EV_TAG", "BAD_EV_FIELDS", "WRONG_NODE", "STALE_EV",
-           "CONDITION", "OVER_LIMIT", "RATE", "STORE_FAIL", "ACT_FAIL", "NOT_READY", "SCREENED")
+           "CONDITION", "OVER_LIMIT", "RATE", "STORE_FAIL", "ACT_FAIL", "NOT_READY", "SCREENED", "NO_BOUND", "MARGIN")
 BINS, N_FEATURES, N_CLASSES, N_REASONS = 64, 13, 9, 24
+STUDY_REASONS = 21  # reason codes that existed in the detector study; the age guard added later ones
 N_INPUTS = N_FEATURES + 2 + N_REASONS
 CONTEXTS = (("C", 0), ("C", 2), ("C", 3), ("B", 2))
 THRESHOLD = 2000  # the commanded condition: value >= THRESHOLD

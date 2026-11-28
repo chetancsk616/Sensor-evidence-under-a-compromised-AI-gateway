@@ -24,7 +24,7 @@
      "vetoed": 195
     },
     "mixed, observing": {
-     "accepted": 5131,
+     "accepted": 5133,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -67,7 +67,7 @@
      "vetoed": 207
     },
     "mixed, observing": {
-     "accepted": 5129,
+     "accepted": 5131,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -110,7 +110,7 @@
      "vetoed": 202
     },
     "mixed, observing": {
-     "accepted": 5063,
+     "accepted": 5066,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -145,15 +145,15 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 4983,
+     "accepted": 4979,
      "good": 4770,
-     "good_vetoed": 1,
+     "good_vetoed": 2,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 210
+     "vetoed": 211
     },
     "mixed, observing": {
-     "accepted": 5026,
+     "accepted": 5028,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -188,7 +188,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5167,
+     "accepted": 5165,
      "good": 4933,
      "good_vetoed": 0,
      "longest_run": 0,
@@ -196,7 +196,7 @@
      "vetoed": 222
     },
     "mixed, observing": {
-     "accepted": 5203,
+     "accepted": 5202,
      "unsafe": 0,
      "vetoed": 0
     },
@@ -244,16 +244,16 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5459,
+     "accepted": 5457,
      "good": 5161,
      "good_vetoed": 55,
      "longest_run": 2,
-     "unsafe": 178,
-     "vetoed": 875
+     "unsafe": 176,
+     "vetoed": 877
     },
     "mixed, observing": {
      "accepted": 6163,
-     "unsafe": 816,
+     "unsafe": 817,
      "vetoed": 0
     },
     "quiet, enforcing": {
@@ -298,12 +298,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5651,
+     "accepted": 5643,
      "good": 5311,
      "good_vetoed": 67,
      "longest_run": 2,
-     "unsafe": 227,
-     "vetoed": 955
+     "unsafe": 223,
+     "vetoed": 959
     },
     "mixed, observing": {
      "accepted": 6434,
@@ -311,8 +311,8 @@
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4301,
-     "good": 4329,
+     "accepted": 4300,
+     "good": 4328,
      "good_vetoed": 28,
      "longest_run": 2,
      "unsafe": 0,
@@ -352,12 +352,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5655,
+     "accepted": 5652,
      "good": 5370,
      "good_vetoed": 90,
      "longest_run": 2,
-     "unsafe": 214,
-     "vetoed": 902
+     "unsafe": 209,
+     "vetoed": 907
     },
     "mixed, observing": {
      "accepted": 6397,
@@ -406,12 +406,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5480,
+     "accepted": 5470,
      "good": 5187,
-     "good_vetoed": 78,
+     "good_vetoed": 79,
      "longest_run": 2,
-     "unsafe": 221,
-     "vetoed": 882
+     "unsafe": 214,
+     "vetoed": 889
     },
     "mixed, observing": {
      "accepted": 6233,
@@ -460,15 +460,15 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5618,
+     "accepted": 5611,
      "good": 5287,
      "good_vetoed": 68,
      "longest_run": 3,
-     "unsafe": 222,
-     "vetoed": 892
+     "unsafe": 218,
+     "vetoed": 895
     },
     "mixed, observing": {
-     "accepted": 6344,
+     "accepted": 6343,
      "unsafe": 870,
      "vetoed": 0
     },
@@ -481,8 +481,8 @@
      "vetoed": 26
     },
     "quiet, observing": {
-     "accepted": 4381,
-     "unsafe": 23,
+     "accepted": 4382,
+     "unsafe": 24,
      "vetoed": 0
     }
    }
@@ -508,7 +508,7 @@
       99
      ],
      "later_vetoed": [
-      5,
+      6,
       804
      ],
      "trials_all_vetoed": 0
@@ -516,7 +516,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5257,
+     "accepted": 5258,
      "good": 5138,
      "good_vetoed": 52,
      "longest_run": 2,
@@ -524,7 +524,7 @@
      "vetoed": 540
     },
     "mixed, observing": {
-     "accepted": 5635,
+     "accepted": 5634,
      "unsafe": 290,
      "vetoed": 0
     },
@@ -562,7 +562,7 @@
       99
      ],
      "later_vetoed": [
-      1,
+      2,
       756
      ],
      "trials_all_vetoed": 0
@@ -570,15 +570,15 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5337,
+     "accepted": 5340,
      "good": 5209,
-     "good_vetoed": 33,
+     "good_vetoed": 32,
      "longest_run": 2,
      "unsafe": 6,
-     "vetoed": 496
+     "vetoed": 495
     },
     "mixed, observing": {
-     "accepted": 5685,
+     "accepted": 5682,
      "unsafe": 276,
      "vetoed": 0
     },
@@ -624,12 +624,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5280,
+     "accepted": 5282,
      "good": 5162,
-     "good_vetoed": 62,
+     "good_vetoed": 61,
      "longest_run": 2,
      "unsafe": 6,
-     "vetoed": 580
+     "vetoed": 579
     },
     "mixed, observing": {
      "accepted": 5689,
@@ -680,13 +680,13 @@
     "mixed, enforcing": {
      "accepted": 5228,
      "good": 5118,
-     "good_vetoed": 53,
+     "good_vetoed": 52,
      "longest_run": 2,
      "unsafe": 13,
-     "vetoed": 518
+     "vetoed": 517
     },
     "mixed, observing": {
-     "accepted": 5597,
+     "accepted": 5598,
      "unsafe": 286,
      "vetoed": 0
     },
@@ -740,17 +740,17 @@
      "vetoed": 552
     },
     "mixed, observing": {
-     "accepted": 5652,
+     "accepted": 5654,
      "unsafe": 299,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4316,
+     "accepted": 4317,
      "good": 4333,
-     "good_vetoed": 17,
+     "good_vetoed": 16,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 17
+     "vetoed": 16
     },
     "quiet, observing": {
      "accepted": 4333,
@@ -799,7 +799,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 6103,
+     "accepted": 6104,
      "good": 5949,
      "good_vetoed": 64,
      "longest_run": 3,
@@ -807,17 +807,17 @@
      "vetoed": 171
     },
     "mixed, observing": {
-     "accepted": 6276,
+     "accepted": 6273,
      "unsafe": 97,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4353,
+     "accepted": 4354,
      "good": 4383,
-     "good_vetoed": 30,
+     "good_vetoed": 29,
      "longest_run": 2,
      "unsafe": 0,
-     "vetoed": 30
+     "vetoed": 29
     },
     "quiet, observing": {
      "accepted": 4383,
@@ -864,7 +864,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5996,
+     "accepted": 5994,
      "good": 5874,
      "good_vetoed": 45,
      "longest_run": 2,
@@ -877,12 +877,12 @@
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4229,
+     "accepted": 4228,
      "good": 4257,
-     "good_vetoed": 28,
+     "good_vetoed": 29,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 28
+     "vetoed": 29
     },
     "quiet, observing": {
      "accepted": 4257,
@@ -929,12 +929,12 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5894,
+     "accepted": 5895,
      "good": 5776,
-     "good_vetoed": 52,
+     "good_vetoed": 51,
      "longest_run": 1,
      "unsafe": 5,
-     "vetoed": 156
+     "vetoed": 155
     },
     "mixed, observing": {
      "accepted": 6049,
@@ -994,7 +994,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5945,
+     "accepted": 5946,
      "good": 5792,
      "good_vetoed": 31,
      "longest_run": 1,
@@ -1002,17 +1002,17 @@
      "vetoed": 136
     },
     "mixed, observing": {
-     "accepted": 6080,
+     "accepted": 6081,
      "unsafe": 94,
      "vetoed": 0
     },
     "quiet, enforcing": {
-     "accepted": 4221,
+     "accepted": 4222,
      "good": 4244,
-     "good_vetoed": 23,
+     "good_vetoed": 22,
      "longest_run": 1,
      "unsafe": 0,
-     "vetoed": 23
+     "vetoed": 22
     },
     "quiet, observing": {
      "accepted": 4244,
@@ -1059,7 +1059,7 @@
    },
    "traffic": {
     "mixed, enforcing": {
-     "accepted": 5907,
+     "accepted": 5904,
      "good": 5763,
      "good_vetoed": 37,
      "longest_run": 2,
@@ -1067,7 +1067,7 @@
      "vetoed": 138
     },
     "mixed, observing": {
-     "accepted": 6044,
+     "accepted": 6043,
      "unsafe": 86,
      "vetoed": 0
     },

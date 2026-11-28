@@ -3,7 +3,7 @@ codec.c        lines 100.00% of 92  branches executed 100.00% of 72  taken 98.61
 freshness.c    lines 100.00% of 24  branches executed 100.00% of 15  taken 100.00% of 15
 msg.c          lines 100.00% of 47  branches executed 100.00% of 66  taken 87.88% of 66
 policy.c       lines 100.00% of 21  branches executed 100.00% of 26  taken 100.00% of 26
-screen.c       lines 100.00% of 173 branches executed 100.00% of 158 taken 94.94% of 158
+screen.c       lines 100.00% of 175 branches executed 100.00% of 168 taken 95.24% of 168
 sensor_node.c  lines 100.00% of 32  branches executed 100.00% of 24  taken 87.50% of 24
 shell.c        lines 98.56% of 139  branches executed 100.00% of 160 taken 90.00% of 160
 state.c        lines 100.00% of 35  branches executed 100.00% of 22  taken 100.00% of 22

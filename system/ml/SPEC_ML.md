@@ -185,3 +185,22 @@ and temperature 0.7; the model names and digests are recorded.
    features, same calibration, same repeats; CAMS figures reproduced exactly): accepted threats caught,
    ECOD against CAMS, C F0 68.4% against 80.1%, C F2 94.7% against 96.9%, C F3 33.4% against 35.5%,
    B F2 72.8% against 81.7%. The detector itself is unchanged.
+7. 2026-11-28, after all results. **A delay limit was proved and tested; the detector is unchanged.**
+   With L the smallest reading lateness whose surprisal alone exceeds the threshold: an enforcing screen
+   accepts a reading k of the stored node boot only if, for every reading h of that boot processed since
+   start-up, (a_k - n_k) - (a_h - n_h) <= L - 1 + floor((T_k - T_h) / 10 s), where a is the arrival and n
+   the node time in ms. Hence in true time the age on arrival is below
+   age_h + L + 1 ms + (T_k - T_h)/10^4 + (theta_h - theta_k), theta being authority minus node clock.
+   Proof in the supplement (S23.2). Checked by the module tests delay_limit and delay_limit_is_sharp;
+   `delay_bound.py` computes L for every model. **The proof exposed a gap**, shown by the test
+   old_boot_reading_is_not_judged: a saved reading from before a node restart gets no lateness, and the
+   stored counter still accepts it if no reading of the newer boot has been used. Refusing readings from
+   an older boot than the newest seen would close it; not changed or tested.
+8. 2026-11-28, the gap of amendment 7 closed. **An enforcing screen now refuses any timed reading whose
+   node boot is older than the newest boot it has seen**, whatever its score. The score, the features
+   and the fitted models are unchanged, so detection figures from observing runs stand; the rule acts
+   only when blocking. What remains: the first reading of a new boot has no earlier reading to be
+   compared with, as after a restart of the authority. Verified by module tests, by repeating the
+   blocking simulation, and by an attack on the boards run before and after the change
+   (`restart_test.py`, results/restart). The live blocking traffic and gateway runs were not repeated:
+   they differ only when an older-boot reading is offered after a newer one has been seen.

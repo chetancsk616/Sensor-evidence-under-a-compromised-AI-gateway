@@ -20,7 +20,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import OneClassSVM
 
 from cams import Cams, classifier_inputs, conformal_threshold, masked_choice
-from common import CLASSES, CONTEXTS, FEATURES, N_CLASSES, N_UP, NAME_ONLY, REASONS, context_name
+from common import (CLASSES, CONTEXTS, FEATURES, N_CLASSES, N_UP, NAME_ONLY, REASONS, STUDY_REASONS,
+                    context_name)
 
 HERE = Path(__file__).resolve().parent
 DATA, OUT, MODELS = HERE / "data", HERE / "results", HERE / "models"
@@ -223,7 +224,7 @@ def classify(ctx: str, arch: str, k: int, cams_fit, mixed: pd.DataFrame):
     X_test = classifier_inputs(cams.surprisals(matrix(mixed)), r_test, arch)
 
     def one_hot_raw(d):
-        onehot = np.stack([d.reason.to_numpy() == r for r in REASONS], axis=1)
+        onehot = np.stack([d.reason.to_numpy() == r for r in REASONS[:STUDY_REASONS]], axis=1)
         return np.c_[matrix(d), onehot]
 
     results = {}

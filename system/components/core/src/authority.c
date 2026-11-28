@@ -23,7 +23,8 @@ static bool config_valid(const authority_config_t *c)
 {
     return (c->arch == ARCH_GATEWAY || c->arch == ARCH_DIRECT || c->arch == ARCH_SIGNED_NODE) &&
            (unsigned)c->fresh <= FRESH_CHALLENGE && (unsigned)c->order <= ORDER_ACT_FIRST &&
-           c->sensor_samples >= 1 && c->sensor_samples <= 31 && (c->sensor_samples & 1) == 1;
+           c->sensor_samples >= 1 && c->sensor_samples <= 31 && (c->sensor_samples & 1) == 1 &&
+           c->guard.drift_ppm <= CERTIFY_MAX_PPM;
 }
 
 static bool store_record(authority_t *a, const state_record_t *r)
@@ -172,6 +173,65 @@ static ev_reason_t start_pulse(authority_t *a, uint32_t pulse_ms)
     return EV_OK;
 }
 
+/* A verified reading that answers the outstanding challenge was taken after it: remember what that
+ * proves. */
+static void anchor(authority_t *a, const msg_evidence_t *ev)
+{
+    if (ev->has_ms && a->chal.valid && strcmp(ev->nonce, a->chal.nonce) == 0) {
+        certify_anchor(&a->cert, a->cfg.guard.drift_ppm, (uint32_t)(ev->ctr >> 32), ev->ms, a->chal.issued_us,
+                       a->p.now_us(a->p.ctx));
+    }
+}
+
+ev_reason_t authority_anchor(authority_t *a, const char *ev_body, const char *ev_tag)
+{
+    if (!a->ready) {
+        return EV_NOT_READY;
+    }
+    if (strlen(ev_body) > EV_BODY_MAX || strlen(ev_tag) > EV_TAG_MAX || !a->p.verify_ev(a->p.ctx, ev_body, ev_tag)) {
+        return EV_BAD_EV_TAG;
+    }
+    msg_evidence_t ev;
+    if (!msg_parse_evidence(ev_body, &ev) || !ev.has_ms) {
+        return EV_BAD_EV_FIELDS;
+    }
+    if (strcmp(ev.node, a->cfg.node_id) != 0) {
+        return EV_WRONG_NODE;
+    }
+    if (!a->chal.valid) {
+        return EV_NO_CHAL;
+    }
+    if (strcmp(ev.nonce, a->chal.nonce) != 0) {
+        return EV_STALE_EV;
+    }
+    anchor(a, &ev);
+    return EV_OK;
+}
+
+/* The guard: with the reading's age certified, the commanded condition must still hold after the
+ * quantity has moved as fast as it can for that long. */
+static ev_reason_t guard_check(const authority_t *a, authority_decision_t *d, bool has_ms, uint64_t ev_ctr,
+                               uint64_t ev_ms, uint16_t value, uint16_t lo, uint16_t hi)
+{
+    const certify_config_t *g = &a->cfg.guard;
+    const int64_t age = has_ms ? certify_age_ms(&a->cert, g->drift_ppm, (uint32_t)(ev_ctr >> 32), ev_ms,
+                                                a->p.now_us(a->p.ctx))
+                               : -1;
+    if (age < 0) {
+        return EV_NO_BOUND;
+    }
+    d->age_ms = age;
+    const int64_t until_output = age + (int64_t)g->tail_ms;
+    if (value < lo || (uint64_t)(value - lo) < certify_margin(g->fall_per_s, g->noise, until_output)) {
+        return EV_MARGIN;
+    }
+    if (g->rise_per_s != 0 &&
+        (value > hi || (uint64_t)(hi - value) < certify_margin(g->rise_per_s, g->noise, until_output))) {
+        return EV_MARGIN;
+    }
+    return EV_OK;
+}
+
 static bool screening(const authority_t *a)
 {
     return a->screen != NULL && a->screen->mode != SCREEN_OFF;
@@ -213,7 +273,8 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
 
     /* 2. Sensor value, according to the architecture. */
     uint16_t value = 0;
-    uint64_t ev_ctr = 0;
+    uint64_t ev_ctr = 0, ev_ms = 0;
+    bool ev_has_ms = false;
     if (arch == ARCH_GATEWAY) {
         uint64_t v;
         if (!codec_parse_u64(q->value, EV_ADC_MAX, &v)) {
@@ -239,6 +300,11 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         if (strcmp(ev.node, a->cfg.node_id) != 0) {
             return EV_WRONG_NODE;
         }
+        if (a->cfg.guard.on) {
+            anchor(a, &ev);
+        }
+        ev_has_ms = ev.has_ms;
+        ev_ms = ev.ms;
         obs->ev_auth = true;
         obs->ev_ctr = ev.ctr;
         obs->ev_has_ms = ev.has_ms;
@@ -263,6 +329,13 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         return why;
     }
     reach(a, d, t0, STAGE_POLICY);
+
+    if (a->cfg.guard.on && arch == ARCH_SIGNED_NODE) {
+        why = guard_check(a, d, ev_has_ms, ev_ctr, ev_ms, value, cmd.lo, cmd.hi);
+        if (why != EV_OK) {
+            return why;
+        }
+    }
 
     /* 3b. Optional screen. It can only refuse what the rules above would accept. */
     if (screening(a)) {
@@ -305,6 +378,7 @@ authority_decision_t authority_request(authority_t *a, const authority_request_t
     authority_decision_t d;
     memset(&d, 0, sizeof(d));
     d.value = -1;
+    d.age_ms = -1;
     for (int i = 0; i < STAGE_COUNT; i++) {
         d.stage_us[i] = -1;
     }
@@ -371,6 +445,7 @@ bool authority_clear(authority_t *a)
     if (a->screen != NULL) {
         screen_reset(a->screen);
     }
+    certify_reset(&a->cert);
     a->ram_cmd = a->ram_ev = 0;
     memset(&a->stored, 0, sizeof(a->stored));
     fresh_challenge_clear(&a->chal);

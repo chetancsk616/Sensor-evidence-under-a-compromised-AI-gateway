@@ -539,6 +539,203 @@ static void delay_after_reset_is_not_seen(void)
     CHECK(strstr(s.out, "RES,ACCEPT") != NULL);
 }
 
+/* The smallest whole lateness whose surprisal alone exceeds the threshold, or -1 if none does. */
+static int64_t veto_lateness(const screen_model_t *m, int feature)
+{
+    int64_t lo = 0, hi = 1 << 22;
+    if (screen_surprisal(m, feature, (float)hi) <= m->tau) {
+        return -1;
+    }
+    while (lo < hi) {
+        const int64_t mid = (lo + hi) / 2;
+        if (screen_surprisal(m, feature, (float)mid) > m->tau) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return lo;
+}
+
+#define SEEN_MAX 200
+
+/* The delay limit (SPEC_ML.md, amendment 7). Whenever the screen lets a timed reading through, for every
+ * reading h of the same node boot that it processed since it started:
+ *     o_k - o_h <= L - 1 + floor((T_k - T_h) / 10 s)      with o = arrival - node time, in ms,
+ * and in true times   age_k < age_h + L + 1 ms + 100 ppm * (T_k - T_h) + (theta_h - theta_k),
+ * where theta is the offset between the two clocks. Random models, delays, drift, restarts of both. */
+static void delay_limit(void)
+{
+    static screen_t sc;
+    static screen_model_t m;
+    static struct { int64_t t_us, o_ms; double age_ms, theta_ms; uint32_t boot; } seen[SEEN_MAX];
+    long judged = 0, vetoes = 0, refused_old = 0;
+    double closest = 1e18;
+    for (int round = 0; round < 600; round++) {
+        random_model(&m);
+        m.tau = (float)(5 + rnd() % 200) / 10.0f;
+        const int64_t limit = veto_lateness(&m, F_EV_LATE);
+        if (limit <= 0) {
+            continue; /* no limit (flat model below the threshold), or everything is refused */
+        }
+        memset(&sc, 0, sizeof(sc));
+        sc.mode = SCREEN_ENFORCE;
+        sc.model = &m;
+        int n = 0;
+        uint32_t boot = 2, newest = 0;
+        int64_t t_us = 1000000;
+        const double drift = ((double)(rnd() % 801) - 400.0) * 1e-6; /* node against authority, +-400 ppm */
+        double theta0 = (double)(rnd() % 1000000);
+        for (int step = 0; step < SEEN_MAX; step++) {
+            t_us += 1 + (rnd() % 8 == 0 ? (int64_t)(rnd() % 600) * 1000000 : (int64_t)(rnd() % 3000000));
+            if (rnd() % 50 == 0) { /* the authority restarts: its history is gone */
+                screen_reset(&sc);
+                n = 0;
+                newest = 0;
+            }
+            if (rnd() % 60 == 0) { /* the node restarts: new boot number, new clock */
+                boot++;
+                theta0 = (double)(rnd() % 1000000);
+            }
+            if (newest > 2 && rnd() % 20 == 0) { /* a genuine reading saved from an earlier node boot */
+                const screen_obs_t old = { .t_us = t_us, .ev_present = true, .ev_auth = true,
+                                           .ev_ctr = ((uint64_t)(newest - 1 - rnd() % (newest - 2)) << 32) | 1u,
+                                           .ev_has_ms = true, .ev_ms = rnd(), .value = 3000 };
+                screen_score(&sc, &old);
+                CHECK(sc.last.vetoed);
+                refused_old++;
+                screen_finish(&sc, &old, EV_SCREENED);
+                continue;
+            }
+            const double age_us = (rnd() % 4 == 0) ? (double)(rnd() % 20000) * 1000.0 : (double)(rnd() % 80000);
+            const double taken_us = (double)t_us - age_us;
+            const double theta_us = theta0 * 1000.0 + drift * taken_us;
+            const double node_us = taken_us - theta_us + 2e9 * 1000.0; /* kept positive */
+            const screen_obs_t o = { .t_us = t_us, .ev_present = true, .ev_auth = true,
+                                     .ev_ctr = ((uint64_t)boot << 32) | (uint32_t)(step + 1), .ev_has_ms = true,
+                                     .ev_ms = (uint64_t)(node_us / 1000.0), .value = 3000 };
+            screen_score(&sc, &o);
+            if (sc.last.vetoed) {
+                vetoes++;
+            } else if (boot == newest) { /* the case the limit speaks about */
+                const int64_t o_k = t_us / 1000 - (int64_t)o.ev_ms;
+                for (int h = 0; h < n; h++) {
+                    if (seen[h].boot != boot) {
+                        continue;
+                    }
+                    const int64_t gap_us = t_us - seen[h].t_us;
+                    CHECK(o_k - seen[h].o_ms <= limit - 1 + gap_us / SCREEN_DRIFT_US_PER_MS);
+                    const double theta_ms = theta_us / 1000.0 - 2e9;
+                    const double bound = seen[h].age_ms + (double)limit + 1.0 + (double)gap_us / 1e7 +
+                                         (seen[h].theta_ms - theta_ms);
+                    CHECK(age_us / 1000.0 < bound + 1e-3); /* 1 us of slack for the double arithmetic */
+                    if (bound - age_us / 1000.0 < closest) {
+                        closest = bound - age_us / 1000.0;
+                    }
+                    judged++;
+                }
+            }
+            screen_finish(&sc, &o, sc.last.vetoed ? EV_SCREENED : EV_OK);
+            seen[n].t_us = t_us;
+            seen[n].o_ms = t_us / 1000 - (int64_t)o.ev_ms;
+            seen[n].age_ms = age_us / 1000.0;
+            seen[n].theta_ms = theta_us / 1000.0 - 2e9;
+            seen[n].boot = boot;
+            n++;
+            newest = boot;
+        }
+    }
+    printf("delay limit: %ld pairs checked, %ld vetoes, closest approach %.3f ms\n", judged, vetoes, closest);
+    CHECK(refused_old > 100);
+    CHECK(judged > 100000);
+    CHECK(vetoes > 1000);
+    CHECK(closest < 5.0); /* the limit is approached, so it is not loose */
+}
+
+/* The limit is sharp through the whole authority: one millisecond decides. */
+static void delay_limit_is_sharp(void)
+{
+    for (int extra_ms = 499; extra_ms <= 500; extra_ms++) {
+        timed_setup(2, SCREEN_ENFORCE);
+        screen_model_t *m = &s.model;
+        memset(m, 0, sizeof(*m));
+        m->upper[F_EV_LATE].n = 1;
+        m->upper[F_EV_LATE].at[0] = 500.0f;
+        m->upper[F_EV_LATE].s[0] = 10.0f;
+        m->top_k = 2;
+        m->tau = 5.0f;
+        s.screen.model = m;
+        CHECK_EQ(veto_lateness(m, F_EV_LATE), 500);
+        send_timed(&s, 1000, 1000);
+        sim_advance(&s, 1000000);
+        send_timed(&s, 1000 + (uint32_t)extra_ms * 1000, 1000);
+        CHECK(strstr(s.out, extra_ms < 500 ? "RES,ACCEPT" : "RES,REJECT,SCREENED") != NULL);
+    }
+}
+
+/* A reading from before the node restarted is refused once the screen has seen the new boot. Without
+ * the screen the stored counter would still take it. The first reading of the new boot has nothing to
+ * be compared with and is not judged: stated so that nobody assumes otherwise. */
+static void old_boot_reading_is_refused(void)
+{
+    for (int enforce = 1; enforce <= 2; enforce++) {
+        timed_setup(2, (screen_mode_t)enforce);
+        screen_model_t *m = &s.model;
+        memset(m, 0, sizeof(*m));
+        m->upper[F_EV_LATE].n = 1;
+        m->upper[F_EV_LATE].at[0] = 500.0f;
+        m->upper[F_EV_LATE].s[0] = 10.0f;
+        m->top_k = 2;
+        m->tau = 5.0f;
+        s.screen.model = m;
+        send_timed(&s, 1000, 1000);
+        sim_advance(&s, 1000000);
+        const signed_t saved = sensor_evidence(&s, ZERO_NONCE); /* the quantity is high */
+        sim_advance(&s, 600000000);
+        sim_reset_sensor(&s);
+        sim_sensor_command(&s, "timed 1");
+        s.phys = 100;
+        send_timed(&s, 1000, 1000); /* the first reading of the new boot is refused: the value is low */
+        CHECK(strstr(s.out, "RES,REJECT,CONDITION") != NULL);
+        sim_advance(&s, 1000000);
+        char body[EV_BODY_MAX + 1], tag[EV_TAG_MAX + 1];
+        snprintf(body, sizeof(body), "C1|auth01|%" PRId64 "|%s|50|2000|4095", s.now_us / 1000, ZERO_NONCE);
+        suite_hmac_sign(s.akeys.op_hmac, body, tag, sizeof(tag));
+        snprintf(line, sizeof(line), "req %s %s %s %s", body, tag, saved.body, saved.tag);
+        const int pulses = s.pulses_total;
+        send(&s, line);
+        float f[SCREEN_FEATURES];
+        last_features(f);
+        CHECK(f[F_EV_LATE] == 0.0f); /* its score alone would let it through */
+        if (enforce == SCREEN_ENFORCE) {
+            CHECK(strstr(s.out, "RES,REJECT,SCREENED") != NULL);
+            CHECK_EQ(s.pulses_total, pulses);
+            sim_advance(&s, 1000000);
+            s.phys = 3000;
+            send_timed(&s, 1000, 1000); /* readings of the new boot go on as usual */
+            CHECK(strstr(s.out, "RES,ACCEPT") != NULL);
+        } else {
+            CHECK(strstr(s.out, "RES,ACCEPT") != NULL); /* observing never vetoes */
+        }
+    }
+    /* the limit that remains: the first reading of a new boot, held back, is accepted */
+    timed_setup(2, SCREEN_ENFORCE);
+    screen_model_t *m = &s.model;
+    memset(m, 0, sizeof(*m));
+    m->upper[F_EV_LATE].n = 1;
+    m->upper[F_EV_LATE].at[0] = 500.0f;
+    m->upper[F_EV_LATE].s[0] = 10.0f;
+    m->top_k = 2;
+    m->tau = 5.0f;
+    s.screen.model = m;
+    send_timed(&s, 1000, 1000);
+    sim_reset_sensor(&s);
+    sim_sensor_command(&s, "timed 1");
+    sim_advance(&s, 1000000);
+    send_timed(&s, 30000000, 1000);
+    CHECK(strstr(s.out, "RES,ACCEPT") != NULL);
+}
+
 static void off_by_default(void)
 {
     setup(&s, 'C', 2);
@@ -564,6 +761,9 @@ int main(void)
     RUN(veto_no_lockout);
     RUN(veto_survives_reset);
     RUN(delay_after_reset_is_not_seen);
+    RUN(delay_limit);
+    RUN(delay_limit_is_sharp);
+    RUN(old_boot_reading_is_refused);
     RUN(timed_evidence_message);
     RUN(off_by_default);
     return check_report("screen");

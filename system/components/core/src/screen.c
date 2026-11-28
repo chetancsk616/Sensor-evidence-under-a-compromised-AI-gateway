@@ -165,7 +165,11 @@ void screen_score(screen_t *s, const screen_obs_t *o)
         for (uint32_t i = 0; o->cmd_auth && i < s->vetoed_n; i++) {
             again = again || s->vetoed[i] == o->cmd_ctr;
         }
-        r->vetoed = s->mode == SCREEN_ENFORCE && (again || r->score > s->model->tau);
+        /* A reading from before the node's latest restart that the screen has seen cannot be checked
+         * for delay, so it is refused whatever its score. */
+        const bool outdated = o->ev_auth && o->ev_has_ms && s->have_ev_off &&
+                              (uint32_t)(o->ev_ctr >> 32) < s->ev_off_boot;
+        r->vetoed = s->mode == SCREEN_ENFORCE && (again || outdated || r->score > s->model->tau);
     }
     r->scored = true;
 }

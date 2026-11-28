@@ -39,6 +39,10 @@ static void cmd_req(authority_t *a, int argc, char **argv, shell_out_fn out, voi
     snprintf(l, sizeof(l), "RES,%s,%s,%" PRId64 ",%d,%" PRId64, d.reason == EV_OK ? "ACCEPT" : "REJECT",
              ev_reason_name(d.reason), d.total_us, d.value, d.store_us);
     out(ctx, l);
+    if (a->cfg.guard.on) {
+        snprintf(l, sizeof(l), "CERT,%" PRId64, d.age_ms);
+        out(ctx, l);
+    }
     if (a->screen != NULL && a->screen->mode != SCREEN_OFF) {
         const screen_result_t *s = &a->screen->last;
         const float tau = a->screen->model != NULL ? a->screen->model->tau : 0.0f;
@@ -71,6 +75,34 @@ static void cmd_info(const authority_t *a, shell_out_fn out, void *ctx)
     out_kv_u(out, ctx, "stored_cmd", a->stored.cmd_ctr);
     out_kv_u(out, ctx, "stored_ev", a->stored.ev_ctr);
     out_kv_u(out, ctx, "stored_phase", a->stored.phase);
+    out_kv_u(out, ctx, "guard", a->cfg.guard.on ? 1 : 0);
+    out_kv_u(out, ctx, "anchored", a->cert.have ? 1 : 0);
+}
+
+/* guard off | guard <fall/s> <rise/s> <noise> <drift ppm> <tail ms> */
+static bool set_guard(authority_t *a, int argc, char **argv)
+{
+    authority_config_t c = a->cfg;
+    if (argc == 2 && strcmp(argv[1], "off") == 0) {
+        memset(&c.guard, 0, sizeof(c.guard));
+        return authority_configure(a, &c);
+    }
+    uint64_t v[5];
+    if (argc != 6) {
+        return false;
+    }
+    for (int i = 0; i < 5; i++) {
+        if (!codec_parse_u64(argv[i + 1], 1000000, &v[i])) {
+            return false;
+        }
+    }
+    c.guard.on = true;
+    c.guard.fall_per_s = (uint32_t)v[0];
+    c.guard.rise_per_s = (uint32_t)v[1];
+    c.guard.noise = (uint32_t)v[2];
+    c.guard.drift_ppm = (uint32_t)v[3];
+    c.guard.tail_ms = (uint32_t)v[4];
+    return authority_configure(a, &c);
 }
 
 /* One-argument settings: window, cooldown, samples, order, journal. */
@@ -115,7 +147,8 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
     memcpy(name, line, head);
     if (strcmp(name, "req") != 0 && strcmp(name, "chal") != 0 && strcmp(name, "receipt") != 0 &&
         strcmp(name, "mode") != 0 && strcmp(name, "clear") != 0 && strcmp(name, "info") != 0 &&
-        strcmp(name, "screen") != 0 && !is_option(name)) {
+        strcmp(name, "screen") != 0 && strcmp(name, "guard") != 0 && strcmp(name, "anchor") != 0 &&
+        !is_option(name)) {
         return false;
     }
     const int argc = codec_split_args(line, argv, SHELL_MAX_ARGS);
@@ -155,6 +188,14 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
         } else {
             out(ctx, "#ERR,no screen");
         }
+    } else if (strcmp(name, "guard") == 0) {
+        out(ctx, set_guard(a, argc, argv) ? "#OK" : "#ERR,bad guard");
+    } else if (strcmp(name, "anchor") == 0 && argc == 3) {
+        char l[48];
+        const ev_reason_t why = authority_anchor(a, argv[1], argv[2]);
+        snprintf(l, sizeof(l), "ANC,%s,%s", why == EV_OK ? "ACCEPT" : "REJECT", ev_reason_name(why));
+        out(ctx, l);
+        out(ctx, "#OK");
     } else if (strcmp(name, "clear") == 0 && argc == 1) {
         out(ctx, authority_clear(a) ? "#OK" : "#ERR,clear failed");
     } else if (strcmp(name, "info") == 0 && argc == 1) {

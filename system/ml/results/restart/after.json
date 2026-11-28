@@ -1,0 +1,346 @@
+{
+ "when": "2026-11-28T10:57:02+05:30",
+ "trials": 30,
+ "link_faults": 7,
+ "attack_fired": 0,
+ "attack_reasons": [
+  "SCREENED"
+ ],
+ "control_fired": 30,
+ "control_reasons": [
+  "OK"
+ ],
+ "wire_mismatches": 0,
+ "detail": [
+  {
+   "trial": 0,
+   "warm_accepted": 3,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 12.36,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 1,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 5.25,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 3,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 6.29,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 4,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 6.42,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 6,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 11.83,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 7,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 7.36,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 8,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 6.18,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 9,
+   "warm_accepted": 4,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 8.63,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 10,
+   "warm_accepted": 4,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.66,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 11,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 8.39,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 12,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 8.66,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 13,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 6.52,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 15,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 13.65,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 16,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 7.54,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 17,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.17,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 18,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 5.93,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 19,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 10.71,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 21,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 5.57,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 23,
+   "warm_accepted": 4,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 13.23,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 24,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 11.03,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 25,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 7.63,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 26,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 11.48,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 27,
+   "warm_accepted": 4,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 10.56,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 29,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.45,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 30,
+   "warm_accepted": 4,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.33,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 31,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 4.06,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 32,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 4.7,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 33,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.75,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 34,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 9.26,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  },
+  {
+   "trial": 36,
+   "warm_accepted": 5,
+   "first_new_boot": "CONDITION",
+   "saved_age_s": 7.2,
+   "attack": "SCREENED",
+   "attack_pulses": 0,
+   "control": "OK",
+   "control_pulses": 1,
+   "wire_mismatches": 0
+  }
+ ]
+}

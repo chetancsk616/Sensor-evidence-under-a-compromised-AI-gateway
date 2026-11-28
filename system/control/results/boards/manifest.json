@@ -1,0 +1,21 @@
+{
+ "when": "2026-11-28T12:35:34+05:30",
+ "args": {
+  "where": "boards",
+  "runs": 1,
+  "auth": "COM15",
+  "sensor": "COM6",
+  "true_fall": 100,
+  "told_fall": 100,
+  "requests": 60,
+  "noise": 20,
+  "out": "results\\boards"
+ },
+ "constants": {
+  "LIMIT": 2000,
+  "WINDOW_MS": 2000,
+  "DRIFT_PPM": 100,
+  "TAIL_MS": 100,
+  "ANCHOR_EVERY_S": 30.0
+ }
+}

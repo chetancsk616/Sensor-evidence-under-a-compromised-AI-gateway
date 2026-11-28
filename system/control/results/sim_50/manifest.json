@@ -1,0 +1,21 @@
+{
+ "when": "2026-11-28T05:42:21+00:00",
+ "args": {
+  "where": "sim",
+  "runs": 100,
+  "auth": null,
+  "sensor": null,
+  "true_fall": 50,
+  "told_fall": 50,
+  "requests": 80,
+  "noise": 20,
+  "out": "results/sim_50"
+ },
+ "constants": {
+  "LIMIT": 2000,
+  "WINDOW_MS": 2000,
+  "DRIFT_PPM": 100,
+  "TAIL_MS": 100,
+  "ANCHOR_EVERY_S": 30.0
+ }
+}

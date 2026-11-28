@@ -1,0 +1,3 @@
+libgcov profiling error:/mnt/c/Users/cheta/Downloads/esp32-evidence-pilot/system/build-host/test_screen-test_screen.gcda:overwriting an existing profile data with a different checksum
+delay limit: 1386483 pairs checked, 26847 vetoes, closest approach 1.370 ms
+RESULT,screen,20,2800696,0

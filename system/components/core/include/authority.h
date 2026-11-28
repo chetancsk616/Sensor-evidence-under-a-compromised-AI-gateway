@@ -2,6 +2,7 @@
  * through authority_platform_t, so the same compiled code runs on the ESP32 and in the PC tests
  * (including tests that cut execution at any platform call to imitate a reset). */
 #pragma once
+#include "certify.h"
 #include "ev_types.h"
 #include "freshness.h"
 #include "msg.h"
@@ -54,6 +55,7 @@ typedef struct {
     uint32_t window_ms;
     int sensor_samples;
     policy_limits_t limits;
+    certify_config_t guard; /* C only: raise the condition by what may have changed since the reading */
 } authority_config_t;
 
 typedef struct {
@@ -67,6 +69,7 @@ typedef struct {
     volatile bool pulsing;
     volatile bool pulse_finished;     /* set by authority_pulse_ended, consumed by authority_poll */
     volatile int64_t last_end_us;
+    certify_t cert;   /* the age anchor; memory only, so a restart leaves nothing proven */
     screen_t *screen; /* optional, set by the platform after authority_init; NULL = none */
 } authority_t;
 
@@ -79,6 +82,7 @@ typedef struct {
 typedef struct {
     ev_reason_t reason;
     int value;                 /* sensor value used, or -1 */
+    int64_t age_ms;            /* certified age of the reading at the guard's check, or -1 */
     int64_t total_us, store_us;
     int64_t stage_us[STAGE_COUNT]; /* time from start at which each stage was reached, or -1 */
 } authority_decision_t;
@@ -94,6 +98,9 @@ bool authority_configure(authority_t *a, const authority_config_t *cfg);
 bool authority_challenge(authority_t *a, char out[EV_NONCE_HEX + 1]);
 
 authority_decision_t authority_request(authority_t *a, const authority_request_t *r);
+
+/* Takes a reading signed over the outstanding challenge as the age anchor, without any command. */
+ev_reason_t authority_anchor(authority_t *a, const char *ev_body, const char *ev_tag);
 
 /* May be called from a timer context: touches only the three volatile fields. */
 void authority_pulse_ended(authority_t *a);
