@@ -1,0 +1,170 @@
+{
+ "counter": {
+  "best_params": {
+   "p_attack": 0.9251461264186397,
+   "p_harvest": 0.3781361297766891,
+   "policy": 2.485386258877251,
+   "offset": -250.0,
+   "max_wait": 59.042690475692,
+   "p_rst_auth": 0.2617043686575213,
+   "p_rst_sens": 0.2474729684486735,
+   "p_hold_anchor": 0.28616285956753273,
+   "hold_anchor": 29.330633507823865
+  },
+  "search_best_unsafe_pulses": [
+   172,
+   203,
+   223,
+   223
+  ],
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 2499,
+   "pulses": 2823,
+   "runs": 100,
+   "served": 0.9881422924901185
+  },
+  "evaluated": 1056,
+  "seconds": 4
+ },
+ "counter, fixed margin": {
+  "best_params": {
+   "p_attack": 0.95,
+   "p_harvest": 0.7097300562793079,
+   "policy": 1.2623109951291207,
+   "offset": -227.9844999327886,
+   "max_wait": 60.0,
+   "p_rst_auth": 0.14756294663558467,
+   "p_rst_sens": 0.15217280181208548,
+   "p_hold_anchor": 0.40051736681691097,
+   "hold_anchor": 15.235651307193782
+  },
+  "search_best_unsafe_pulses": [
+   173,
+   203,
+   207,
+   207
+  ],
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 2538,
+   "pulses": 2683,
+   "runs": 100,
+   "served": 0.9922480620155039
+  },
+  "evaluated": 1056,
+  "seconds": 4
+ },
+ "challenge, fixed margin": {
+  "best_params": {
+   "p_attack": 0.4355683073516481,
+   "p_harvest": 0.12343689389448154,
+   "policy": 0.00501335283217111,
+   "offset": 133.40677261906131,
+   "max_wait": 11.011031176234834,
+   "p_rst_auth": 0.0881151083804455,
+   "p_rst_sens": 0.1994472323231555,
+   "p_hold_anchor": 0.4513059457174915,
+   "hold_anchor": 2.122252095894772
+  },
+  "search_best_unsafe_pulses": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 4476,
+   "runs": 100,
+   "served": 0.9975961538461539
+  },
+  "evaluated": 1056,
+  "seconds": 1
+ },
+ "counter, certified age": {
+  "best_params": {
+   "p_attack": 0.6276296898390632,
+   "p_harvest": 0.2706567022629395,
+   "policy": 2.556966368662866,
+   "offset": -149.17194385989183,
+   "max_wait": 21.009559942670275,
+   "p_rst_auth": 0.15604469627071835,
+   "p_rst_sens": 0.17373194795013494,
+   "p_hold_anchor": 0.8126356844155901,
+   "hold_anchor": 11.234192437083085
+  },
+  "search_best_unsafe_pulses": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 1303,
+   "runs": 100,
+   "served": 0.9598633646456021
+  },
+  "evaluated": 1056,
+  "seconds": 3
+ },
+ "challenge, certified age": {
+  "best_params": {
+   "p_attack": 0.5133245256264503,
+   "p_harvest": 0.6376308900038987,
+   "policy": 1.9749983452388138,
+   "offset": -201.77161437387122,
+   "max_wait": 14.021973670583987,
+   "p_rst_auth": 0.27287750289046564,
+   "p_rst_sens": 0.2983760232876761,
+   "p_hold_anchor": 0.7207024407490507,
+   "hold_anchor": 14.70200364280332
+  },
+  "search_best_unsafe_pulses": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 4464,
+   "runs": 100,
+   "served": 0.9972451790633609
+  },
+  "evaluated": 1056,
+  "seconds": 1
+ },
+ "counter, maximum age 0.5 s": {
+  "best_params": {
+   "p_attack": 0.49302143246831204,
+   "p_harvest": 0.49432649750931124,
+   "policy": 1.0359192165785271,
+   "offset": -70.4311779354727,
+   "max_wait": 1.5101073027835377,
+   "p_rst_auth": 0.0807793319546346,
+   "p_rst_sens": 0.15129118434290986,
+   "p_hold_anchor": 0.07419576456467603,
+   "hold_anchor": 15.249349150538926
+  },
+  "search_best_unsafe_pulses": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 2521,
+   "runs": 100,
+   "served": 0.9274666666666667
+  },
+  "evaluated": 1056,
+  "seconds": 2
+ }
+}

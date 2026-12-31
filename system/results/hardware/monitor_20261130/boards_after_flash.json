@@ -1,0 +1,52 @@
+{
+ "sensor sys": [
+  "INFO,role,sensor",
+  "INFO,idf_version,v5.3.1-dirty",
+  "INFO,mac,8c:94:df:93:d2:24",
+  "INFO,suite,hmac",
+  "INFO,boot,985",
+  "INFO,stim,0",
+  "INFO,sense,16",
+  "INFO,min_free_heap,277936",
+  "INFO,stack_free_min,14948"
+ ],
+ "authority sys": [
+  "INFO,idf_version,v5.3.1-dirty",
+  "INFO,mac,b4:3a:45:3f:b5:3c",
+  "INFO,suite,hmac",
+  "INFO,radio_started,1",
+  "INFO,reset_reason,1",
+  "INFO,prev_stage,0",
+  "INFO,prev_stage_mask,0",
+  "INFO,free_heap,268460",
+  "INFO,min_free_heap,268124",
+  "INFO,stack_free_min,14600"
+ ],
+ "authority info": [
+  "INFO,role,authority",
+  "INFO,arch,C",
+  "INFO,fresh,3",
+  "INFO,order,before",
+  "INFO,journal,0",
+  "INFO,window_ms,2000",
+  "INFO,hard_max_pulse_ms,200",
+  "INFO,cooldown_ms,500",
+  "INFO,sensor_samples,15",
+  "INFO,ready,1",
+  "INFO,boot,1",
+  "INFO,ram_cmd,0",
+  "INFO,ram_ev,0",
+  "INFO,stored_cmd,0",
+  "INFO,stored_ev,0",
+  "INFO,stored_phase,0",
+  "INFO,guard,0",
+  "INFO,anchored,0",
+  "INFO,monitor,0",
+  "INFO,sample_ms,0",
+  "INFO,latched,0",
+  "INFO,mon_observed,0",
+  "INFO,mon_pairs,0",
+  "INFO,mon_contradictions,0",
+  "INFO,mon_need_fall,0"
+ ]
+}

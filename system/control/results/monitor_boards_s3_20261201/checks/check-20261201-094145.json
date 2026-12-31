@@ -1,0 +1,86 @@
+{
+ "when": "20261201-094145",
+ "ports": {
+  "authority": "COM12",
+  "sensor": "COM6"
+ },
+ "noise_bound": 36,
+ "parts_wanted": [
+  "calibration",
+  "observe_mode",
+  "failsafe",
+  "latch_persists",
+  "adaptive",
+  "replay_and_signature",
+  "late_reading",
+  "old_boot",
+  "clock",
+  "between_samples",
+  "withheld"
+ ],
+ "parts_passed": [
+  "calibration",
+  "observe_mode",
+  "failsafe"
+ ],
+ "stopped": 1,
+ "requests": 5,
+ "accepted": 1,
+ "wire_pulses_total": 3,
+ "widths_us": [
+  20044,
+  9,
+  2
+ ],
+ "results": {
+  "calibration": [],
+  "observe_mode": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2303,
+    "pulses": 1,
+    "widths_us": [
+     20044
+    ],
+    "cert_ms": 628,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": false,
+     "need": 391,
+     "in_use": 100
+    }
+   }
+  ],
+  "failsafe": [
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 2304,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": true,
+     "need": 392,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3194,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 392,
+     "in_use": 100
+    }
+   }
+  ]
+ }
+}

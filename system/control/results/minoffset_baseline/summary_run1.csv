@@ -1,0 +1,37 @@
+delay,size_s,rule,runs,requests,legit,served,unsafe_starts,runs_with_unsafe,legit_served,mean_true_age_s
+none,0.0,certified age,100,6000,4236,3961,0,0,3961,0.51
+none,0.0,"certified age, maximum 0.5 s",100,6000,4236,1843,0,0,1843,0.25
+none,0.0,"min-offset, margin for its window",100,6000,4236,3207,0,0,3207,0.52
+none,0.0,"min-offset, noise margin only",100,6000,4236,4140,37,31,4103,0.52
+constant from start,0.5,certified age,100,6000,4236,3701,0,0,3701,1.02
+constant from start,0.5,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,0.5,"min-offset, margin for its window",100,6000,4236,3207,16,14,3191,1.02
+constant from start,0.5,"min-offset, noise margin only",100,6000,4236,4139,110,65,4029,1.02
+constant from start,0.9,certified age,100,6000,4236,3458,0,0,3458,1.41
+constant from start,0.9,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,0.9,"min-offset, margin for its window",100,6000,4236,3180,40,32,3140,1.42
+constant from start,0.9,"min-offset, noise margin only",100,6000,4236,4137,186,79,3951,1.42
+constant from start,16.0,certified age,100,6000,4236,0,0,0,0,
+constant from start,16.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,16.0,"min-offset, margin for its window",100,6000,4236,3285,1358,100,1927,16.52
+constant from start,16.0,"min-offset, noise margin only",100,6000,4236,4198,1729,100,2469,16.52
+constant from start,47.0,certified age,100,6000,4236,0,0,0,0,
+constant from start,47.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,47.0,"min-offset, margin for its window",100,6000,4236,3214,1057,100,2157,47.52
+constant from start,47.0,"min-offset, noise margin only",100,6000,4236,4086,1391,100,2695,47.52
+constant from start,60.0,certified age,100,6000,4236,0,0,0,0,
+constant from start,60.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,60.0,"min-offset, margin for its window",100,6000,4236,3243,951,100,2292,60.52
+constant from start,60.0,"min-offset, noise margin only",100,6000,4236,4097,1144,100,2953,60.52
+constant from start,600.0,certified age,100,6000,4236,0,0,0,0,
+constant from start,600.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,
+constant from start,600.0,"min-offset, margin for its window",100,6000,4236,2221,643,100,1578,600.53
+constant from start,600.0,"min-offset, noise margin only",100,6000,4236,2586,751,100,1835,600.53
+ramp,47.0,certified age,100,6000,4236,2160,0,0,2160,5.59
+ramp,47.0,"certified age, maximum 0.5 s",100,6000,4236,8,0,0,8,0.4
+ramp,47.0,"min-offset, margin for its window",100,6000,4236,2045,0,0,2045,5.28
+ramp,47.0,"min-offset, noise margin only",100,6000,4236,4181,1038,100,3143,7.33
+jump at 300 s,47.0,certified age,100,6000,4236,736,0,0,736,0.62
+jump at 300 s,47.0,"certified age, maximum 0.5 s",100,6000,4236,358,0,0,358,0.25
+jump at 300 s,47.0,"min-offset, margin for its window",100,6000,4236,818,43,32,775,3.71
+jump at 300 s,47.0,"min-offset, noise margin only",100,6000,4236,899,55,40,844,3.85

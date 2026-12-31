@@ -1,0 +1,2 @@
+PREREG_ADAPT.md sha256 e2bb4fc79a09e750c53d6617186f290fa7f42f348ace36cf2cceeef3cab23b7b
+frozen 2026-12-22T19:43:46+05:30 before any run of H4/H5/H6/H7

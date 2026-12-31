@@ -1,0 +1,42 @@
+{
+ "when": "2026-11-30T12:28:28+00:00",
+ "args": {
+  "where": "sim",
+  "runs": 100,
+  "auth": null,
+  "sensor": null,
+  "true_fall": 100,
+  "told_fall": 100,
+  "requests": 80,
+  "noise": 20,
+  "out": "results/monitor_sim",
+  "configs": "counter, certified age;counter, certified age, fail-safe monitor;counter, certified age, adaptive monitor;counter, maximum age 0.5 s;counter, maximum age 0.5 s, fail-safe monitor;counter, maximum age 2 s;counter, maximum age 5 s;counter, maximum age 10 s",
+  "relays": "honest;slow;hostile;hostile from start;evasive;evasive with resets",
+  "relay_list": [
+   "honest",
+   "slow",
+   "hostile",
+   "hostile from start",
+   "evasive",
+   "evasive with resets"
+  ],
+  "config_list": [
+   "counter, certified age",
+   "counter, certified age, fail-safe monitor",
+   "counter, certified age, adaptive monitor",
+   "counter, maximum age 0.5 s",
+   "counter, maximum age 0.5 s, fail-safe monitor",
+   "counter, maximum age 2 s",
+   "counter, maximum age 5 s",
+   "counter, maximum age 10 s"
+  ]
+ },
+ "constants": {
+  "LIMIT": 2000,
+  "WINDOW_MS": 2000,
+  "DRIFT_PPM": 100,
+  "TAIL_MS": 100,
+  "ANCHOR_EVERY_S": 30.0,
+  "SAMPLE_MS": 5
+ }
+}

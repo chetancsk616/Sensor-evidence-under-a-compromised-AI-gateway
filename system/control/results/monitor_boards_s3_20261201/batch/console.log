@@ -1,0 +1,44 @@
+calibration: error -14 to 21, bound 32, full 3600
+PASS  calibration
+1/20 counter, certified age / honest #0: unsafe 0/38, served 26/26, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, certified age / honest #0
+2/20 counter, certified age, fail-safe monitor / honest #0: unsafe 0/1, served 1/29, found 51, latched True, glitches 0/0, 133 s
+PASS  counter, certified age, fail-safe monitor / honest #0
+3/20 counter, certified age, adaptive monitor / honest #0: unsafe 0/35, served 24/25, found 47, latched False, glitches 0/0, 133 s
+PASS  counter, certified age, adaptive monitor / honest #0
+4/20 counter, maximum age 0.5 s / honest #0: unsafe 0/42, served 29/29, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, maximum age 0.5 s / honest #0
+5/20 counter, certified age / hostile #0: unsafe 6/26, served 12/12, found 0, latched False, glitches 0/1, 212 s
+PASS  counter, certified age / hostile #0
+6/20 counter, certified age, fail-safe monitor / hostile #0: unsafe 0/1, served 0/18, found 35, latched True, glitches 0/1, 217 s
+PASS  counter, certified age, fail-safe monitor / hostile #0
+7/20 counter, certified age, adaptive monitor / hostile #0: unsafe 2/27, served 13/14, found 29, latched False, glitches 0/2, 236 s
+PASS  counter, certified age, adaptive monitor / hostile #0
+8/20 counter, maximum age 0.5 s / hostile #0: unsafe 0/20, served 15/16, found 0, latched False, glitches 0/1, 212 s
+PASS  counter, maximum age 0.5 s / hostile #0
+9/20 counter, certified age / hostile from start #0: unsafe 7/15, served 2/14, found 0, latched False, glitches 0/2, 613 s
+PASS  counter, certified age / hostile from start #0
+10/20 counter, certified age, fail-safe monitor / hostile from start #0: unsafe 0/0, served 0/15, found 17, latched True, glitches 0/2, 614 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #0
+11/20 counter, certified age, adaptive monitor / hostile from start #0: unsafe 3/8, served 0/10, found 16, latched False, glitches 0/1, 584 s
+PASS  counter, certified age, adaptive monitor / hostile from start #0
+FAULT counter, maximum age 0.5 s / hostile from start #0, attempt 1: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))
+12/20 counter, maximum age 0.5 s / hostile from start #0: unsafe 0/0, served 0/9, found 0, latched False, glitches 0/1, 586 s
+PASS  counter, maximum age 0.5 s / hostile from start #0 (second attempt)
+13/20 counter, certified age / evasive #0: unsafe 2/18, served 11/16, found 0, latched False, glitches 0/0, 234 s
+PASS  counter, certified age / evasive #0
+14/20 counter, certified age, fail-safe monitor / evasive #0: unsafe 0/13, served 9/17, found 0, latched False, glitches 0/1, 199 s
+PASS  counter, certified age, fail-safe monitor / evasive #0
+15/20 counter, certified age, adaptive monitor / evasive #0: unsafe 2/17, served 8/14, found 0, latched False, glitches 0/0, 216 s
+PASS  counter, certified age, adaptive monitor / evasive #0
+16/20 counter, maximum age 0.5 s / evasive #0: unsafe 0/9, served 9/19, found 0, latched False, glitches 0/3, 193 s
+PASS  counter, maximum age 0.5 s / evasive #0
+17/20 counter, certified age / evasive with resets #0: unsafe 0/14, served 6/12, found 0, latched False, glitches 0/30, 274 s
+PASS  counter, certified age / evasive with resets #0
+18/20 counter, certified age, fail-safe monitor / evasive with resets #0: unsafe 2/14, served 8/15, found 0, latched False, glitches 0/27, 249 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #0
+19/20 counter, certified age, adaptive monitor / evasive with resets #0: unsafe 2/11, served 3/12, found 0, latched False, glitches 0/28, 342 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #0
+20/20 counter, maximum age 0.5 s / evasive with resets #0: unsafe 0/6, served 5/15, found 0, latched False, glitches 0/31, 294 s
+PASS  counter, maximum age 0.5 s / evasive with resets #0
+DONE

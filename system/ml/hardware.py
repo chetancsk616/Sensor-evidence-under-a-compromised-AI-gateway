@@ -141,7 +141,8 @@ def score_model(m: Model, f: np.ndarray, reason: str) -> tuple[float, int]:
     score = np.float32(0)
     for v in np.sort(counted)[::-1][: m.top_k]:
         score = np.float32(score + v)
-    r = REASONS.index(reason)
+    # as in the firmware: the models have no input for the rate monitor's refusal
+    r = REASONS.index("MARGIN" if reason == "BOUND_VIOLATED" else reason)
     x = np.zeros(len(m.weight[0]), dtype=np.float32)
     x[:N_FEATURES] = s
     x[N_FEATURES] = reason in ("BAD_FORM", "BAD_CMD_TAG", "BAD_CMD_FIELDS", "NOT_READY")

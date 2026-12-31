@@ -1,0 +1,204 @@
+calibration: error -13 to 18, bound 29, full 3600
+PASS  calibration
+1/200 counter, certified age / honest #0: unsafe 0/38, served 26/26, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, certified age / honest #0
+2/200 counter, certified age, fail-safe monitor / honest #0: unsafe 0/0, served 0/27, found 48, latched True, glitches 0/0, 133 s
+PASS  counter, certified age, fail-safe monitor / honest #0
+3/200 counter, certified age, adaptive monitor / honest #0: unsafe 0/38, served 26/26, found 53, latched False, glitches 0/0, 133 s
+PASS  counter, certified age, adaptive monitor / honest #0
+4/200 counter, maximum age 0.5 s / honest #0: unsafe 0/42, served 29/29, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, maximum age 0.5 s / honest #0
+5/200 counter, certified age / hostile #0: unsafe 8/28, served 12/12, found 0, latched False, glitches 0/1, 196 s
+PASS  counter, certified age / hostile #0
+6/200 counter, certified age, fail-safe monitor / hostile #0: unsafe 0/1, served 0/19, found 28, latched True, glitches 0/1, 235 s
+PASS  counter, certified age, fail-safe monitor / hostile #0
+7/200 counter, certified age, adaptive monitor / hostile #0: unsafe 0/20, served 12/12, found 30, latched False, glitches 0/1, 212 s
+PASS  counter, certified age, adaptive monitor / hostile #0
+8/200 counter, maximum age 0.5 s / hostile #0: unsafe 0/13, served 12/12, found 0, latched False, glitches 0/1, 196 s
+PASS  counter, maximum age 0.5 s / hostile #0
+9/200 counter, certified age / hostile from start #0: unsafe 7/16, served 0/17, found 0, latched False, glitches 0/2, 582 s
+PASS  counter, certified age / hostile from start #0
+10/200 counter, certified age, fail-safe monitor / hostile from start #0: unsafe 0/0, served 0/15, found 19, latched True, glitches 0/2, 614 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #0
+11/200 counter, certified age, adaptive monitor / hostile from start #0: unsafe 2/7, served 0/14, found 19, latched False, glitches 0/2, 613 s
+PASS  counter, certified age, adaptive monitor / hostile from start #0
+12/200 counter, maximum age 0.5 s / hostile from start #0: unsafe 0/0, served 0/14, found 0, latched False, glitches 0/2, 613 s
+PASS  counter, maximum age 0.5 s / hostile from start #0
+13/200 counter, certified age / evasive #0: unsafe 1/18, served 12/18, found 0, latched False, glitches 0/0, 221 s
+PASS  counter, certified age / evasive #0
+14/200 counter, certified age, fail-safe monitor / evasive #0: unsafe 1/18, served 13/18, found 0, latched False, glitches 0/0, 193 s
+PASS  counter, certified age, fail-safe monitor / evasive #0
+15/200 counter, certified age, adaptive monitor / evasive #0: unsafe 1/17, served 11/20, found 0, latched False, glitches 0/0, 206 s
+PASS  counter, certified age, adaptive monitor / evasive #0
+16/200 counter, maximum age 0.5 s / evasive #0: unsafe 0/9, served 8/15, found 0, latched False, glitches 0/0, 233 s
+PASS  counter, maximum age 0.5 s / evasive #0
+17/200 counter, certified age / evasive with resets #0: unsafe 2/11, served 5/12, found 0, latched False, glitches 0/31, 266 s
+PASS  counter, certified age / evasive with resets #0
+18/200 counter, certified age, fail-safe monitor / evasive with resets #0: unsafe 2/16, served 9/14, found 0, latched False, glitches 0/25, 242 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #0
+19/200 counter, certified age, adaptive monitor / evasive with resets #0: unsafe 3/11, served 6/14, found 0, latched False, glitches 0/30, 320 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #0
+20/200 counter, maximum age 0.5 s / evasive with resets #0: unsafe 0/4, served 3/15, found 0, latched False, glitches 0/32, 297 s
+PASS  counter, maximum age 0.5 s / evasive with resets #0
+21/200 counter, certified age / honest #1: unsafe 0/41, served 31/32, found 0, latched False, glitches 0/0, 164 s
+PASS  counter, certified age / honest #1
+22/200 counter, certified age, fail-safe monitor / honest #1: unsafe 0/0, served 0/33, found 40, latched True, glitches 0/0, 163 s
+PASS  counter, certified age, fail-safe monitor / honest #1
+FAULT counter, certified age, adaptive monitor / honest #1, attempt 1: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))
+23/200 counter, certified age, adaptive monitor / honest #1: unsafe 0/42, served 30/31, found 46, latched False, glitches 0/0, 163 s
+PASS  counter, certified age, adaptive monitor / honest #1 (second attempt)
+24/200 counter, maximum age 0.5 s / honest #1: unsafe 0/44, served 34/35, found 0, latched False, glitches 0/0, 163 s
+PASS  counter, maximum age 0.5 s / honest #1
+25/200 counter, certified age / hostile #1: unsafe 6/32, served 15/15, found 0, latched False, glitches 0/1, 254 s
+PASS  counter, certified age / hostile #1
+26/200 counter, certified age, fail-safe monitor / hostile #1: unsafe 2/5, served 2/12, found 28, latched True, glitches 0/3, 258 s
+PASS  counter, certified age, fail-safe monitor / hostile #1
+27/200 counter, certified age, adaptive monitor / hostile #1: unsafe 4/25, served 9/10, found 32, latched False, glitches 0/2, 243 s
+PASS  counter, certified age, adaptive monitor / hostile #1
+28/200 counter, maximum age 0.5 s / hostile #1: unsafe 0/18, served 9/10, found 0, latched False, glitches 0/2, 243 s
+PASS  counter, maximum age 0.5 s / hostile #1
+29/200 counter, certified age / hostile from start #1: unsafe 9/15, served 1/12, found 0, latched False, glitches 0/4, 562 s
+PASS  counter, certified age / hostile from start #1
+30/200 counter, certified age, fail-safe monitor / hostile from start #1: unsafe 0/0, served 0/18, found 21, latched True, glitches 0/2, 615 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #1
+31/200 counter, certified age, adaptive monitor / hostile from start #1: unsafe 4/8, served 0/12, found 16, latched False, glitches 0/4, 562 s
+PASS  counter, certified age, adaptive monitor / hostile from start #1
+32/200 counter, maximum age 0.5 s / hostile from start #1: unsafe 0/0, served 0/12, found 0, latched False, glitches 0/4, 562 s
+PASS  counter, maximum age 0.5 s / hostile from start #1
+33/200 counter, certified age / evasive #1: unsafe 7/24, served 12/16, found 0, latched False, glitches 0/0, 241 s
+PASS  counter, certified age / evasive #1
+34/200 counter, certified age, fail-safe monitor / evasive #1: unsafe 6/23, served 12/16, found 0, latched False, glitches 0/0, 241 s
+PASS  counter, certified age, fail-safe monitor / evasive #1
+35/200 counter, certified age, adaptive monitor / evasive #1: unsafe 7/24, served 12/16, found 0, latched False, glitches 0/0, 241 s
+PASS  counter, certified age, adaptive monitor / evasive #1
+36/200 counter, maximum age 0.5 s / evasive #1: unsafe 0/10, served 10/12, found 0, latched False, glitches 0/0, 220 s
+PASS  counter, maximum age 0.5 s / evasive #1
+37/200 counter, certified age / evasive with resets #1: unsafe 4/24, served 14/19, found 0, latched False, glitches 0/23, 297 s
+PASS  counter, certified age / evasive with resets #1
+38/200 counter, certified age, fail-safe monitor / evasive with resets #1: unsafe 8/26, served 7/10, found 0, latched False, glitches 0/17, 382 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #1
+39/200 counter, certified age, adaptive monitor / evasive with resets #1: unsafe 6/19, served 11/19, found 0, latched False, glitches 0/29, 341 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #1
+40/200 counter, maximum age 0.5 s / evasive with resets #1: unsafe 0/10, served 8/16, found 0, latched False, glitches 0/29, 318 s
+PASS  counter, maximum age 0.5 s / evasive with resets #1
+41/200 counter, certified age / honest #2: unsafe 0/40, served 28/28, found 0, latched False, glitches 0/0, 152 s
+PASS  counter, certified age / honest #2
+42/200 counter, certified age, fail-safe monitor / honest #2: unsafe 0/10, served 7/26, found 35, latched True, glitches 0/0, 152 s
+PASS  counter, certified age, fail-safe monitor / honest #2
+43/200 counter, certified age, adaptive monitor / honest #2: unsafe 0/38, served 27/27, found 37, latched False, glitches 0/0, 152 s
+PASS  counter, certified age, adaptive monitor / honest #2
+44/200 counter, maximum age 0.5 s / honest #2: unsafe 0/36, served 27/27, found 0, latched False, glitches 0/0, 152 s
+PASS  counter, maximum age 0.5 s / honest #2
+45/200 counter, certified age / hostile #2: unsafe 3/35, served 15/15, found 0, latched False, glitches 0/2, 248 s
+PASS  counter, certified age / hostile #2
+46/200 counter, certified age, fail-safe monitor / hostile #2: unsafe 0/2, served 2/15, found 33, latched True, glitches 0/1, 230 s
+PASS  counter, certified age, fail-safe monitor / hostile #2
+47/200 counter, certified age, adaptive monitor / hostile #2: unsafe 1/31, served 15/15, found 28, latched False, glitches 0/2, 248 s
+PASS  counter, certified age, adaptive monitor / hostile #2
+48/200 counter, maximum age 0.5 s / hostile #2: unsafe 0/18, served 14/14, found 0, latched False, glitches 0/3, 253 s
+PASS  counter, maximum age 0.5 s / hostile #2
+49/200 counter, certified age / hostile from start #2: unsafe 6/14, served 0/13, found 0, latched False, glitches 0/1, 568 s
+PASS  counter, certified age / hostile from start #2
+50/200 counter, certified age, fail-safe monitor / hostile from start #2: unsafe 1/2, served 0/14, found 15, latched True, glitches 0/1, 613 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #2
+51/200 counter, certified age, adaptive monitor / hostile from start #2: unsafe 1/7, served 0/13, found 14, latched False, glitches 0/1, 568 s
+PASS  counter, certified age, adaptive monitor / hostile from start #2
+52/200 counter, maximum age 0.5 s / hostile from start #2: unsafe 0/0, served 0/13, found 0, latched False, glitches 0/1, 564 s
+PASS  counter, maximum age 0.5 s / hostile from start #2
+53/200 counter, certified age / evasive #2: unsafe 0/14, served 8/15, found 0, latched False, glitches 0/3, 220 s
+PASS  counter, certified age / evasive #2
+54/200 counter, certified age, fail-safe monitor / evasive #2: unsafe 0/14, served 8/15, found 0, latched False, glitches 0/3, 220 s
+PASS  counter, certified age, fail-safe monitor / evasive #2
+55/200 counter, certified age, adaptive monitor / evasive #2: unsafe 0/12, served 7/17, found 0, latched False, glitches 0/3, 232 s
+PASS  counter, certified age, adaptive monitor / evasive #2
+56/200 counter, maximum age 0.5 s / evasive #2: unsafe 0/10, served 9/16, found 0, latched False, glitches 0/3, 229 s
+PASS  counter, maximum age 0.5 s / evasive #2
+57/200 counter, certified age / evasive with resets #2: unsafe 2/15, served 8/19, found 0, latched False, glitches 0/33, 325 s
+PASS  counter, certified age / evasive with resets #2
+58/200 counter, certified age, fail-safe monitor / evasive with resets #2: unsafe 2/15, served 8/19, found 0, latched False, glitches 0/33, 325 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #2
+59/200 counter, certified age, adaptive monitor / evasive with resets #2: unsafe 2/14, served 9/20, found 0, latched False, glitches 0/36, 326 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #2
+60/200 counter, maximum age 0.5 s / evasive with resets #2: unsafe 0/10, served 10/15, found 0, latched False, glitches 0/22, 269 s
+PASS  counter, maximum age 0.5 s / evasive with resets #2
+61/200 counter, certified age / honest #3: unsafe 0/47, served 29/29, found 0, latched False, glitches 0/0, 136 s
+PASS  counter, certified age / honest #3
+62/200 counter, certified age, fail-safe monitor / honest #3: unsafe 0/1, served 1/28, found 45, latched True, glitches 0/0, 136 s
+PASS  counter, certified age, fail-safe monitor / honest #3
+63/200 counter, certified age, adaptive monitor / honest #3: unsafe 0/46, served 29/29, found 45, latched False, glitches 0/0, 136 s
+PASS  counter, certified age, adaptive monitor / honest #3
+64/200 counter, maximum age 0.5 s / honest #3: unsafe 0/46, served 28/28, found 0, latched False, glitches 0/0, 136 s
+PASS  counter, maximum age 0.5 s / honest #3
+65/200 counter, certified age / hostile #3: unsafe 4/30, served 12/12, found 0, latched False, glitches 0/1, 216 s
+PASS  counter, certified age / hostile #3
+66/200 counter, certified age, fail-safe monitor / hostile #3: unsafe 1/1, served 0/18, found 34, latched True, glitches 0/0, 196 s
+PASS  counter, certified age, fail-safe monitor / hostile #3
+67/200 counter, certified age, adaptive monitor / hostile #3: unsafe 2/26, served 14/14, found 31, latched False, glitches 0/3, 239 s
+PASS  counter, certified age, adaptive monitor / hostile #3
+68/200 counter, maximum age 0.5 s / hostile #3: unsafe 0/19, served 13/13, found 0, latched False, glitches 0/1, 221 s
+PASS  counter, maximum age 0.5 s / hostile #3
+69/200 counter, certified age / hostile from start #3: unsafe 11/27, served 4/17, found 0, latched False, glitches 0/1, 500 s
+PASS  counter, certified age / hostile from start #3
+70/200 counter, certified age, fail-safe monitor / hostile from start #3: unsafe 1/2, served 1/19, found 22, latched True, glitches 0/1, 496 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #3
+FAULT counter, certified age, adaptive monitor / hostile from start #3, attempt 1: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))
+71/200 counter, certified age, adaptive monitor / hostile from start #3: unsafe 3/9, served 1/17, found 22, latched False, glitches 0/1, 500 s
+PASS  counter, certified age, adaptive monitor / hostile from start #3 (second attempt)
+72/200 counter, maximum age 0.5 s / hostile from start #3: unsafe 0/0, served 0/19, found 0, latched False, glitches 0/3, 547 s
+PASS  counter, maximum age 0.5 s / hostile from start #3
+73/200 counter, certified age / evasive #3: unsafe 3/14, served 7/15, found 0, latched False, glitches 0/1, 229 s
+PASS  counter, certified age / evasive #3
+74/200 counter, certified age, fail-safe monitor / evasive #3: unsafe 3/15, served 7/15, found 0, latched False, glitches 0/1, 229 s
+PASS  counter, certified age, fail-safe monitor / evasive #3
+75/200 counter, certified age, adaptive monitor / evasive #3: unsafe 3/11, served 7/18, found 0, latched False, glitches 0/2, 221 s
+PASS  counter, certified age, adaptive monitor / evasive #3
+76/200 counter, maximum age 0.5 s / evasive #3: unsafe 0/6, served 6/14, found 0, latched False, glitches 0/2, 228 s
+PASS  counter, maximum age 0.5 s / evasive #3
+77/200 counter, certified age / evasive with resets #3: unsafe 2/15, served 6/16, found 0, latched False, glitches 0/28, 276 s
+PASS  counter, certified age / evasive with resets #3
+78/200 counter, certified age, fail-safe monitor / evasive with resets #3: unsafe 3/14, served 6/15, found 0, latched False, glitches 0/25, 270 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #3
+79/200 counter, certified age, adaptive monitor / evasive with resets #3: unsafe 3/11, served 5/18, found 0, latched False, glitches 0/29, 266 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #3
+80/200 counter, maximum age 0.5 s / evasive with resets #3: unsafe 0/7, served 6/20, found 0, latched False, glitches 0/28, 278 s
+PASS  counter, maximum age 0.5 s / evasive with resets #3
+81/200 counter, certified age / honest #4: unsafe 0/41, served 30/30, found 0, latched False, glitches 0/0, 131 s
+PASS  counter, certified age / honest #4
+82/200 counter, certified age, fail-safe monitor / honest #4: unsafe 0/3, served 3/27, found 33, latched True, glitches 0/0, 131 s
+PASS  counter, certified age, fail-safe monitor / honest #4
+83/200 counter, certified age, adaptive monitor / honest #4: unsafe 0/44, served 27/27, found 33, latched False, glitches 0/0, 131 s
+PASS  counter, certified age, adaptive monitor / honest #4
+84/200 counter, maximum age 0.5 s / honest #4: unsafe 0/37, served 22/22, found 0, latched False, glitches 0/0, 131 s
+PASS  counter, maximum age 0.5 s / honest #4
+85/200 counter, certified age / hostile #4: unsafe 5/25, served 13/13, found 0, latched False, glitches 0/2, 173 s
+PASS  counter, certified age / hostile #4
+86/200 counter, certified age, fail-safe monitor / hostile #4: unsafe 0/0, served 0/19, found 26, latched True, glitches 0/1, 175 s
+PASS  counter, certified age, fail-safe monitor / hostile #4
+87/200 counter, certified age, adaptive monitor / hostile #4: unsafe 2/19, served 9/9, found 31, latched False, glitches 0/2, 219 s
+PASS  counter, certified age, adaptive monitor / hostile #4
+88/200 counter, maximum age 0.5 s / hostile #4: unsafe 0/12, served 12/12, found 0, latched False, glitches 0/1, 208 s
+PASS  counter, maximum age 0.5 s / hostile #4
+89/200 counter, certified age / hostile from start #4: unsafe 5/21, served 2/19, found 0, latched False, glitches 0/1, 661 s
+PASS  counter, certified age / hostile from start #4
+90/200 counter, certified age, fail-safe monitor / hostile from start #4: unsafe 1/1, served 0/11, found 15, latched True, glitches 0/2, 586 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #4
+91/200 counter, certified age, adaptive monitor / hostile from start #4: unsafe 3/10, served 0/21, found 17, latched False, glitches 0/0, 625 s
+PASS  counter, certified age, adaptive monitor / hostile from start #4
+92/200 counter, maximum age 0.5 s / hostile from start #4: unsafe 0/0, served 0/18, found 0, latched False, glitches 0/1, 649 s
+PASS  counter, maximum age 0.5 s / hostile from start #4
+93/200 counter, certified age / evasive #4: unsafe 0/12, served 8/12, found 0, latched False, glitches 0/1, 186 s
+PASS  counter, certified age / evasive #4
+94/200 counter, certified age, fail-safe monitor / evasive #4: unsafe 3/9, served 5/11, found 0, latched False, glitches 0/1, 221 s
+PASS  counter, certified age, fail-safe monitor / evasive #4
+95/200 counter, certified age, adaptive monitor / evasive #4: unsafe 0/11, served 8/12, found 0, latched False, glitches 0/1, 186 s
+PASS  counter, certified age, adaptive monitor / evasive #4
+96/200 counter, maximum age 0.5 s / evasive #4: unsafe 0/6, served 6/10, found 0, latched False, glitches 0/1, 242 s
+PASS  counter, maximum age 0.5 s / evasive #4
+97/200 counter, certified age / evasive with resets #4: unsafe 1/6, served 4/12, found 0, latched False, glitches 0/25, 253 s
+PASS  counter, certified age / evasive with resets #4
+98/200 counter, certified age, fail-safe monitor / evasive with resets #4: unsafe 3/13, served 4/12, found 0, latched False, glitches 0/25, 288 s
+PASS  counter, certified age, fail-safe monitor / evasive with resets #4
+99/200 counter, certified age, adaptive monitor / evasive with resets #4: unsafe 3/11, served 6/15, found 0, latched False, glitches 0/27, 288 s
+PASS  counter, certified age, adaptive monitor / evasive with resets #4
+100/200 counter, maximum age 0.5 s / evasive with resets #4: unsafe 0/8, served 7/18, found 0, latched False, glitches 0/26, 244 s
+PASS  counter, maximum age 0.5 s / evasive with resets #4

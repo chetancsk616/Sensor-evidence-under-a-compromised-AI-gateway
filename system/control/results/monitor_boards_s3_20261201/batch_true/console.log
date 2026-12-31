@@ -1,0 +1,24 @@
+calibration: error -14 to 15, bound 26, full 3600
+PASS  calibration
+1/20 counter, certified age / honest #0: unsafe 0/39, served 28/28, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, certified age / honest #0
+2/20 counter, certified age, fail-safe monitor / honest #0: unsafe 0/46, served 33/33, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, certified age, fail-safe monitor / honest #0
+3/20 counter, certified age, adaptive monitor / honest #0: unsafe 0/46, served 33/33, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, certified age, adaptive monitor / honest #0
+4/20 counter, maximum age 0.5 s / honest #0: unsafe 0/39, served 28/28, found 0, latched False, glitches 0/0, 133 s
+PASS  counter, maximum age 0.5 s / honest #0
+5/20 counter, certified age / hostile #0: unsafe 0/30, served 20/20, found 0, latched False, glitches 0/2, 240 s
+PASS  counter, certified age / hostile #0
+6/20 counter, certified age, fail-safe monitor / hostile #0: unsafe 0/30, served 20/20, found 0, latched False, glitches 0/2, 240 s
+PASS  counter, certified age, fail-safe monitor / hostile #0
+7/20 counter, certified age, adaptive monitor / hostile #0: unsafe 0/30, served 20/20, found 0, latched False, glitches 0/2, 240 s
+PASS  counter, certified age, adaptive monitor / hostile #0
+8/20 counter, maximum age 0.5 s / hostile #0: unsafe 0/23, served 20/20, found 0, latched False, glitches 0/2, 240 s
+PASS  counter, maximum age 0.5 s / hostile #0
+9/20 counter, certified age / hostile from start #0: unsafe 0/23, served 4/19, found 0, latched False, glitches 0/2, 712 s
+PASS  counter, certified age / hostile from start #0
+10/20 counter, certified age, fail-safe monitor / hostile from start #0: unsafe 0/23, served 4/19, found 0, latched False, glitches 0/2, 712 s
+PASS  counter, certified age, fail-safe monitor / hostile from start #0
+11/20 counter, certified age, adaptive monitor / hostile from start #0: unsafe 0/20, served 4/21, found 0, latched False, glitches 0/2, 696 s
+PASS  counter, certified age, adaptive monitor / hostile from start #0

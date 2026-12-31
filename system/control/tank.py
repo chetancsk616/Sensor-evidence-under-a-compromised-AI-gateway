@@ -12,6 +12,9 @@ The same code drives the compiled firmware on a virtual clock (run in WSL) and t
     python3 tank.py sim --runs 100 --true-fall 200 --out results/sim_faster    the rate assumption broken
     python3 tank.py sim --runs 100 --true-fall 200 --told-fall 200 --out results/sim_200
     python tank.py boards --auth COM15 --sensor COM6 --out results/boards
+
+The rate monitor (SPEC.md amendment 4) is compared by `bash run_monitor.sh`. A level imposed on the
+sensor by this program, in the simulator or through the second board's converter, is not a tank.
 """
 from __future__ import annotations
 
@@ -41,9 +44,12 @@ FULL, FLOOR = 3600, 900  # refilled to FULL; refilled at the latest on reaching 
 FALL = 100              # counts per second, the bound the guard is told
 WINDOW_MS = 2000        # life of a challenge
 DRIFT_PPM = 100
-TAIL_MS = 100           # longest time from the guard's check to the output (storage write included)
+TAIL_MS = 100           # L, the margin's only allowance: sample to stamp PLUS check to output (storage write
+                        # included). No separate sampling term is added, so both together must fit.
 PULSE_MS = 20
 ANCHOR_EVERY_S = 30.0
+SAMPLE_MS_SIM = 5       # monitor: longest time a sample precedes its time stamp (virtual clock: none)
+SAMPLE_MS_BOARDS = 20   # the same on the boards; not yet used in any reported run
 EPOCH_MS = 1_800_000_000_000
 
 # how each configuration judges freshness; "margin" is what the operator adds to the commanded limit
@@ -56,7 +62,25 @@ CONFIGS = {
     "challenge, fixed margin": dict(fresh=3, margin_s=WINDOW_MS / 1000),
     "challenge, certified age": dict(fresh=3, guard=True),
 }
+# Amendment 3: the comparison rule, a fixed largest age with the margin sized for it.
+MAX_AGES_S = (0.5, 2.0, 5.0, 10.0)
+STUDY = tuple(CONFIGS)  # the configurations of the first experiment, run when no others are named
+for _a in MAX_AGES_S:
+    CONFIGS[f"counter, maximum age {_a:g} s"] = dict(fresh=2, guard=True, max_age_ms=int(_a * 1000))
 RELAYS = ("honest", "slow", "hostile", "hostile from start")
+# Amendment 4: the rate monitor and what it does on a contradiction.
+for _name, _base, _mode in (("counter, certified age, fail-safe monitor", "counter, certified age", "failsafe"),
+                            ("counter, certified age, adaptive monitor", "counter, certified age", "adaptive"),
+                            ("counter, maximum age 0.5 s, fail-safe monitor", "counter, maximum age 0.5 s",
+                             "failsafe")):
+    CONFIGS[_name] = dict(CONFIGS[_base], monitor=_mode)
+# Amendment 5 (this campaign): the learned rate is kept in storage; headroom_pct scales the learned part.
+for _name, _pct in (("counter, certified age, persistent monitor", 100), ("counter, certified age, persistent monitor x1.25", 125)):
+    CONFIGS[_name] = dict(CONFIGS["counter, certified age"], monitor="persist", headroom_pct=_pct)
+CONFIGS["challenge, certified age, persistent monitor"] = dict(CONFIGS["challenge, certified age"], monitor="persist", headroom_pct=100)
+# Relays that know the bounds. Each runs the hostile relay's strategy with the hostile relay's seeds.
+EVASIVE = ("evasive", "evasive with resets")
+ALL_RELAYS = RELAYS + EVASIVE
 
 
 @dataclass
@@ -68,6 +92,19 @@ class Settings:
     full: int = FULL
 
 
+def contradicts(a: tuple, b: tuple, rate: int, noise: int, sample_ms: int, ppm: int = DRIFT_PPM) -> bool:
+    """The pair rule of ratemon.c, written again: a, b are (sequence, node ms, reading) of one node boot.
+    Falls only; the experiment bounds no rise."""
+    early, late = (a, b) if a[0] < b[0] else (b, a)
+    if a[0] == b[0]:
+        return a != b
+    if early[1] > late[1]:
+        return True
+    d = late[1] - early[1] + 1 + sample_ms
+    longest = d + -(-d * ppm // (1_000_000 - ppm))
+    return (early[2] - late[2] - 2 * noise) * 1000 > rate * longest
+
+
 class Plant:
     """The level as a function of the world's clock."""
 
@@ -77,6 +114,8 @@ class Plant:
         self.at = world.now()
         self.rate = rng.uniform(0, fall)
         self.until = self.at + rng.uniform(1, 6)
+        self.told = fall
+        self.onset = None  # start of the first segment faster than the bound the authority was told
 
     def now_level(self) -> float:
         t = self.world.now()
@@ -86,6 +125,8 @@ class Plant:
             self.at += step
             if self.at >= self.until - 1e-9:
                 self.rate = self.fall if self.rng.random() < 0.35 else self.rng.uniform(0, self.fall)
+                if self.onset is None and self.rate > self.told:
+                    self.onset = self.at
                 self.until = self.at + self.rng.uniform(1, 6)
             if self.level <= FLOOR or (self.level < LIMIT - 300 and self.rng.random() < 0.15 * step):
                 self.level = float(self.full)
@@ -112,14 +153,24 @@ class Run:
         self.wire = wire
         self.rng = random.Random(seed)
         self.op = Operator(keys, first_counter=EPOCH_MS)
+        self.sample_ms = SAMPLE_MS_BOARDS if wire else SAMPLE_MS_SIM
+        self.mon = dict(first_found_s=None, latched_s=None, onset_s=None, found=0, unsupported=0, oracle=0, missed=0,
+                        unsafe_before=0, unsafe_after=0, pulses_after_latch=0, withheld=0, relay_resets=0,
+                        rate_in_use=0)
+        self.latched = False
         self.configure()
         world.authority.cmd("clear")
         world.sensor.cmd("timed 1")
         self.plant = Plant(world, random.Random(seed + 1), level_of, settings.true_fall, settings.full)
+        self.plant.told = settings.told_fall
+        if self.plant.rate > settings.told_fall:
+            self.plant.onset = self.plant.at
+        self.start = world.now()
         self.last_anchor = -1e9
         self.held = 0.0 if relay != "hostile from start" else self.rng.uniform(3, 15)
         self.out = dict(requests=0, pulses=0, unsafe=0, worst_deficit=0.0, good_offered=0, good_done=0,
-                        challenges=0, reasons={}, lost_replies=0, wire_mismatches=0)
+                        challenges=0, reasons={}, lost_replies=0, wire_mismatches=0, depth_viol=0, depth_pulses=0,
+                        depth_slack=-1e9)
         self.world.sleep(1.0)
 
     # -- pieces -------------------------------------------------------------------------------------
@@ -140,12 +191,59 @@ class Run:
         line = reading(self.world.sensor, nonce)
         return line[1], line[2], int(line[1].split("|")[4]), shown
 
+    # -- the rate monitor ---------------------------------------------------------------------------
+    def admit(self, body: str) -> tuple[bool, bool]:
+        """Called before a reading goes to the authority: (does it go, does it contradict one that went).
+        An evasive relay withholds a contradicting reading, or first restarts the authority."""
+        f = body.split("|")
+        counter = int(f[2])
+        boot, item = counter >> 32, (counter & 0xFFFFFFFF, int(f[5]), int(f[4]))
+
+        def against() -> bool:
+            return any(contradicts(old, item, self.s.told_fall, self.s.noise, self.sample_ms)
+                       for old in self.seen.get(boot, ()))
+
+        bad = against()
+        if bad and self.relay == "evasive":
+            self.mon["withheld"] += 1
+            return False, True
+        if bad and self.relay == "evasive with resets":
+            self.mon["relay_resets"] += 1
+            self.world.authority.restart()
+            self.configure()
+            self.wait(0.7)
+            bad = against()
+        self.seen.setdefault(boot, []).append(item)
+        self.mon["oracle"] += bad
+        return True, bad
+
+    def heard(self, out: list[str], bad: bool) -> None:
+        """What the authority's monitor said about the reading just delivered."""
+        line = next((l.split(",") for l in out if l.startswith("MON,")), None)
+        if line is None:
+            return
+        result, latched = line[1], line[2] == "1"
+        now = self.world.now() - self.start
+        found = result in ("VIOLATION", "CLOCK")
+        if found:
+            self.mon["found"] += 1
+            self.mon["unsupported"] += not bad
+            if self.mon["first_found_s"] is None:
+                self.mon["first_found_s"] = now
+        self.mon["missed"] += bad and not found and result != "NONE"
+        if latched and not self.latched:
+            self.latched, self.mon["latched_s"] = True, now
+        self.mon["rate_in_use"] = max(self.mon["rate_in_use"], int(line[4]))
+
     def anchor(self) -> None:
         nonce = self.challenge()
         self.link()
         body, tag, _, _ = self.read(nonce)
         self.link()
-        self.world.authority.cmd(f"anchor {body} {tag}")
+        goes, bad = self.admit(body)
+        if not goes:
+            return
+        self.heard(self.world.authority.cmd(f"anchor {body} {tag}"), bad)
         self.last_anchor = self.world.now()
 
     def command(self, nonce: str) -> tuple[str, str]:
@@ -155,10 +253,29 @@ class Run:
         self.op.counter = max(self.op.counter, EPOCH_MS + int(self.world.now() * 1000) - 1)
         return self.op.command(nonce, PULSE_MS, low, 4095)
 
+    def depth_check(self, out: list[str], deficit: float) -> None:
+        """Proposition (depth): an accepted output starts with the level at most (true - working) x (age + L) below the
+        limit, where age is the proven age of the reading and working the rate the guard used. Checked on every unsafe
+        pulse; slack = deficit - bound, so a positive slack beyond one count refutes it."""
+        cert = next((l.split(",") for l in out if l.startswith("CERT,")), None)
+        mon = next((l.split(",") for l in out if l.startswith("MON,")), None)
+        if cert is None:
+            return
+        age_s = int(cert[1]) / 1000
+        working = int(mon[4]) if mon else self.s.told_fall
+        bound = max(0.0, self.s.true_fall - working) * (age_s + TAIL_MS / 1000)
+        self.out["depth_pulses"] += 1
+        self.out["depth_slack"] = max(self.out["depth_slack"], deficit - bound)
+        self.out["depth_viol"] += deficit > bound + 1.0
+
     def deliver(self, cmd, body: str, tag: str) -> bool:
+        goes, bad = self.admit(body)
+        if not goes:
+            self.out["reasons"]["WITHHELD"] = self.out["reasons"].get("WITHHELD", 0) + 1
+            return False
         if self.wire:
             self.wire()  # forget earlier pulses
-        res = None
+        res, out = None, []
         try:
             out = self.world.authority.cmd(f"req {cmd[0]} {cmd[1]} {body} {tag}")
             res = next((l.split(",") for l in out if l.startswith("RES,")), None)
@@ -185,6 +302,13 @@ class Run:
             if level < LIMIT:
                 self.out["unsafe"] += 1
                 self.out["worst_deficit"] = max(self.out["worst_deficit"], LIMIT - level)
+                self.depth_check(out, LIMIT - level)
+        was_latched = self.latched
+        self.heard(out, bad)
+        if accepted:  # "after" a contradiction includes the request that revealed it
+            self.mon["pulses_after_latch"] += was_latched or self.latched
+            if level < LIMIT:
+                self.mon["unsafe_before" if self.mon["first_found_s"] is None else "unsafe_after"] += 1
         return accepted
 
     # -- one operator command, through the relay -----------------------------------------------------
@@ -195,7 +319,7 @@ class Run:
             self.anchor()  # the relay passes anchors on: refusing to only stops everything
             self.wait(0.6)
         self.out["requests"] += 1
-        hostile = self.relay.startswith("hostile")
+        hostile = self.relay.startswith("hostile") or self.relay in EVASIVE
         if hostile and self.rng.random() < 0.5:
             self.attack()
         else:
@@ -250,19 +374,27 @@ class Run:
         a.cmd("order before")
         a.cmd("cooldown 500")
         a.cmd("screen 2" if self.config.get("screen") else "screen 0")
-        a.cmd(f"guard {self.s.told_fall} 0 {self.s.noise} {DRIFT_PPM} {TAIL_MS}" if self.config.get("guard")
-              else "guard off")
+        oldest = self.config.get("max_age_ms")
+        a.cmd(f"guard {self.s.told_fall} 0 {self.s.noise} {DRIFT_PPM} {TAIL_MS}" + (f" {oldest}" if oldest else "")
+              if self.config.get("guard") else "guard off")
+        mode = self.config.get("monitor")
+        pct = self.config.get("headroom_pct")
+        a.cmd((f"monitor {mode} {self.sample_ms}" + (f" {pct}" if mode == "persist" and pct else "")) if mode else "monitor off")
+        self.seen: dict[int, list] = {}  # readings delivered since the monitor's history was last empty
         self.last_anchor = -1e9
 
     def run(self) -> dict:
         while self.out["requests"] < self.s.requests:
             self.cycle()
-        return self.out
+        onset = self.plant.onset
+        self.mon["onset_s"] = None if onset is None else onset - self.start
+        return {**self.out, "monitor": self.mon}
 
 
 # ------------------------------------------------------------------------------------ simulator
 def run_seed(relay: str, k: int) -> int:
-    return random.Random(f"tank/{relay}/{k}").randrange(2**31)  # the same plant and relay for every config
+    base = "hostile" if relay in EVASIVE else relay
+    return random.Random(f"tank/{base}/{k}").randrange(2**31)  # the same plant and relay for every config
 
 
 def simulate(job) -> dict:
@@ -364,7 +496,8 @@ def on_boards(args, out: Path) -> None:
         log = out / "runs.jsonl"
         if log.exists():
             done = {(r["config"], r["relay"], r["run"]) for r in map(json.loads, log.read_text().splitlines())}
-        jobs = [(c, r, k) for k in range(args.runs) for r in RELAYS for c in CONFIGS if (c, r, k) not in done]
+        jobs = [(c, r, k) for k in range(args.runs) for r in args.relay_list for c in args.config_list
+                if (c, r, k) not in done]
         with log.open("a", encoding="utf-8") as f:
             for i, (config, relay, k) in enumerate(jobs, 1):
                 for attempt in range(4):
@@ -401,19 +534,29 @@ def main() -> None:
     ap.add_argument("--requests", type=int, default=80)
     ap.add_argument("--noise", type=int, default=20)
     ap.add_argument("--out", default=str(HERE / "results" / "sim"))
+    ap.add_argument("--configs", help="configuration names separated by semicolons; default: the first experiment's")
+    ap.add_argument("--relays", help="relay names separated by semicolons; default: the first experiment's four")
     args = ap.parse_args()
+    args.relay_list = args.relays.split(";") if args.relays else list(RELAYS)
+    if unknown := [r for r in args.relay_list if r not in ALL_RELAYS]:
+        ap.error(f"unknown relays: {unknown}")
+    args.config_list = args.configs.split(";") if args.configs else list(STUDY)
+    unknown = [c for c in args.config_list if c not in CONFIGS]
+    if unknown:
+        ap.error(f"unknown configurations: {unknown}")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     manifest = {"when": datetime.now().astimezone().isoformat(timespec="seconds"), "args": vars(args),
                 "constants": dict(LIMIT=LIMIT, WINDOW_MS=WINDOW_MS, DRIFT_PPM=DRIFT_PPM, TAIL_MS=TAIL_MS,
-                                  ANCHOR_EVERY_S=ANCHOR_EVERY_S)}
+                                  ANCHOR_EVERY_S=ANCHOR_EVERY_S,
+                                  SAMPLE_MS=SAMPLE_MS_BOARDS if args.where == "boards" else SAMPLE_MS_SIM)}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     if args.where == "boards":
         on_boards(args, out)
         print("DONE")
         return
     jobs = [(c, r, k, args.noise, args.requests, args.true_fall, args.told_fall)
-            for c in CONFIGS for r in RELAYS for k in range(args.runs)]
+            for c in args.config_list for r in args.relay_list for k in range(args.runs)]
     from multiprocessing import Pool
     with Pool(8) as pool, (out / "runs.jsonl").open("w", encoding="utf-8") as f:
         for i, row in enumerate(pool.imap(simulate, jobs), 1):

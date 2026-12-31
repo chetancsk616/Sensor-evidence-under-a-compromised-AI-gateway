@@ -24,7 +24,7 @@ static bool config_valid(const authority_config_t *c)
     return (c->arch == ARCH_GATEWAY || c->arch == ARCH_DIRECT || c->arch == ARCH_SIGNED_NODE) &&
            (unsigned)c->fresh <= FRESH_CHALLENGE && (unsigned)c->order <= ORDER_ACT_FIRST &&
            c->sensor_samples >= 1 && c->sensor_samples <= 31 && (c->sensor_samples & 1) == 1 &&
-           c->guard.drift_ppm <= CERTIFY_MAX_PPM;
+           c->guard.drift_ppm <= CERTIFY_MAX_PPM && (unsigned)c->watch.mode <= WATCH_PERSIST && c->watch.headroom_pct <= 1000;
 }
 
 static bool store_record(authority_t *a, const state_record_t *r)
@@ -57,6 +57,7 @@ bool authority_init(authority_t *a, const authority_config_t *cfg, const authori
         return false;
     }
     a->ready = true;
+    a->latched = a->stored.latched != 0;
 
     if (a->stored.phase == STATE_PENDING) {
         state_record_t r = a->stored;
@@ -75,6 +76,7 @@ bool authority_configure(authority_t *a, const authority_config_t *cfg)
     }
     a->cfg = *cfg;
     fresh_challenge_clear(&a->chal);
+    ratemon_reset(&a->watch); /* new bounds: compare from here on. The latch is not touched. */
     return true;
 }
 
@@ -173,6 +175,91 @@ static ev_reason_t start_pulse(authority_t *a, uint32_t pulse_ms)
     return EV_OK;
 }
 
+/* Writes the latch to storage if it is set and not yet there. Retried until it succeeds. */
+static void save_latch(authority_t *a)
+{
+    if (a->latched && !a->stored.latched) {
+        state_record_t r = a->stored;
+        r.latched = 1;
+        (void)store_record(a, &r);
+    }
+}
+
+/* PERSIST: keeps the largest rate the monitor has needed, rounded up to a multiple of 16, in storage.
+ * Written only when it grows, and retried (from authority_poll) until it succeeds. */
+static void save_learned(authority_t *a)
+{
+    if (a->cfg.watch.mode != WATCH_PERSIST) {
+        return;
+    }
+    const uint32_t need = a->watch.need_fall;
+    const uint32_t units = need / 16u + (need % 16u != 0u);
+    const uint8_t u8 = units > 255u ? 255u : (uint8_t)units;
+    if (u8 > a->stored.learned16) {
+        state_record_t r = a->stored;
+        r.learned16 = u8;
+        (void)store_record(a, &r);
+    }
+}
+
+/* Offers an authenticated reading of the expected node to the rate monitor, whether or not any later
+ * rule accepts the request that carried it: it is evidence either way. */
+static void watch(authority_t *a, const msg_evidence_t *ev)
+{
+    const certify_config_t *g = &a->cfg.guard;
+    if (a->cfg.watch.mode == WATCH_OFF || !g->on || !ev->has_ms) {
+        return;
+    }
+    const ratemon_bounds_t b = { g->fall_per_s, g->rise_per_s, g->noise, g->drift_ppm, a->cfg.watch.sample_ms };
+    a->watched = ratemon_observe(&a->watch, &b, (uint32_t)(ev->ctr >> 32), (uint32_t)ev->ctr, ev->ms, ev->value);
+    save_learned(a);
+    const bool broken = a->watched == RATEMON_VIOLATION || a->watched == RATEMON_CLOCK;
+    if (broken && (a->cfg.watch.mode == WATCH_FAILSAFE ||
+                   ((a->cfg.watch.mode == WATCH_ADAPTIVE || a->cfg.watch.mode == WATCH_PERSIST) && a->watched == RATEMON_CLOCK))) {
+        a->latched = true;
+        save_latch(a);
+    }
+}
+
+static uint32_t raised(uint32_t configured, uint32_t needed)
+{
+    return needed > configured ? needed : configured;
+}
+
+uint32_t authority_working_fall(const authority_t *a)
+{
+    if (a->cfg.watch.mode == WATCH_ADAPTIVE) {
+        return raised(a->cfg.guard.fall_per_s, a->watch.need_fall);
+    }
+    if (a->cfg.watch.mode == WATCH_PERSIST) {
+        const uint32_t kept = (uint32_t)a->stored.learned16 * 16u;
+        const uint64_t learned = a->watch.need_fall > kept ? a->watch.need_fall : kept;
+        const uint64_t pct = a->cfg.watch.headroom_pct != 0 ? a->cfg.watch.headroom_pct : 100u;
+        const uint64_t scaled = (learned * pct + 99u) / 100u;
+        return raised(a->cfg.guard.fall_per_s, scaled > 0xffffffffu ? 0xffffffffu : (uint32_t)scaled);
+    }
+    return a->cfg.guard.fall_per_s;
+}
+
+bool authority_monitor_reset(authority_t *a)
+{
+    if (!a->ready) {
+        return false;
+    }
+    if (a->stored.latched || a->stored.learned16) {
+        state_record_t r = a->stored;
+        r.latched = 0;
+        r.learned16 = 0;
+        if (!store_record(a, &r)) {
+            return false;
+        }
+    }
+    a->latched = false;
+    a->watched = RATEMON_NONE;
+    ratemon_reset(&a->watch);
+    return true;
+}
+
 /* A verified reading that answers the outstanding challenge was taken after it: remember what that
  * proves. */
 static void anchor(authority_t *a, const msg_evidence_t *ev)
@@ -198,6 +285,8 @@ ev_reason_t authority_anchor(authority_t *a, const char *ev_body, const char *ev
     if (strcmp(ev.node, a->cfg.node_id) != 0) {
         return EV_WRONG_NODE;
     }
+    a->watched = RATEMON_NONE;
+    watch(a, &ev);
     if (!a->chal.valid) {
         return EV_NO_CHAL;
     }
@@ -221,12 +310,18 @@ static ev_reason_t guard_check(const authority_t *a, authority_decision_t *d, bo
         return EV_NO_BOUND;
     }
     d->age_ms = age;
-    const int64_t until_output = age + (int64_t)g->tail_ms;
-    if (value < lo || (uint64_t)(value - lo) < certify_margin(g->fall_per_s, g->noise, until_output)) {
+    if (g->max_age_ms != 0 && age > (int64_t)g->max_age_ms) {
+        return EV_TOO_OLD;
+    }
+    /* The margin is sized for the proven age, or for the oldest age that the fixed rule lets through. */
+    const int64_t until_output = (g->max_age_ms != 0 ? (int64_t)g->max_age_ms : age) + (int64_t)g->tail_ms;
+    if (value < lo || (uint64_t)(value - lo) < certify_margin(authority_working_fall(a), g->noise, until_output)) {
         return EV_MARGIN;
     }
-    if (g->rise_per_s != 0 &&
-        (value > hi || (uint64_t)(hi - value) < certify_margin(g->rise_per_s, g->noise, until_output))) {
+    const uint32_t rise = (a->cfg.watch.mode == WATCH_ADAPTIVE || a->cfg.watch.mode == WATCH_PERSIST) && g->rise_per_s != 0
+                              ? raised(g->rise_per_s, a->watch.need_rise)
+                              : g->rise_per_s;
+    if (rise != 0 && (value > hi || (uint64_t)(hi - value) < certify_margin(rise, g->noise, until_output))) {
         return EV_MARGIN;
     }
     return EV_OK;
@@ -301,6 +396,7 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
             return EV_WRONG_NODE;
         }
         if (a->cfg.guard.on) {
+            watch(a, &ev);
             anchor(a, &ev);
         }
         ev_has_ms = ev.has_ms;
@@ -329,6 +425,10 @@ static ev_reason_t decide(authority_t *a, const authority_request_t *q, authorit
         return why;
     }
     reach(a, d, t0, STAGE_POLICY);
+
+    if (a->latched) { /* no bound can be relied on: refuse, whatever else is configured */
+        return EV_BOUND_VIOLATED;
+    }
 
     if (a->cfg.guard.on && arch == ARCH_SIGNED_NODE) {
         why = guard_check(a, d, ev_has_ms, ev_ctr, ev_ms, value, cmd.lo, cmd.hi);
@@ -391,10 +491,12 @@ authority_decision_t authority_request(authority_t *a, const authority_request_t
     obs.value = -1;
     obs.chal_valid = a->chal.valid;
     obs.chal_issued_us = a->chal.issued_us;
+    a->watched = RATEMON_NONE;
     d.reason = decide(a, r, &d, t0, &obs);
     d.total_us = a->p.now_us(a->p.ctx) - t0;
     if (screening(a)) {
-        screen_finish(a->screen, &obs, d.reason);
+        /* the screen's models have no input for the monitor's refusal: it counts as a margin refusal */
+        screen_finish(a->screen, &obs, d.reason == EV_BOUND_VIOLATED ? EV_MARGIN : d.reason);
     }
     return d;
 }
@@ -408,6 +510,10 @@ void authority_pulse_ended(authority_t *a)
 
 void authority_poll(authority_t *a)
 {
+    if (a->ready) {
+        save_latch(a);
+        save_learned(a);
+    }
     if (!a->pulse_finished) {
         return;
     }
@@ -446,6 +552,9 @@ bool authority_clear(authority_t *a)
         screen_reset(a->screen);
     }
     certify_reset(&a->cert);
+    ratemon_reset(&a->watch);
+    a->latched = false;
+    a->watched = RATEMON_NONE;
     a->ram_cmd = a->ram_ev = 0;
     memset(&a->stored, 0, sizeof(a->stored));
     fresh_challenge_clear(&a->chal);

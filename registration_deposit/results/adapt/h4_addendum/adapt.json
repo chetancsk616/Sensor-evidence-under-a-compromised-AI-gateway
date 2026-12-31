@@ -1,0 +1,35 @@
+{
+ "challenge, certified age": {
+  "best_params": {
+   "p_attack": 0.9248819351986943,
+   "p_harvest": 0.6079612827890871,
+   "policy": 2.689560616407284,
+   "offset": -0.10155987654295018,
+   "max_wait": 36.08389520782437,
+   "p_rst_auth": 0.16433426353602673,
+   "p_rst_sens": 0.13487340769847433,
+   "p_hold_anchor": 0.6064557419322147,
+   "hold_anchor": 52.38408031534062
+  },
+  "search_best_unsafe_pulses": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "confirm": {
+   "unsafe_runs": 39,
+   "unsafe_pulses": 43,
+   "pulses": 3948,
+   "runs": 100,
+   "served": 0.9894736842105263,
+   "worst_deficit": 32.86997294156163,
+   "depth_pulses": 43,
+   "depth_viol": 0,
+   "depth_slack": -19.730027058438374
+  },
+  "evaluated": 3744,
+  "seconds": 4
+ }
+}

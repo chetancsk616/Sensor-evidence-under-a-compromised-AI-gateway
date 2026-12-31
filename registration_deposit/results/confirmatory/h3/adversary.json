@@ -1,0 +1,60 @@
+{
+ "counter, certified age": {
+  "best_params": {
+   "p_attack": 0.8950504266450459,
+   "p_harvest": 0.09944706517076013,
+   "policy": 0.8618172951666572,
+   "offset": -11.98201035524427,
+   "max_wait": 36.02994848168627,
+   "p_rst_auth": 0.02832176174232053,
+   "p_rst_sens": 0.10300052029255778,
+   "p_hold_anchor": 0.7198841638892446,
+   "hold_anchor": 20.680022832225458
+  },
+  "search_best_unsafe_pulses": [
+   32,
+   41,
+   47,
+   47,
+   50
+  ],
+  "confirm": {
+   "unsafe_runs": 99,
+   "unsafe_pulses": 504,
+   "pulses": 789,
+   "runs": 100,
+   "served": 0.9458483754512635
+  },
+  "evaluated": 3744,
+  "seconds": 11
+ },
+ "challenge, certified age": {
+  "best_params": {
+   "p_attack": 0.8880986362554029,
+   "p_harvest": 0.5012480764539597,
+   "policy": 2.9463829207853642,
+   "offset": -10.324803247950413,
+   "max_wait": 20.96091329286252,
+   "p_rst_auth": 0.18341931026429087,
+   "p_rst_sens": 0.014164124577868224,
+   "p_hold_anchor": 0.5979943228800354,
+   "hold_anchor": 2.229466671036505
+  },
+  "search_best_unsafe_pulses": [
+   3,
+   4,
+   4,
+   5,
+   7
+  ],
+  "confirm": {
+   "unsafe_runs": 27,
+   "unsafe_pulses": 29,
+   "pulses": 4509,
+   "runs": 100,
+   "served": 0.9946808510638298
+  },
+  "evaluated": 3744,
+  "seconds": 4
+ }
+}

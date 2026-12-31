@@ -1,0 +1,29 @@
+MENTIONS IN THE PAPER OF THINGS THAT MOVED OR WERE REMOVED
+Change each one to point to the supplement, or delete it.
+
+- Appendix B, Appendix A: "Standards give the setting in which a guard like this would be assessed. The IEC..."
+- Appendix A: "Four relays stand for the gateway in every experiment. The honest relay delivers..."
+- Appendix C: "Figure 7 shows the geometry of the condition: the reading must exceed the lowest..."
+- Table 11: "Table 14. The occasional-challenge age guard beside two comparators (results fro..."
+- Table 11: "Note: Rate ratios of 1.1, 1.25 and 2 in Table 9. Served shares are for a factor ..."
+- Section 5.3: "The mechanisms are not new. Bounding the age of a message from a challenge and a..."
+
+REFERENCES IN THE LIST THAT THE SHORTENED PAPER NO LONGER CITES
+- Abdin (2024)
+- Arm (2022)
+- Fernández Madrigal (2025)
+- Grattafiori (2024)
+- Kerns (2014)
+- Langner (2011)
+- Li (2023)
+- Luo (2022)
+- Qwen Team (2024)
+- Rakshit (2026)
+
+ALSO CHECK BY HAND
+- Supplemental material statement: it says the case-study model is described in this paper only. That is no longer true, since the appendices moved.
+- Section 1.3 still lists nine case analyses and research question 3, whose sections mostly moved.
+- The abstract, discussion and conclusions still report the learned-rate result, whose sections (3.10 and 5.2) moved.
+- The moved file has no reference list of its own. Add one, and renumber its tables and figures when merging it into the supplement.
+- Table and figure numbers in the paper now have gaps. Renumber after the text is final.
+- Body text is about 6,500 words; the limit is 5,000.

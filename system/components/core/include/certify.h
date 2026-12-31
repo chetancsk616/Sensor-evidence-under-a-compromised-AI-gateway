@@ -5,6 +5,8 @@
  * reading of the same node boot, the difference between the two readings' (arrival - node time),
  * plus an assumed bound on the drift between the clocks, bounds that reading's age. A relay can only
  * delay, which raises the bound; without an anchor there is no bound. Derivation in the supplement.
+ * Up to rounding and the form of the drift term, this is the bound that TESLA uses for loose time
+ * synchronisation (RFC 4082, section 3.3.1).
  *
  * With the quantity changing no faster than a stated rate, an actuation condition raised by
  * rate x (certified age + time to the output), plus the sensor's error, still holds when the output
@@ -18,7 +20,9 @@ typedef struct {
     uint32_t rise_per_s; /* and rises no faster than this; 0 leaves the upper limit as commanded */
     uint32_t noise;      /* a reading differs from the quantity by no more than this */
     uint32_t drift_ppm;  /* the two clocks drift apart no faster than this */
-    uint32_t tail_ms;    /* no longer than this passes between the check and the output */
+    uint32_t tail_ms;    /* bounds sample to stamp PLUS check to output; the margin has no other timing term */
+    uint32_t max_age_ms; /* 0: the margin grows with the proven age. Otherwise, for comparison, a reading
+                            not proven this recent is refused and the margin is sized for this age. */
 } certify_config_t;
 
 typedef struct {

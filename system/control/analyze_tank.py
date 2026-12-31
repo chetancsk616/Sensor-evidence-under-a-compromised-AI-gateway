@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "host"))
 from analyze import wilson_upper  # noqa: E402
 
 CONFIG_ORDER = ("counter", "counter, fixed margin", "counter, screen", "counter, certified age", "challenge",
-                "challenge, fixed margin", "challenge, certified age")
+                "challenge, fixed margin", "challenge, certified age", "counter, maximum age 0.5 s",
+                "counter, maximum age 2 s", "counter, maximum age 5 s", "counter, maximum age 10 s")
 RELAY_ORDER = ("honest", "slow", "hostile", "hostile from start")
 
 
@@ -58,12 +59,14 @@ def main() -> None:
     totals = []
     for c in CONFIG_ORDER:
         v = [r for r in rows if r["config"] == c]
+        if not v:
+            continue
         n, k = sum(r["pulses"] for r in v), sum(r["unsafe"] for r in v)
         totals.append([c, f"{k}/{n}", f"{100 * wilson_upper(k, n):.2f}%" if n else "–",
                        f"{sum(r['challenges'] for r in v) / sum(r['requests'] for r in v):.2f}"])
     L += ["## All relays together", ""] + table(
         ["Configuration", "Unsafe pulses", "Upper 95% limit", "Challenges per request"], totals)
-    wired = [r for r in rows if "wire_mismatches" in r]
+    wired = [r for r in rows if "link_retries" in r and "wire_mismatches" in r]  # board runs only
     if wired:
         L += [f"Boards: {len(rows)} runs. In {len(wired)} of them every firing request was also checked against the "
               f"actuator wire: {sum(r['lost_replies'] for r in wired)} replies lost on the serial link (the wire then "

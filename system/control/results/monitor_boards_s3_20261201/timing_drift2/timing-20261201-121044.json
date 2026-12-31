@@ -1,0 +1,30 @@
+{
+ "when": "20261201-121044",
+ "ports": {
+  "authority": "COM12",
+  "sensor": "COM6"
+ },
+ "read_round_trip_ms": {
+  "reads": 1,
+  "min": 0.0,
+  "median": 0.0,
+  "p99": 0.0,
+  "p999": 0.0,
+  "max": 0.0,
+  "over_20_ms": 0,
+  "sign_us_max": 0
+ },
+ "drift": {
+  "minutes": 20.0,
+  "requests": 1170,
+  "all_refused_margin": true,
+  "authority_relative_to_node_ppm": -18.79,
+  "standard_error_ppm": 0.16,
+  "node_relative_to_this_computer_ppm": 19.17,
+  "computer_comparison_standard_error_ppm": 0.12,
+  "age_ms_first": 5021.0,
+  "age_ms_last": 4998.0
+ },
+ "wire_pulses": 0,
+ "reset_glitches": []
+}

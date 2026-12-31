@@ -19,6 +19,8 @@ typedef struct {
     uint64_t ev_ctr;
     uint32_t pulse_ms;
     uint8_t phase;
+    uint8_t latched; /* 1: the rate monitor found a contradiction; refuse until explicitly reset */
+    uint8_t learned16; /* fall rate the monitor has needed, units of 16 counts/s, rounded up; 0: none */
 } state_record_t;
 
 void state_encode(const state_record_t *r, uint8_t out[STATE_BLOB_LEN]);

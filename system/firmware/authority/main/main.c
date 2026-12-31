@@ -20,9 +20,14 @@
 #include "screen_model.h"
 #include "shell.h"
 
-#define ACT_GPIO GPIO_NUM_25
 #define SENSE_UNIT ADC_UNIT_1
+#if CONFIG_IDF_TARGET_ESP32S3 /* an ESP32-S3 has no GPIO22-25 and no GPIO34 */
+#define ACT_GPIO GPIO_NUM_5
+#define SENSE_CHAN ADC_CHANNEL_3 /* GPIO4 */
+#else
+#define ACT_GPIO GPIO_NUM_25
 #define SENSE_CHAN ADC_CHANNEL_6 /* GPIO34 */
+#endif
 #define STATE_SPACE "authority"
 #define STAGE_MAGIC 0x5a17c0de
 

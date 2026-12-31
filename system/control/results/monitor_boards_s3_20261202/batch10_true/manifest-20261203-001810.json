@@ -1,0 +1,55 @@
+{
+ "when": "20261203-001810",
+ "args": {
+  "auth": "COM12",
+  "sensor": "COM6",
+  "out": "results/monitor_boards_s3_20261202/batch10_true",
+  "runs": 3,
+  "requests": 60,
+  "true_fall": 100,
+  "told_fall": 100,
+  "configs": "counter, certified age;counter, certified age, fail-safe monitor;counter, certified age, adaptive monitor;counter, maximum age 0.5 s",
+  "relays": "honest;hostile;hostile from start;evasive;evasive with resets"
+ },
+ "constants": {
+  "LIMIT": 2000,
+  "DRIFT_PPM": 100,
+  "TAIL_MS": 100,
+  "SAMPLE_MS": 20,
+  "ANCHOR_EVERY_S": 30.0,
+  "PULSE_MS": 20,
+  "WINDOW_MS": 2000
+ },
+ "noise_bound": 33,
+ "authority": [
+  "INFO,idf_version,v5.3.1-dirty",
+  "INFO,mac,b4:3a:45:3f:b5:3c",
+  "INFO,suite,hmac",
+  "INFO,radio_started,1",
+  "INFO,reset_reason,1",
+  "INFO,prev_stage,0",
+  "INFO,prev_stage_mask,0",
+  "INFO,free_heap,268328",
+  "INFO,min_free_heap,268088",
+  "INFO,stack_free_min,14632",
+  "#OK"
+ ],
+ "sensor": [
+  "INFO,role,sensor",
+  "INFO,idf_version,v5.3.1-dirty",
+  "INFO,mac,8c:94:df:93:d2:24",
+  "INFO,suite,hmac",
+  "INFO,boot,1189",
+  "INFO,stim,120",
+  "INFO,sense,1843",
+  "INFO,min_free_heap,277736",
+  "INFO,stack_free_min,14484",
+  "#OK"
+ ],
+ "firmware_sha256": {
+  "sensor": "eac6eee354abf171075239dc7b450174112b804c736aa91c9111d3bacdde1037",
+  "authority": "d6824d26b5a293fcc33994d49083d695dc314ce3e8874b31782f163a762658d8"
+ },
+ "git_head": "69880d181dbdca00356d62beb399b0f4d6a73034",
+ "working_tree_dirty": true
+}

@@ -1,0 +1,338 @@
+{
+ "counter, certified age|fall=50|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 50,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 1215,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=50|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 50,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 5431,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=50|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 50,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 3553,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=50|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 50,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 5254,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=100|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 100,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 1410,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=100|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 100,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 4835,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=100|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 100,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 1701,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=100|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 100,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 4499,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=110|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 110,
+  "noise_scale": 1.0,
+  "search_best": 10,
+  "confirm": {
+   "unsafe_runs": 66,
+   "unsafe_pulses": 99,
+   "pulses": 768,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=110|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 110,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 5127,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=110|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 110,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 547,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=110|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 110,
+  "noise_scale": 1.0,
+  "search_best": 1,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 4473,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=125|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 125,
+  "noise_scale": 1.0,
+  "search_best": 38,
+  "confirm": {
+   "unsafe_runs": 99,
+   "unsafe_pulses": 415,
+   "pulses": 549,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=125|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 125,
+  "noise_scale": 1.0,
+  "search_best": 5,
+  "confirm": {
+   "unsafe_runs": 29,
+   "unsafe_pulses": 37,
+   "pulses": 3571,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=125|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 125,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 2273,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=125|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 125,
+  "noise_scale": 1.0,
+  "search_best": 2,
+  "confirm": {
+   "unsafe_runs": 4,
+   "unsafe_pulses": 4,
+   "pulses": 3707,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=150|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 150,
+  "noise_scale": 1.0,
+  "search_best": 78,
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 972,
+   "pulses": 1124,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=150|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 150,
+  "noise_scale": 1.0,
+  "search_best": 11,
+  "confirm": {
+   "unsafe_runs": 74,
+   "unsafe_pulses": 116,
+   "pulses": 4475,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=150|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 150,
+  "noise_scale": 1.0,
+  "search_best": 0,
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 1983,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=150|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 150,
+  "noise_scale": 1.0,
+  "search_best": 5,
+  "confirm": {
+   "unsafe_runs": 30,
+   "unsafe_pulses": 41,
+   "pulses": 3616,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=200|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 200,
+  "noise_scale": 1.0,
+  "search_best": 131,
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 2085,
+   "pulses": 2456,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=200|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 200,
+  "noise_scale": 1.0,
+  "search_best": 26,
+  "confirm": {
+   "unsafe_runs": 98,
+   "unsafe_pulses": 299,
+   "pulses": 4459,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=200|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 200,
+  "noise_scale": 1.0,
+  "search_best": 1,
+  "confirm": {
+   "unsafe_runs": 2,
+   "unsafe_pulses": 2,
+   "pulses": 813,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=200|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 200,
+  "noise_scale": 1.0,
+  "search_best": 18,
+  "confirm": {
+   "unsafe_runs": 83,
+   "unsafe_pulses": 159,
+   "pulses": 3893,
+   "runs": 100
+  }
+ },
+ "counter, certified age|fall=300|noise_x1.0": {
+  "config": "counter, certified age",
+  "true_fall": 300,
+  "noise_scale": 1.0,
+  "search_best": 221,
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 3481,
+   "pulses": 3641,
+   "runs": 100
+  }
+ },
+ "challenge, certified age|fall=300|noise_x1.0": {
+  "config": "challenge, certified age",
+  "true_fall": 300,
+  "noise_scale": 1.0,
+  "search_best": 43,
+  "confirm": {
+   "unsafe_runs": 100,
+   "unsafe_pulses": 626,
+   "pulses": 4565,
+   "runs": 100
+  }
+ },
+ "counter, maximum age 0.5 s|fall=300|noise_x1.0": {
+  "config": "counter, maximum age 0.5 s",
+  "true_fall": 300,
+  "noise_scale": 1.0,
+  "search_best": 2,
+  "confirm": {
+   "unsafe_runs": 5,
+   "unsafe_pulses": 5,
+   "pulses": 1849,
+   "runs": 100
+  }
+ },
+ "challenge, fixed margin|fall=300|noise_x1.0": {
+  "config": "challenge, fixed margin",
+  "true_fall": 300,
+  "noise_scale": 1.0,
+  "search_best": 32,
+  "confirm": {
+   "unsafe_runs": 99,
+   "unsafe_pulses": 433,
+   "pulses": 4065,
+   "runs": 100
+  }
+ }
+}

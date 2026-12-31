@@ -1,0 +1,10 @@
+﻿key headers written
+== selftest
+sys_selftest.bin binary size 0xa84f0 bytes. Smallest app partition is 0x100000 bytes. 0x57b10 bytes (34%) free.
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+sys_selftest.bin binary size 0xa84f0 bytes. Smallest app partition is 0x100000 bytes. 0x57b10 bytes (34%) free.
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+Hash of data verified.
+Hash of data verified.
+Hash of data verified.
+BUILD OK

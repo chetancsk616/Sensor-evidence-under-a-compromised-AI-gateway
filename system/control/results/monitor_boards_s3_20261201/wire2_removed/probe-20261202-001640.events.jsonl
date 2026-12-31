@@ -1,0 +1,23 @@
+{"t": "2026-12-02T00:16:40.295+05:30", "kind": "cmd", "board": "authority", "cmd": "sys", "rtt_ms": 6.419, "reply": ["INFO,idf_version,v5.3.1-dirty", "INFO,mac,b4:3a:45:3f:b5:3c", "INFO,suite,hmac", "INFO,radio_started,1", "INFO,reset_reason,1", "INFO,prev_stage,0", "INFO,prev_stage_mask,0", "INFO,free_heap,268240", "INFO,min_free_heap,267988", "INFO,stack_free_min,13288", "#OK"]}
+{"t": "2026-12-02T00:16:40.301+05:30", "kind": "cmd", "board": "sensor", "cmd": "sys", "rtt_ms": 6.383, "reply": ["INFO,role,sensor", "INFO,idf_version,v5.3.1-dirty", "INFO,mac,8c:94:df:93:d2:24", "INFO,suite,hmac", "INFO,boot,1020", "INFO,stim,0", "INFO,sense,16", "INFO,min_free_heap,277736", "INFO,stack_free_min,14708", "#OK"]}
+{"t": "2026-12-02T00:16:40.306+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.866, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.307+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.028, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.309+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.205, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.309+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.183, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.311+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 0.998, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.313+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.034, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.314+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.167, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:40.318+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.439, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:41.131+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 8.532, "reply": ["RES,REJECT,OVER_LIMIT,1248,1779,0", "#OK"]}
+{"t": "2026-12-02T00:16:41.436+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.106, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:42.247+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 7.579, "reply": ["RES,REJECT,OVER_LIMIT,1098,4095,0", "#OK"]}
+{"t": "2026-12-02T00:16:42.552+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.316, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:43.363+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 7.888, "reply": ["RES,REJECT,OVER_LIMIT,1131,0,0", "#OK"]}
+{"t": "2026-12-02T00:16:43.669+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.529, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:44.482+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 8.087, "reply": ["RES,REJECT,OVER_LIMIT,1110,0,0", "#OK"]}
+{"t": "2026-12-02T00:16:44.785+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.012, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:45.397+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 9.674, "reply": ["RES,ACCEPT,OK,2564,4095,1359", "#OK"]}
+{"t": "2026-12-02T00:16:45.701+05:30", "kind": "wire", "count": 1, "widths_us": [20041], "level": 0}
+{"t": "2026-12-02T00:16:45.705+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.216, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:45.706+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.005, "reply": ["#OK"]}
+{"t": "2026-12-02T00:16:45.707+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.106, "reply": ["#OK"]}

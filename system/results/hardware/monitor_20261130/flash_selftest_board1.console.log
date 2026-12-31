@@ -1,0 +1,8 @@
+﻿key headers written
+== selftest
+A fatal error occurred: The chip stopped responding.
+  failed.
+FAILED: CMakeFiles/flash C:/Users/cheta/Downloads/esp32-evidence-pilot/system/firmware/selftest/build/CMakeFiles/flash 
+ninja: build stopped: subcommand failed.
+ninja failed with exit code 1, output of the command is in the C:\Users\cheta\Downloads\esp32-evidence-pilot\system\firmware\selftest\build\log\idf_py_stderr_output_42832 and C:\Users\cheta\Downloads\esp32-evidence-pilot\system\firmware\selftest\build\log\idf_py_stdout_output_42832
+FAILED: selftest

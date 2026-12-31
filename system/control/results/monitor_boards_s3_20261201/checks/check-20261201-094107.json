@@ -1,0 +1,107 @@
+{
+ "when": "20261201-094107",
+ "ports": {
+  "authority": "COM12",
+  "sensor": "COM6"
+ },
+ "noise_bound": 33,
+ "parts_wanted": [
+  "calibration",
+  "wire_level",
+  "wire_output",
+  "baseline"
+ ],
+ "parts_passed": [
+  "calibration",
+  "wire_level",
+  "wire_output",
+  "baseline"
+ ],
+ "stopped": 0,
+ "requests": 7,
+ "accepted": 3,
+ "wire_pulses_total": 3,
+ "widths_us": [
+  20041,
+  20040,
+  20039
+ ],
+ "results": {
+  "calibration": [],
+  "wire_level": [
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 93,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 942,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 1818,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 2668,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   }
+  ],
+  "wire_output": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2957,
+    "pulses": 1,
+    "widths_us": [
+     20041
+    ],
+    "cert_ms": null,
+    "mon": null
+   }
+  ],
+  "baseline": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3192,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 628,
+    "mon": null
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2304,
+    "pulses": 1,
+    "widths_us": [
+     20039
+    ],
+    "cert_ms": 671,
+    "mon": null
+   }
+  ]
+ }
+}

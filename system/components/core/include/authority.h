@@ -7,6 +7,7 @@
 #include "freshness.h"
 #include "msg.h"
 #include "policy.h"
+#include "ratemon.h"
 #include "screen.h"
 #include "state.h"
 
@@ -45,6 +46,24 @@ typedef struct {
     void (*trace)(void *ctx, auth_stage_t stage); /* optional */
 } authority_platform_t;
 
+/* What a contradiction found by the rate monitor does. The monitor runs only with the age guard on
+ * (C), whose bounds it checks.
+ *   OBSERVE   report it; change nothing
+ *   FAILSAFE  set a latch, kept in storage: every actuation is refused until it is explicitly reset
+ *   ADAPTIVE  empirical, NO safety guarantee: the guard uses the largest rate that observed pairs
+ *             require, if above the configured one. Motion that no pair shows is not covered, the raised
+ *             rate is forgotten at a restart, and a clock contradiction still sets the latch. */
+/*   PERSIST   as ADAPTIVE, but the rate it learned is kept in storage (rounded up to a multiple of 16) and
+ *             survives a restart; headroom_pct (100 = none) scales the learned part. Same limit: motion
+ *             that no pair shows is not covered. Only an explicit monitor reset, or a clear, forgets it. */
+typedef enum { WATCH_OFF = 0, WATCH_OBSERVE = 1, WATCH_FAILSAFE = 2, WATCH_ADAPTIVE = 3, WATCH_PERSIST = 4 } watch_mode_t;
+
+typedef struct {
+    watch_mode_t mode;
+    uint32_t sample_ms; /* a sample precedes its node time stamp by no more than this */
+    uint32_t headroom_pct; /* PERSIST: the learned rate is multiplied by this / 100; 0 is read as 100 */
+} watch_config_t;
+
 typedef struct {
     char device_id[EV_ID_MAX + 1];
     char node_id[EV_ID_MAX + 1];
@@ -56,6 +75,7 @@ typedef struct {
     int sensor_samples;
     policy_limits_t limits;
     certify_config_t guard; /* C only: raise the condition by what may have changed since the reading */
+    watch_config_t watch;   /* C with the guard: check the guard's bounds against the readings */
 } authority_config_t;
 
 typedef struct {
@@ -70,6 +90,9 @@ typedef struct {
     volatile bool pulse_finished;     /* set by authority_pulse_ended, consumed by authority_poll */
     volatile int64_t last_end_us;
     certify_t cert;   /* the age anchor; memory only, so a restart leaves nothing proven */
+    ratemon_t watch;  /* readings compared by the rate monitor; memory only */
+    bool latched;     /* a contradiction was found; mirrored in the stored record */
+    ratemon_result_t watched; /* the result for the reading of the last request or anchor */
     screen_t *screen; /* optional, set by the platform after authority_init; NULL = none */
 } authority_t;
 
@@ -101,6 +124,14 @@ authority_decision_t authority_request(authority_t *a, const authority_request_t
 
 /* Takes a reading signed over the outstanding challenge as the age anchor, without any command. */
 ev_reason_t authority_anchor(authority_t *a, const char *ev_body, const char *ev_tag);
+
+/* The operator's explicit act after a contradiction: the cause has been dealt with, or a separately
+ * justified bound installed. Clears the latch (in storage first) and the monitor's history. It must not
+ * be available to the gateway. False, with the latch still set, if storage fails. */
+bool authority_monitor_reset(authority_t *a);
+
+/* The bound on falling that the guard uses now: the configured one, or in ADAPTIVE the raised one. */
+uint32_t authority_working_fall(const authority_t *a);
 
 /* May be called from a timer context: touches only the three volatile fields. */
 void authority_pulse_ended(authority_t *a);

@@ -1,0 +1,2 @@
+{"t": "2026-12-02T14:29:02.402+05:30", "kind": "run_failed", "config": "counter, certified age, adaptive monitor", "relay": "honest", "run": 1, "attempt": 1, "error": "Fault: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))"}
+{"t": "2026-12-02T18:39:52.180+05:30", "kind": "run_failed", "config": "counter, certified age, adaptive monitor", "relay": "hostile from start", "run": 3, "attempt": 1, "error": "Fault: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))"}

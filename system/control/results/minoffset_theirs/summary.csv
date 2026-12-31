@@ -1,0 +1,46 @@
+delay,size_s,rule,runs,requests,legit,served,unsafe_starts,runs_with_unsafe,legit_served,readings_rejected_by_their_check
+none,0.0,certified age,100,6000,4236,3961,0,0,3961,0
+none,0.0,"certified age, maximum 0.5 s",100,6000,4236,1843,0,0,1843,0
+none,0.0,"their check, no age margin",100,6000,4236,4140,37,31,4103,0
+none,0.0,"their check, margin for its window",100,6000,4236,3206,0,0,3206,0
+none,0.0,"their check, arrival check, margin for its window",100,6000,4236,3076,0,0,3076,0
+constant from start,0.5,certified age,100,6000,4236,3701,0,0,3701,0
+constant from start,0.5,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,0.5,"their check, no age margin",100,6000,4236,4139,110,65,4029,0
+constant from start,0.5,"their check, margin for its window",100,6000,4236,3207,16,14,3191,0
+constant from start,0.5,"their check, arrival check, margin for its window",100,6000,4236,3075,0,0,3075,0
+constant from start,0.9,certified age,100,6000,4236,3458,0,0,3458,0
+constant from start,0.9,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,0.9,"their check, no age margin",100,6000,4236,4137,186,79,3951,0
+constant from start,0.9,"their check, margin for its window",100,6000,4236,3196,36,30,3160,0
+constant from start,0.9,"their check, arrival check, margin for its window",100,6000,4236,3080,10,10,3070,0
+constant from start,16.0,certified age,100,6000,4236,0,0,0,0,0
+constant from start,16.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,16.0,"their check, no age margin",100,6000,4236,4198,1729,100,2469,0
+constant from start,16.0,"their check, margin for its window",100,6000,4236,3285,1358,100,1927,0
+constant from start,16.0,"their check, arrival check, margin for its window",100,6000,4236,3128,1318,100,1810,0
+constant from start,47.0,certified age,100,6000,4236,0,0,0,0,0
+constant from start,47.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,47.0,"their check, no age margin",100,6000,4236,4086,1391,100,2695,0
+constant from start,47.0,"their check, margin for its window",100,6000,4236,3214,1057,100,2157,0
+constant from start,47.0,"their check, arrival check, margin for its window",100,6000,4236,3067,1014,99,2053,0
+constant from start,60.0,certified age,100,6000,4236,0,0,0,0,0
+constant from start,60.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,60.0,"their check, no age margin",100,6000,4236,4097,1144,100,2953,0
+constant from start,60.0,"their check, margin for its window",100,6000,4236,3243,951,100,2292,0
+constant from start,60.0,"their check, arrival check, margin for its window",100,6000,4236,3114,918,100,2196,0
+constant from start,600.0,certified age,100,6000,4236,0,0,0,0,0
+constant from start,600.0,"certified age, maximum 0.5 s",100,6000,4236,0,0,0,0,0
+constant from start,600.0,"their check, no age margin",100,6000,4236,2586,751,100,1835,0
+constant from start,600.0,"their check, margin for its window",100,6000,4236,2221,643,100,1578,0
+constant from start,600.0,"their check, arrival check, margin for its window",100,6000,4236,2157,627,100,1530,0
+ramp,47.0,certified age,100,6000,4236,2160,0,0,2160,0
+ramp,47.0,"certified age, maximum 0.5 s",100,6000,4236,8,0,0,8,0
+ramp,47.0,"their check, no age margin",100,6000,4236,4181,1038,100,3143,0
+ramp,47.0,"their check, margin for its window",100,6000,4236,2045,0,0,2045,0
+ramp,47.0,"their check, arrival check, margin for its window",100,6000,4236,1906,0,0,1906,0
+jump at 300 s,47.0,certified age,100,6000,4236,736,0,0,736,112514
+jump at 300 s,47.0,"certified age, maximum 0.5 s",100,6000,4236,358,0,0,358,112514
+jump at 300 s,47.0,"their check, no age margin",100,6000,4236,4058,946,71,3112,112514
+jump at 300 s,47.0,"their check, margin for its window",100,6000,4236,2150,413,56,1737,112514
+jump at 300 s,47.0,"their check, arrival check, margin for its window",100,6000,4236,663,0,0,663,112514

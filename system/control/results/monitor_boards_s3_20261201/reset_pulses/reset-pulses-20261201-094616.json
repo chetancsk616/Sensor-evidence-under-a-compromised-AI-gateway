@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "reset line",
+  "trial": 0,
+  "pulses_before": 0,
+  "pulses": 0,
+  "widths_us": [],
+  "level_after": 0
+ },
+ {
+  "kind": "reset line",
+  "trial": 1,
+  "pulses_before": 0,
+  "pulses": 0,
+  "widths_us": [],
+  "level_after": 0
+ },
+ {
+  "kind": "reset line",
+  "trial": 2,
+  "pulses_before": 0,
+  "pulses": 0,
+  "widths_us": [],
+  "level_after": 0
+ },
+ {
+  "kind": "reset line",
+  "trial": 3,
+  "pulses_before": 0,
+  "pulses": 0,
+  "widths_us": [],
+  "level_after": 0
+ },
+ {
+  "kind": "reset line",
+  "trial": 4,
+  "pulses_before": 0,
+  "pulses": 0,
+  "widths_us": [],
+  "level_after": 0
+ }
+]

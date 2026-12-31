@@ -1,0 +1,51 @@
+{"t": "2026-12-01T23:55:41.075+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.06, "reply": ["#OK"]}
+{"t": "2026-12-01T23:55:42.469+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:43.471+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:55:44.355+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:45.360+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:55:46.249+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:47.253+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:55:48.135+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:49.139+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:55:50.025+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:51.029+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:55:51.910+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:52.914+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:55:53.800+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:54.804+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:55:55.689+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:56.693+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:55:57.582+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:55:58.587+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:55:59.469+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:00.475+05:30", "kind": "wire", "count": 2, "widths_us": [11, 2], "level": 0}
+{"t": "2026-12-01T23:56:01.362+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:02.365+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:56:03.248+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:04.252+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:56:05.137+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:06.140+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:56:07.025+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:08.030+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:56:08.913+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:09.916+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:56:10.798+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:11.802+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:56:12.684+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:13.687+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:56:14.590+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:15.595+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:56:16.480+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:17.483+05:30", "kind": "wire", "count": 2, "widths_us": [10, 2], "level": 0}
+{"t": "2026-12-01T23:56:18.367+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:19.371+05:30", "kind": "wire", "count": 2, "widths_us": [10, 2], "level": 0}
+{"t": "2026-12-01T23:56:20.257+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:21.261+05:30", "kind": "wire", "count": 2, "widths_us": [9, 3], "level": 0}
+{"t": "2026-12-01T23:56:22.144+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:23.148+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}
+{"t": "2026-12-01T23:56:24.035+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:25.039+05:30", "kind": "wire", "count": 2, "widths_us": [10, 2], "level": 0}
+{"t": "2026-12-01T23:56:25.921+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:26.926+05:30", "kind": "wire", "count": 2, "widths_us": [9, 2], "level": 0}
+{"t": "2026-12-01T23:56:27.811+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T23:56:28.814+05:30", "kind": "wire", "count": 2, "widths_us": [10, 3], "level": 0}

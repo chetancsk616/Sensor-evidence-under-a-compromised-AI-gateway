@@ -13,6 +13,18 @@ static void out_kv_u(shell_out_fn out, void *ctx, const char *key, uint64_t v)
     out(ctx, l);
 }
 
+/* MON,<result for this reading>,<latch>,<largest fall rate required by any pair>,<rate in use> */
+static void out_monitor(const authority_t *a, shell_out_fn out, void *ctx)
+{
+    if (a->cfg.watch.mode == WATCH_OFF && !a->latched) {
+        return;
+    }
+    char l[80];
+    snprintf(l, sizeof(l), "MON,%s,%d,%" PRIu32 ",%" PRIu32, ratemon_result_name(a->watched), a->latched ? 1 : 0,
+             a->watch.need_fall, authority_working_fall(a));
+    out(ctx, l);
+}
+
 static void cmd_req(authority_t *a, int argc, char **argv, shell_out_fn out, void *ctx)
 {
     authority_request_t q;
@@ -43,6 +55,7 @@ static void cmd_req(authority_t *a, int argc, char **argv, shell_out_fn out, voi
         snprintf(l, sizeof(l), "CERT,%" PRId64, d.age_ms);
         out(ctx, l);
     }
+    out_monitor(a, out, ctx);
     if (a->screen != NULL && a->screen->mode != SCREEN_OFF) {
         const screen_result_t *s = &a->screen->last;
         const float tau = a->screen->model != NULL ? a->screen->model->tau : 0.0f;
@@ -77,9 +90,42 @@ static void cmd_info(const authority_t *a, shell_out_fn out, void *ctx)
     out_kv_u(out, ctx, "stored_phase", a->stored.phase);
     out_kv_u(out, ctx, "guard", a->cfg.guard.on ? 1 : 0);
     out_kv_u(out, ctx, "anchored", a->cert.have ? 1 : 0);
+    out_kv_u(out, ctx, "monitor", (uint64_t)a->cfg.watch.mode);
+    out_kv_u(out, ctx, "sample_ms", a->cfg.watch.sample_ms);
+    out_kv_u(out, ctx, "latched", a->latched ? 1 : 0);
+    out_kv_u(out, ctx, "mon_observed", a->watch.observed);
+    out_kv_u(out, ctx, "mon_pairs", a->watch.pairs);
+    out_kv_u(out, ctx, "mon_contradictions", a->watch.contradictions);
+    out_kv_u(out, ctx, "mon_need_fall", a->watch.need_fall);
 }
 
-/* guard off | guard <fall/s> <rise/s> <noise> <drift ppm> <tail ms> */
+/* monitor off | observe|failsafe|adaptive <sample ms> | reset */
+static const char *set_monitor(authority_t *a, int argc, char **argv)
+{
+    static const char *const MODES[] = { "off", "observe", "failsafe", "adaptive", "persist" };
+    if (argc == 2 && strcmp(argv[1], "reset") == 0) {
+        return authority_monitor_reset(a) ? "#OK" : "#ERR,monitor reset failed";
+    }
+    authority_config_t c = a->cfg;
+    for (int m = WATCH_OFF; argc >= 2 && m <= WATCH_PERSIST; m++) {
+        uint64_t v = 0;
+        if (strcmp(argv[1], MODES[m]) != 0 || argc != (m == WATCH_OFF ? 2 : (m == WATCH_PERSIST && argc == 4) ? 4 : 3) ||
+            (m != WATCH_OFF && !codec_parse_u64(argv[2], 1000000, &v))) {
+            continue;
+        }
+        c.watch.mode = (watch_mode_t)m;
+        c.watch.sample_ms = (uint32_t)v;
+        uint64_t pct = 100;
+        if (argc == 4 && (m != WATCH_PERSIST || !codec_parse_u64(argv[3], 1000, &pct))) {
+            continue;
+        }
+        c.watch.headroom_pct = (uint32_t)pct;
+        return authority_configure(a, &c) ? "#OK" : "#ERR,bad monitor";
+    }
+    return "#ERR,bad monitor";
+}
+
+/* guard off | guard <fall/s> <rise/s> <noise> <drift ppm> <tail ms> [max age ms] */
 static bool set_guard(authority_t *a, int argc, char **argv)
 {
     authority_config_t c = a->cfg;
@@ -87,11 +133,11 @@ static bool set_guard(authority_t *a, int argc, char **argv)
         memset(&c.guard, 0, sizeof(c.guard));
         return authority_configure(a, &c);
     }
-    uint64_t v[5];
-    if (argc != 6) {
+    uint64_t v[6] = { 0 };
+    if (argc != 6 && argc != 7) {
         return false;
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < argc - 1; i++) {
         if (!codec_parse_u64(argv[i + 1], 1000000, &v[i])) {
             return false;
         }
@@ -102,6 +148,7 @@ static bool set_guard(authority_t *a, int argc, char **argv)
     c.guard.noise = (uint32_t)v[2];
     c.guard.drift_ppm = (uint32_t)v[3];
     c.guard.tail_ms = (uint32_t)v[4];
+    c.guard.max_age_ms = (uint32_t)v[5];
     return authority_configure(a, &c);
 }
 
@@ -148,6 +195,7 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
     if (strcmp(name, "req") != 0 && strcmp(name, "chal") != 0 && strcmp(name, "receipt") != 0 &&
         strcmp(name, "mode") != 0 && strcmp(name, "clear") != 0 && strcmp(name, "info") != 0 &&
         strcmp(name, "screen") != 0 && strcmp(name, "guard") != 0 && strcmp(name, "anchor") != 0 &&
+        strcmp(name, "monitor") != 0 &&
         !is_option(name)) {
         return false;
     }
@@ -195,7 +243,10 @@ bool shell_authority(authority_t *a, char *line, shell_out_fn out, void *ctx)
         const ev_reason_t why = authority_anchor(a, argv[1], argv[2]);
         snprintf(l, sizeof(l), "ANC,%s,%s", why == EV_OK ? "ACCEPT" : "REJECT", ev_reason_name(why));
         out(ctx, l);
+        out_monitor(a, out, ctx);
         out(ctx, "#OK");
+    } else if (strcmp(name, "monitor") == 0) {
+        out(ctx, set_monitor(a, argc, argv));
     } else if (strcmp(name, "clear") == 0 && argc == 1) {
         out(ctx, authority_clear(a) ? "#OK" : "#ERR,clear failed");
     } else if (strcmp(name, "info") == 0 && argc == 1) {

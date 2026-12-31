@@ -1,0 +1,16 @@
+IET CYBER-PHYSICAL SYSTEMS: BEFORE YOU SUBMIT
+
+1. Submit to one journal only. Do not also send it to Systems Science & Control Engineering.
+2. Settle the author list first. Every author must meet the authorship criteria and approve this version.
+3. ORCID: add one for Suresh A.
+4. Add institutional email addresses for all co-authors (in the submission system or on the title page).
+5. Fill the [TO ADD] fields in the author profile.
+6. In the AI statement, replace the bracket with the Claude Code model versions. Confirm the review sentences are true.
+7. Read and check the text drafted with AI, including the abstract, Section 5.6 and the graphical contents summary.
+8. Confirm no figure or table is copied from another source (the permission statement says none is).
+9. Upload a new Zenodo version with the newer code and results, and update the data statement.
+10. Read the four references added to Section 1.2.
+11. The online supplement is not in this folder. Update its table numbers and cite there any of the removed references it needs:
+    Abdin, Arm, Espressif (n.d.-b), Fernandez Madrigal, Grattafiori, Li, Luo, Qwen Team, Rakshit.
+12. Check the publication charge and any waiver.
+13. Figures are also saved one per file in the figures folder, for upload if asked.

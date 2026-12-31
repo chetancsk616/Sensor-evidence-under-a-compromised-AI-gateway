@@ -1,0 +1,26 @@
+{"t": "2026-12-02T00:17:04.242+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 0.997, "reply": ["#OK"]}
+{"t": "2026-12-02T00:17:05.639+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:07.526+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:09.424+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:11.317+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:13.210+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:15.102+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:16.989+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:18.876+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:20.762+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:22.646+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:24.532+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:26.428+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:28.311+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:30.199+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:32.087+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:33.986+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:35.873+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:37.758+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:39.656+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:41.542+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:43.433+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:45.321+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:47.208+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:49.094+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-02T00:17:50.985+05:30", "kind": "hard_reset", "board": "authority"}

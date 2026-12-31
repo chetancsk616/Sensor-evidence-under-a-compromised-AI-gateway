@@ -1,0 +1,169 @@
+{
+ "rows": [
+  {
+   "model": "exact model",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "exact model",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0117,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 1)",
+   "margin_K": 0.0,
+   "hazards_admitted": 660,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0065,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 1)",
+   "margin_K": 5.0,
+   "hazards_admitted": 581,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0065,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 2)",
+   "margin_K": 0.0,
+   "hazards_admitted": 7,
+   "of_unsafe": 2162,
+   "false_refusal": 0.215,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 2)",
+   "margin_K": 5.0,
+   "hazards_admitted": 7,
+   "of_unsafe": 2162,
+   "false_refusal": 0.2189,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 3)",
+   "margin_K": 0.0,
+   "hazards_admitted": 722,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0109,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 1% (draw 3)",
+   "margin_K": 5.0,
+   "hazards_admitted": 618,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0109,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 1)",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 1)",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 2)",
+   "margin_K": 0.0,
+   "hazards_admitted": 1699,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0281,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 2)",
+   "margin_K": 5.0,
+   "hazards_admitted": 1540,
+   "of_unsafe": 2162,
+   "false_refusal": 0.0281,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 3)",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 3% (draw 3)",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 1)",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 1)",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 2)",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 2)",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 3)",
+   "margin_K": 0.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  },
+  {
+   "model": "params off by 5% (draw 3)",
+   "margin_K": 5.0,
+   "hazards_admitted": 0,
+   "of_unsafe": 2162,
+   "false_refusal": 1.0,
+   "hazards_with_rho02": 0
+  }
+ ],
+ "linear": {
+  "hazards_admitted": 2097,
+  "of_unsafe": 2162
+ },
+ "n": 6000
+}

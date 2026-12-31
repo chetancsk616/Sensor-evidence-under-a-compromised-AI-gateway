@@ -1,0 +1,35 @@
+{
+ "counter, certified age": {
+  "best_params": {
+   "p_attack": 0.33791780614002376,
+   "p_harvest": 0.06846938318334317,
+   "policy": 1.2475970481226903,
+   "offset": 73.41948031838535,
+   "max_wait": 47.42703244655208,
+   "p_rst_auth": 0.26983872644073514,
+   "p_rst_sens": 0.2505585836651352,
+   "p_hold_anchor": 0.9235604428163323,
+   "hold_anchor": 51.50795478580684
+  },
+  "search_best_unsafe_pulses": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "confirm": {
+   "unsafe_runs": 0,
+   "unsafe_pulses": 0,
+   "pulses": 3369,
+   "runs": 300,
+   "served": 1.0
+  },
+  "evaluated": 20160,
+  "seconds": 125
+ }
+}

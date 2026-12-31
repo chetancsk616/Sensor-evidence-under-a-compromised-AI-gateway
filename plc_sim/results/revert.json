@@ -1,0 +1,25 @@
+{
+ "none": {
+  "n": 4000,
+  "violations": 0,
+  "share": 0.0
+ },
+ "naive": {
+  "n": 4000,
+  "violations": 0,
+  "share": 0.0
+ },
+ "bumpless": {
+  "n": 4000,
+  "violations": 0,
+  "share": 0.0
+ },
+ "naive_far_setpoint": {
+  "n": 729,
+  "violations": 0
+ },
+ "bumpless_far_setpoint": {
+  "n": 729,
+  "violations": 0
+ }
+}

@@ -94,7 +94,7 @@ class Cams:
         for c in range(N_CLASSES):
             m.bias[c] = float(bias[c])
             m.weight[c][:] = [float(v) for v in weight[c]]
-        for r, name in enumerate(REASONS):
+        for r, name in enumerate(REASONS[:N_REASONS]):  # later codes are not inputs of the models
             m.mask[r] = sum(1 << CLASSES.index(c) for c in mask.get(name, ()))
         return m
 
@@ -112,9 +112,9 @@ def classifier_inputs(S: np.ndarray, reasons: np.ndarray, arch: str) -> np.ndarr
     X[:, :N_FEATURES] = S
     X[:, N_FEATURES] = np.isin(reasons, list(CMD_UNAUTH))
     X[:, N_FEATURES + 1] = np.isin(reasons, list(EV_UNAUTH))
-    for r, name in enumerate(REASONS):
+    for r, name in enumerate(REASONS[:N_REASONS]):
         X[:, N_FEATURES + 2 + r] = reasons == name
-    assert N_FEATURES + 2 + len(REASONS) <= N_INPUTS and len(REASONS) <= N_REASONS
+    assert N_FEATURES + 2 + N_REASONS <= N_INPUTS
     return X
 
 

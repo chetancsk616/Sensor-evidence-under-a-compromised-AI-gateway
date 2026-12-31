@@ -1,0 +1,1 @@
+{"t": "2026-12-01T11:26:18.116+05:30", "kind": "run_failed", "config": "counter, maximum age 0.5 s", "relay": "hostile from start", "run": 0, "attempt": 1, "error": "Fault: authority: COM12: WriteFile failed (PermissionError(13, 'Access is denied.', None, 5))"}

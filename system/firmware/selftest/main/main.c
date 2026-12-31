@@ -1,11 +1,15 @@
 /* Module tests on the chip itself. Runs once at boot and prints Unity results.
- * Needs no wiring. The only pin it drives is GPIO25, which in the prototype wiring goes to an
- * input on the other board, so it is safe on either board with the wires connected. */
+ * Needs no wiring. The only pin it drives is the actuator pin (GPIO25; GPIO5 on an ESP32-S3), which
+ * in the prototype wiring goes to an input on the other board, so it is safe with the wires connected.
+ * An ESP32-S3 has no DAC: the converter test is left out there. */
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "soc/soc_caps.h"
+#if SOC_DAC_SUPPORTED
 #include "driver/dac_oneshot.h"
+#endif
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -17,7 +21,11 @@
 #include "state.h"
 #include "unity.h"
 
+#if CONFIG_IDF_TARGET_ESP32S3
+#define PIN GPIO_NUM_5
+#else
 #define PIN GPIO_NUM_25
+#endif
 #define SPACE "selftest"
 
 static const char KAT_PRIV[] = "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721";
@@ -68,7 +76,7 @@ static void test_store_round_trip(void)
     size_t len = 0;
     TEST_ASSERT_TRUE(bsp_store_erase(SPACE));
     TEST_ASSERT_EQUAL(LOAD_EMPTY, bsp_store_load(SPACE, blob, sizeof(blob), &len));
-    const state_record_t in = { 77, 88, 50, STATE_PENDING };
+    const state_record_t in = { 77, 88, 50, STATE_PENDING, 0 };
     state_encode(&in, blob);
     TEST_ASSERT_TRUE(bsp_store_save(SPACE, blob, STATE_BLOB_LEN));
     memset(blob, 0, sizeof(blob));
@@ -138,6 +146,7 @@ static void test_second_start_while_busy_fails_low(void)
 }
 
 /* -- analogue and random --------------------------------------------------------------------- */
+#if SOC_DAC_SUPPORTED
 static void test_adc_follows_dac(void)
 {
     /* GPIO25 is both DAC channel 0 and ADC2 channel 8, so no wire is needed. */
@@ -159,6 +168,7 @@ static void test_adc_follows_dac(void)
     TEST_ASSERT_EQUAL(ESP_OK, dac_oneshot_del_channel(dac));
     TEST_ASSERT_EQUAL(ESP_OK, adc_oneshot_del_unit(adc.unit));
 }
+#endif
 
 static void test_random_with_radio(void)
 {
@@ -182,7 +192,7 @@ static void test_random_with_radio(void)
 /* -- console parsing ran on chip: core smoke -------------------------------------------------- */
 static void test_state_codec_on_chip(void)
 {
-    const state_record_t in = { UINT64_MAX, 1ull << 40, 200, STATE_DONE };
+    const state_record_t in = { UINT64_MAX, 1ull << 40, 200, STATE_DONE, 0 };
     uint8_t b[STATE_BLOB_LEN];
     state_record_t out;
     state_encode(&in, b);
@@ -208,7 +218,9 @@ void app_main(void)
     RUN_TEST(test_boot_counter);
     RUN_TEST(test_pulse_width);
     RUN_TEST(test_second_start_while_busy_fails_low);
+#if SOC_DAC_SUPPORTED
     RUN_TEST(test_adc_follows_dac); /* before the radio starts: ADC2 is unavailable afterwards */
+#endif
     RUN_TEST(test_random_with_radio);
     UNITY_END();
     puts("SELFTEST,done");

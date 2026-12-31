@@ -1,0 +1,11 @@
+﻿key headers written
+== authority (esp32s3)
+Bootloader binary size 0x5260 bytes. 0x2da0 bytes (36%) free.
+sys_authority.bin binary size 0xb8cd0 bytes. Smallest app partition is 0x100000 bytes. 0x47330 bytes (28%) free.
+sys_authority.bin binary size 0xb8cd0 bytes. Smallest app partition is 0x100000 bytes. 0x47330 bytes (28%) free.
+Bootloader binary size 0x5260 bytes. 0x2da0 bytes (36%) free.
+MAC: b4:3a:45:3f:b5:3c
+Hash of data verified.
+Hash of data verified.
+Hash of data verified.
+BUILD OK

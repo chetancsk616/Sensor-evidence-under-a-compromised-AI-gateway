@@ -1,0 +1,11 @@
+# The authors' own freshness check (ResiliLoop `sg_proto_check`, unmodified) against a relay that delays
+
+Script `system/control/minoffset_theirs.py`; data `summary.csv`. Their code: four unmodified files in `system/control/resililoop_ref/` (Uddin & Arnob 2026, github.com/saadkabiruddin/resililoop, commit b22cfa7, MIT licence), wrapped by our `shim.c`. Simulation of the evidence path only; no boards. Same level model, delay profiles, seeds and 100 runs x 60 requests per cell as `results/minoffset_baseline`; legitimate requests per cell: 4,236 of 6,000.
+
+Expectations were written in the script before the run. Result: the real code agrees with the earlier re-implementation to within 4 starts in the constant-delay cells (0.9 s cell: 36 vs 40 unsafe starts). It differs in the "jump at 300 s" cell, as expected from the code: the real check rejects every reading after the jump (112,514 rejected over the 100 runs), so a controller that keeps using the newest ACCEPTED reading however old acts on stale data (946 unsafe starts of 4,058 served), whereas the variant that also requires a recent arrival (the authors' controller holds its output after five periods without an accepted sample) had 0 unsafe starts of 663.
+
+Reading it:
+- No delay (cell "none"): their check accepts everything (0 rejected); with no age margin the controller starts unsafe 37 times of 4,140 (31 of 100 runs), with a margin for its 250 ms window, 0.
+- Constant delay from the start (0.5 s to 600 s): their check rejects no reading in any run, because the offset never changes. With the margin for its window, 16 unsafe starts at 0.5 s and 1,358 of 3,285 at 16 s (100 of 100 runs); with the arrival check, 0 at 0.5 s, 10 at 0.9 s, 1,318 at 16 s.
+- Certified age: 0 unsafe starts in every cell; when the delay exceeds the challenge window it refuses everything (served 0), the price of the guarantee.
+Limits: only the freshness check of their system is compared, applied to our tank-start decision, not their heater controller; their plant is slow (time constant 60 s) so delays that are unsafe here may be harmless there; the controller rules (margins, arrival check) are ours; delay sizes are chosen by us; one rate bound, one set of seeds; simulation.

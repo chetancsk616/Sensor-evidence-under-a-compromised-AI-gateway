@@ -1,0 +1,10 @@
+﻿key headers written
+== sensor
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+sys_sensor.bin binary size 0x4f5c0 bytes. Smallest app partition is 0x100000 bytes. 0xb0a40 bytes (69%) free.
+sys_sensor.bin binary size 0x4f5c0 bytes. Smallest app partition is 0x100000 bytes. 0xb0a40 bytes (69%) free.
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+Hash of data verified.
+Hash of data verified.
+Hash of data verified.
+BUILD OK

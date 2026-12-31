@@ -221,6 +221,32 @@ static void guard_through_authority(void)
     CHECK(strstr(s.out, "#ERR") != NULL);
 }
 
+/* The comparison rule: a fixed largest age, with the margin sized for it. Whatever it accepts, the
+ * margin that grows with the proven age accepts too. */
+static void fixed_maximum_age(void)
+{
+    guarded_setup("guard 100 0 0 0 0 1000"); /* refuse beyond 1 s; margin 100 counts */
+    CHECK(anchor_now(&s, 20000));
+    s.phys = 2600;
+    sim_advance(&s, 1000000);
+    request_after(500000);
+    CHECK(strstr(s.out, "RES,ACCEPT") != NULL);
+    sim_advance(&s, 1000000);
+    request_after(1100000);
+    CHECK(strstr(s.out, "RES,REJECT,TOO_OLD") != NULL);
+    s.phys = 2080; /* 80 counts of headroom: enough for a fresh reading, not for the fixed margin */
+    sim_advance(&s, 1000000);
+    request_after(1000);
+    CHECK(strstr(s.out, "RES,REJECT,MARGIN") != NULL);
+    sim_authority_command(&s, "guard 100 0 0 0 0");
+    CHECK(anchor_now(&s, 20000));
+    sim_advance(&s, 1000000);
+    request_after(1000);
+    CHECK(strstr(s.out, "RES,ACCEPT") != NULL);
+    sim_authority_command(&s, "guard 100 0 0 0 0 1000 7");
+    CHECK(strstr(s.out, "#ERR") != NULL);
+}
+
 /* The safety claim against a random relay: a quantity falling no faster than the stated rate, read with
  * bounded error; readings held, saved and resent; restarts of both boards. Guarded, the output never
  * rises while the quantity is below the limit. Unguarded, the same relay manages it. */
@@ -228,13 +254,14 @@ static void never_fires_below_limit(void)
 {
     enum { SAVED = 16 };
     const int limit = 2000, rate = 150, noise = 20;
-    long fired[2] = { 0, 0 }, unsafe[2] = { 0, 0 };
-    for (int guarded = 0; guarded <= 1; guarded++) {
+    static const char *const GUARDS[3] = { "guard off", "guard 150 0 20 0 0", "guard 150 0 20 0 0 3000" };
+    long fired[3] = { 0, 0, 0 }, unsafe[3] = { 0, 0, 0 };
+    for (int guarded = 0; guarded <= 2; guarded++) {
         seed = 777;
         for (int round = 0; round < 60; round++) {
             static signed_t saved[SAVED];
             int n = 0;
-            guarded_setup(guarded ? "guard 150 0 20 0 0" : "guard off");
+            guarded_setup(GUARDS[guarded]);
             double level = 3800.0;
             int64_t last = s.now_us;
             uint64_t ctr = 5000;
@@ -242,7 +269,7 @@ static void never_fires_below_limit(void)
                 sim_advance(&s, 100000 + rnd() % 2000000);
                 if (rnd() % 40 == 0) {
                     sim_reset_authority(&s);
-                    sim_authority_command(&s, guarded ? "guard 150 0 20 0 0" : "guard off");
+                    sim_authority_command(&s, GUARDS[guarded]);
                     sim_advance(&s, 600000);
                 }
                 if (rnd() % 50 == 0) {
@@ -288,6 +315,9 @@ static void never_fires_below_limit(void)
     }
     printf("random relay: unguarded %ld of %ld pulses below the limit; guarded %ld of %ld\n", unsafe[0], fired[0],
            unsafe[1], fired[1]);
+    printf("random relay, maximum age 3 s: %ld of %ld pulses below the limit\n", unsafe[2], fired[2]);
+    CHECK_EQ(unsafe[2], 0);
+    CHECK(fired[2] > 100);
     CHECK(unsafe[0] > 20);
     CHECK_EQ(unsafe[1], 0);
     CHECK(fired[1] > 200);
@@ -298,6 +328,7 @@ int main(void)
     RUN(basics);
     RUN(never_below_true_age);
     RUN(guard_through_authority);
+    RUN(fixed_maximum_age);
     RUN(never_fires_below_limit);
     return check_report("certify");
 }

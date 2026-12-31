@@ -1,0 +1,255 @@
+{
+ "when": "20261202-000525",
+ "ports": {
+  "authority": "COM12",
+  "sensor": "COM6"
+ },
+ "noise_bound": 32,
+ "parts_wanted": [
+  "calibration",
+  "wire_level",
+  "wire_output",
+  "baseline",
+  "failsafe",
+  "latch_persists"
+ ],
+ "parts_passed": [
+  "calibration",
+  "wire_level",
+  "wire_output",
+  "baseline",
+  "failsafe",
+  "latch_persists"
+ ],
+ "stopped": 0,
+ "requests": 16,
+ "accepted": 4,
+ "wire_pulses_total": 4,
+ "widths_us": [
+  20041,
+  20040,
+  20041,
+  20042
+ ],
+ "authority_resets_judged": 3,
+ "reset_glitches": [
+  {
+   "t": "2026-12-02T00:06:06.369+05:30",
+   "count": 2,
+   "widths_us": [
+    9,
+    2
+   ]
+  }
+ ],
+ "results": {
+  "calibration": [],
+  "wire_level": [
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 100,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 947,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 1823,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   },
+   {
+    "accepted": false,
+    "reason": "CONDITION",
+    "value": 2670,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": null
+   }
+  ],
+  "wire_output": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2967,
+    "pulses": 1,
+    "widths_us": [
+     20041
+    ],
+    "cert_ms": null,
+    "mon": null
+   }
+  ],
+  "baseline": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3190,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 626,
+    "mon": null
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2303,
+    "pulses": 1,
+    "widths_us": [
+     20041
+    ],
+    "cert_ms": 625,
+    "mon": null
+   }
+  ],
+  "failsafe": [
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 2303,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": true,
+     "need": 394,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3189,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 394,
+     "in_use": 100
+    }
+   }
+  ],
+  "latch_persists": [
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 2302,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": true,
+     "need": 395,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3191,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3191,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3193,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3191,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": {
+     "result": "NONE",
+     "latched": true,
+     "need": 0,
+     "in_use": 0
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3115,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": {
+     "result": "NONE",
+     "latched": true,
+     "need": 0,
+     "in_use": 0
+    }
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3190,
+    "pulses": 1,
+    "widths_us": [
+     20042
+    ],
+    "cert_ms": 625,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ]
+ }
+}

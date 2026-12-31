@@ -1,0 +1,1272 @@
+{"t": "2026-12-03T00:16:32.349+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-03T00:16:32.658+05:30", "kind": "hard_reset", "board": "sensor"}
+{"t": "2026-12-03T00:16:32.659+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.255, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:32.661+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.039, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:33.664+05:30", "kind": "pulses_during_startup", "count": 0, "widths_us": [], "level": 0}
+{"t": "2026-12-03T00:16:33.670+05:30", "kind": "cmd", "board": "authority", "cmd": "sys", "rtt_ms": 6.483, "reply": ["INFO,idf_version,v5.3.1-dirty", "INFO,mac,b4:3a:45:3f:b5:3c", "INFO,suite,hmac", "INFO,radio_started,1", "INFO,reset_reason,1", "INFO,prev_stage,0", "INFO,prev_stage_mask,0", "INFO,free_heap,268328", "INFO,min_free_heap,267944", "INFO,stack_free_min,14632", "#OK"]}
+{"t": "2026-12-03T00:16:33.682+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 11.692, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,3", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1969", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,1800103343092", "INFO,stored_ev,5089536245781", "INFO,stored_phase,0", "INFO,guard,0", "INFO,anchored,0", "INFO,monitor,0", "INFO,sample_ms,0", "INFO,latched,0", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:16:33.689+05:30", "kind": "cmd", "board": "sensor", "cmd": "sys", "rtt_ms": 6.785, "reply": ["INFO,role,sensor", "INFO,idf_version,v5.3.1-dirty", "INFO,mac,8c:94:df:93:d2:24", "INFO,suite,hmac", "INFO,boot,1186", "INFO,stim,0", "INFO,sense,16", "INFO,min_free_heap,277804", "INFO,stack_free_min,14836", "#OK"]}
+{"t": "2026-12-03T00:16:33.689+05:30", "kind": "identity", "authority": ["INFO,idf_version,v5.3.1-dirty", "INFO,mac,b4:3a:45:3f:b5:3c", "INFO,suite,hmac", "INFO,radio_started,1", "INFO,reset_reason,1", "INFO,prev_stage,0", "INFO,prev_stage_mask,0", "INFO,free_heap,268328", "INFO,min_free_heap,267944", "INFO,stack_free_min,14632", "#OK", "INFO,role,authority", "INFO,arch,C", "INFO,fresh,3", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1969", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,1800103343092", "INFO,stored_ev,5089536245781", "INFO,stored_phase,0", "INFO,guard,0", "INFO,anchored,0", "INFO,monitor,0", "INFO,sample_ms,0", "INFO,latched,0", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"], "sensor": ["INFO,role,sensor", "INFO,idf_version,v5.3.1-dirty", "INFO,mac,8c:94:df:93:d2:24", "INFO,suite,hmac", "INFO,boot,1186", "INFO,stim,0", "INFO,sense,16", "INFO,min_free_heap,277804", "INFO,stack_free_min,14836", "#OK"]}
+{"t": "2026-12-03T00:16:36.690+05:30", "kind": "part_start", "part": "calibration", "attempt": 1}
+{"t": "2026-12-03T00:16:36.692+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.247, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.711+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.785, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.720+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.545, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.729+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.33, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.737+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.569, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.747+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.482, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.749+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.554, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.769+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.031, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.777+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.419, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.785+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.023, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.793+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.931, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.802+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.043, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.853+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.114, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.871+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.722, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.879+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.219, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.888+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.085, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.895+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.97, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.904+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.601, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.906+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.302, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.925+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.082, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.935+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.636, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.943+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.953, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.953+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.579, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.962+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.81, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.964+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.327, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.982+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.876, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.990+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.885, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:36.998+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.838, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.006+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.498, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.013+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.213, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.014+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.132, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.033+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.925, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.042+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.33, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.052+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.588, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.061+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.527, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.068+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.797, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.070+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.197, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.089+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.05, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.097+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.338, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.105+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.257, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.113+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.43, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.120+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.248, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.122+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.526, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.142+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.333, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.151+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.044, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.160+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.741, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.168+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.042, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.176+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.282, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.177+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.097, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.196+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.552, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.203+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.57, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.211+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.215, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.218+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.109, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.225+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.324, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.227+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.111, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.244+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.194, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.251+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.179, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.259+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.19, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.266+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.397, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.273+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.174, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.276+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.086, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.294+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.951, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.303+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.534, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.311+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.061, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.319+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.017, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.328+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.702, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.330+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.324, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.348+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.468, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.356+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.242, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.364+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.102, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.372+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.379+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.486, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.380+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.203, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.398+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.3, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.405+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.412+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.223, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.420+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.159, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.427+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.131, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.428+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.11, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.447+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.878, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.454+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.303, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.461+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.196, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.469+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.237, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.477+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.732, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.478+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.098, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.495+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.503+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.497, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.511+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.487, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.518+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.565, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.525+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.143, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.576+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 50.716, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.593+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.33, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.601+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.273, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.609+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.291, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.615+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.333, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.624+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.37, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.625+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.172, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.644+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.036, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.653+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.103, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.660+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.465, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.668+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.58, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.677+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.491, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.678+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.226, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.696+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.379, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.749+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 51.774, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.756+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.405, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.763+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.728, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.772+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.026, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.774+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.199, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.792+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.556, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.799+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.32, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.807+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.334, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.814+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.188, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.821+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.254, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.822+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.114, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.840+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.717, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.848+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.697, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.856+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.52, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.864+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.603, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.871+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.802, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.872+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.316, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.892+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.663, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.899+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.234, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.951+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 51.884, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.958+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.436, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.966+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.672, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.968+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.363, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.986+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.915, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:37.994+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.579, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.002+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.47, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.010+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.189, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.017+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.263, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.018+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.34, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.036+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.516, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.044+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.282, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.051+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.285, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.058+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.343, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.066+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.297, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.067+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.161, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.085+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.925, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.095+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.779, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.102+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.258, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.111+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.871, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.119+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.628, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.120+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.217, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.138+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.553, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.146+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.403, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.153+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.066, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.159+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.135, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.167+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.139, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.168+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.232, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.186+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.221, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.193+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.301, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.201+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.412, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.208+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.216+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.17, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.217+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.327, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.234+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.327, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.242+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.242, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.249+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.28, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.257+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.332, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.264+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.376, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.265+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.294, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.283+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.308, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.290+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.323, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.298+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.233, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.305+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.21, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.313+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.341, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.314+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.332+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.347, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.339+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.421, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.347+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.239, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.354+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.294, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.362+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.403, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.363+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.254, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.381+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.618, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.389+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.297, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.396+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.208, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.403+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.421, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.411+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.112, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.412+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.211, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.429+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.164, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.437+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.212, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.444+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.33, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.452+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.276, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.459+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.326, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.460+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.332, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.478+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.177, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.486+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.427, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.493+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.342, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.500+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.258, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.508+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.514, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.510+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.275, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.527+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.285, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.534+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.261, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.542+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.382, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.549+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.219, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.557+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.259, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.558+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.148, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.575+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.373, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.584+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.153, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.592+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.459, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.599+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.655, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.607+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.497, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.608+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.173, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.627+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.176, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.636+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.574, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.645+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.979, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.652+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.26, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.660+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.673, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.661+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.318, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.679+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.796, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.688+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.869, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.696+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.704+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.267, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.712+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.416, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.713+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.333, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.731+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.526, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.784+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 53.126, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.792+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.221, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.799+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.209, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.807+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.651, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.808+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.141, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.826+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.272, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.833+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.581, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.841+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.229, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.848+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.231, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.855+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.246, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.857+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.188, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.874+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.287, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.881+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.326, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.889+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.414, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.896+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.349, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.903+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.255, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.905+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.305, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.922+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.405, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.930+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.416, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.938+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.36, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.946+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.479, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.952+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.339, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.954+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.387, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.972+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.396, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.980+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.322, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.986+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.339, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:38.995+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.468, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.002+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.353, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.004+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.328, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.021+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.374, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.029+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.365, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.037+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.505, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.043+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.115, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.050+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.201, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.052+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.343, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.070+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.63, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.078+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.586, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.086+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.715, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.093+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.038, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.102+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.153, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.103+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.309, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.123+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.531, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.131+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.635, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.140+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.744, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.148+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.756, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.157+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.476, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.160+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.611, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.179+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.664, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.189+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.604, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.198+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.479, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.208+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.832, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.218+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.703, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.220+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.661, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.240+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.337, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.252+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.14, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.261+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.13, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.272+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.006, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.281+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.772, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.284+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.726, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.303+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.774, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.312+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.599, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.322+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.023, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.332+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.969, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.341+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.644, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.344+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.877, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.364+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.995, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.374+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.593, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.384+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.739, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.394+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.676, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.403+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.61, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.456+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.968, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.476+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.989, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.487+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.667, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.495+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.812, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.505+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.619, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.514+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.052, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.516+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.515, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.534+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.152, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.542+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.75, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.550+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.844, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.558+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.642, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.565+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.286, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.567+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.266, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.585+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.635, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.594+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.311, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.601+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.363, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.610+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.636, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.617+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.34, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.618+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.463, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.637+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.076, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.691+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 53.626, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.700+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.846, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.709+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.246, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.718+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.744, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.719+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.236, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.728+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.25, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.729+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.522, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.740+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.812, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.742+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.591, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.751+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.281, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.752+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.298, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.761+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.933, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.762+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.302, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.769+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.466, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.771+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.071, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.778+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.107, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.779+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.142, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.787+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.444, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.787+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.103, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.796+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.821, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.797+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.234, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.805+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.523, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.807+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.227, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.816+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.46, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.817+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.5, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.827+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.58, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.829+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.522, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.837+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.156, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.889+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.425, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.896+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.962, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.898+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.7, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.907+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.559, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.909+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.309, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.917+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.824, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.918+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.361, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.928+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.138, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.929+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.44, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.938+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.01, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.940+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.171, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.947+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.271, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.949+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.329, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.956+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.388, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.957+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.268, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.965+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.354, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.967+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.33, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.975+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.452, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.976+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.257, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.984+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.939, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.986+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.366, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.994+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.806, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:39.995+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.159, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.004+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.526, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.006+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.671, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.014+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.03, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.016+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.121, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.023+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.735, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.075+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 50.939, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.083+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.014, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.084+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.125, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.091+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.501, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.092+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.169, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.100+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.314, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.101+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.082, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.109+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.174, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.110+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.097, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.117+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.15, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.118+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.122, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.126+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.152, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.127+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.121, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.134+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.277, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.135+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.216, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.142+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.171, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.144+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.489, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.152+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.475, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.153+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.18, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.162+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.343, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.164+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.503, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.173+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.886, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.174+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.321, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.181+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.312, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.182+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.259, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.190+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.633, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.191+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.115, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.200+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.998, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.201+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.242, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.209+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.551, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.211+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.387, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.219+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.212, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.221+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.214, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.228+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.536, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.229+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.065, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.237+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.675, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.238+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.12, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.246+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.116, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.247+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.147, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.254+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.487, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.255+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.155, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.264+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.929, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.265+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.325, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.274+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.81, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.326+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.485, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.336+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.19, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.338+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.666, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.347+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.7, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.349+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.76, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.360+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.982, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.362+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.626, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.371+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.746, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.373+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.73, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.384+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.447, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.385+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.436, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.394+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.069, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.395+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.431, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.406+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.472, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.407+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.524, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.416+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.402, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.418+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.611, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.427+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.818, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.430+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.598, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.439+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.377, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.441+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.622, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.451+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.882, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.453+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.633, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.462+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.46, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.464+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.534, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.472+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.938, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.474+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.4, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.483+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.032, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.485+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.599, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.494+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.074, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.496+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.621, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.504+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.3, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.505+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.312, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.515+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.248, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.516+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.47, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.526+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.254, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.528+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.366, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.537+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.079, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.538+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.421, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.548+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.047, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.550+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.407, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.559+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.751, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.560+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.272, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.568+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.871, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.570+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.416, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.579+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.991, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.580+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.549, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.591+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.19, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.593+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.615, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.602+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.409, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.603+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.519, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.613+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.41, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.615+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.347, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.624+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.236, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.626+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.396, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.635+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.809, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.636+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.297, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.644+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.877, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.647+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.656+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.199, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.657+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.572, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.670+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 12.088, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.673+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 2.197, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.687+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 13.838, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.689+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.517, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.700+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.504, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.701+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.611, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.713+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 11.794, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.715+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.567, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.723+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.78, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.724+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.229, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.732+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.357, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.733+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.183, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.741+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.216, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.742+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.369, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.749+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.355, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.800+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.3, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.808+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.571, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.810+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.661, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.820+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.522, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.822+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.59, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.831+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.974, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.833+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.669, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.845+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 11.179, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.847+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.868, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.857+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.308, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.857+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.181, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.866+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.498, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.867+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.14, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.875+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.496, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.876+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.186, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.885+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.789, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.886+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.194, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.896+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.044, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.897+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.56, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.905+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.039, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.907+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.285, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.915+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.656, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.916+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.167, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.923+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.396, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.924+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.089, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.932+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.257, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.933+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.09, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.941+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.706, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.942+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.216, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.951+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.781, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.953+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.231, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.962+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.188, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.963+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.372, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.972+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.129, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.974+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.325, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.984+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.712, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.986+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.995+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.297, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:40.996+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.411, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.006+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.297, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.008+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.575, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.017+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.532, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.018+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.562, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.028+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.065, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.029+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.453, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.039+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.453, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.041+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.392, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.051+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.409, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.052+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.488, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.061+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.242, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.063+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.455, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.071+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.841, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.073+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.332, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.082+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.333, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.084+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.611, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.093+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.225, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.096+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.564, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.105+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.339, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.106+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.604, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.116+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.857, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.118+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.626, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.128+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.458, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.130+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.696, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.139+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.392, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.141+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.713, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.150+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.932, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.152+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.555, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.160+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.208, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.162+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.396, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.172+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.306, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.173+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.647, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.182+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.111, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.184+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.57, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.193+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.344, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.194+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.269, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.203+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.096, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.205+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.524, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.214+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.445, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.216+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.751, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.226+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.281, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.228+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.612, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.236+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.016, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.237+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.298, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.246+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.539, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.247+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.334, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.255+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.303, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.257+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.258, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.265+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.628, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.267+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.333, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.276+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.612, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.278+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.254, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.287+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.549, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.288+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.276, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.298+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.386, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.300+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.306, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.309+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.574, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.311+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.475, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.321+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.562, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.322+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.646, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.332+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.455, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.333+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.531, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.343+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.282, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.345+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.534, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.354+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.229, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.357+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.573, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.365+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.215, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.367+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.311, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.376+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.745, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.378+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.581, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.387+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.594, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.389+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.37, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.399+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.671, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.401+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.309, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.408+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.463, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.409+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.354, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.419+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.985, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.420+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.265, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.430+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.473, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.431+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.419, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.440+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.29, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.441+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.186, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.449+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.86, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.450+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.225, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.458+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.286, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.459+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.405, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.468+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.06, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.469+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.222, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.478+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.321, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.480+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.51, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.489+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.656, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.491+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.515, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.498+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.186, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.499+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.182, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.508+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.211, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.510+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.319, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.518+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.325, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.519+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.45, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.527+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.513, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.528+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.188, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.537+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.59, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.539+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.446, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.547+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.636, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.549+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.431, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.558+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.437, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.559+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.489, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.569+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.376, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.571+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.646, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.579+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.542, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.581+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.345, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.589+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.25, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.590+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.217, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.598+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.898, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.600+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.32, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.609+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.821, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.609+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.353, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.618+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.621, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.620+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.272, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.628+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.469, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.630+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.186, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.638+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.839, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.639+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.341, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.649+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.387, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.650+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.3, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.658+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.27, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.660+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.445, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.668+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.166, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.670+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.303, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.679+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.514, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.681+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.574, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.691+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.609, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.693+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.482, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.702+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.354, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.703+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.298, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.711+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.305, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.712+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.643, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.721+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.702, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.723+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.288, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.732+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.517, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.733+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.4, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.740+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.329, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.742+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.53, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.750+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.496, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.751+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.174, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.759+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.832, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.761+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.381, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.768+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.201, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.770+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.269, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.780+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.466, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.781+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.14, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.790+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.294, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.791+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.44, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.801+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.612, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.802+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.504, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.811+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.076, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.813+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.526, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.822+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.562, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.824+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.483, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.834+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.772, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.836+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.709, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.845+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.383, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.847+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.57, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.857+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.744, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.859+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.497, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.867+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.977, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.869+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.365, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.878+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.265, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.879+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.721, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.890+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.697, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.891+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.725, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.901+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.746, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.903+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.577, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.913+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.451, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.915+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.563, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.923+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.2, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.925+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.61, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.936+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.516, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.937+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.224, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.945+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.487, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.947+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.713, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.956+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.738, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.959+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.494, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.966+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.61, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.968+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.414, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.977+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.713, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.980+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.557, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.989+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.495, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:41.991+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.535, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.000+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.203, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.002+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.27, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.010+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.687, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.012+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.364, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.021+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.069, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.023+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.627, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.032+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.199, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.035+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.588, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.044+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.319, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.045+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.531, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.055+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.282, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.057+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.301, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.065+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.131, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.067+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.509, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.076+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.905, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.077+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.355, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.087+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.191, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.089+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.439, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.098+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.404, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.100+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.396, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.108+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.46, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.109+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.481, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.116+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.762, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.118+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.432, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.128+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.748, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.130+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.62, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.138+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.794, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.139+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.351, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.149+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.463, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.151+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.549, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.161+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.588, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.162+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.564, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.172+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.411, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.173+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.592, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.184+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.656, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.185+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.46, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.195+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.621, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.197+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.553, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.207+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.566, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.208+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.582, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.218+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.857, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.220+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.486, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.229+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.586, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.232+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.301, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.241+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.383, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.243+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.84, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.253+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.365, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.254+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.392, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.263+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.424, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.265+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.599, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.275+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.319, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.276+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.3, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.286+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.187, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.288+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.896, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.297+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.796, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.298+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.289, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.306+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.736, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.308+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.334, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.316+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.13, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.318+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.521, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.328+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.404, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.329+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.214, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.339+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.214, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.340+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.171, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.348+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.144, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.350+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.508, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.358+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.589, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.360+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.499, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.369+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.278, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.371+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.188, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.380+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.346, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.382+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.41, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.391+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.194, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.393+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.42, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.401+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.119, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.402+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.317, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.411+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.089, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.413+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.321, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.421+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.234, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.423+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.474, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.431+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.153, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.432+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.502, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.442+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.182, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.444+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.477, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.452+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.042, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.454+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.465, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.463+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.345, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.464+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.497, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.473+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.302, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.475+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.64, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.482+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.824, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.484+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.391, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.494+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.398, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.496+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.534, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.505+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.382, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.507+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.499, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.516+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.355, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.517+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.571, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.527+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.528+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.342, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.538+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.285, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.540+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.583, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.549+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.14, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.601+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.443, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.611+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.733, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.612+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.589, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.623+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.745, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.624+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.617, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.634+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.656, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.636+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.559, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.646+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.611, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.648+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.683, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.658+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.899, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.660+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.653, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.669+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.352, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.671+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.437, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.681+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.574, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.683+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.907, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.692+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.54, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.694+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.598, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.704+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.564, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.705+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.532, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.715+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.617, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.717+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.533, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.727+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.35, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.729+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.386, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.737+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.75, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.739+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.328, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.748+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.217, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.750+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.359, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.757+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.925, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.759+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.334, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.768+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.549, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.769+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.548, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.779+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.11, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.780+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.44, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.789+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.151, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.789+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.175, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.798+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.206, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.800+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.294, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.809+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.893, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.810+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.203, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.819+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.53, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.821+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.387, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.831+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.522, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.833+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.473, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.842+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.327, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.844+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.477, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.852+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.361, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.853+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.303, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.863+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.945, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.864+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.555, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.873+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.735, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.875+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.149, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.881+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.348, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.883+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.122, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.891+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.719, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.892+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.081, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.900+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.9, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.901+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.212, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.909+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.351, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.910+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.266, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.917+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.192, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.919+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.083, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.927+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.243, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.928+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.231, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.936+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.438, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.937+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.046, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.944+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.86, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.946+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.292, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.954+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.652, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.955+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.117, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.963+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.701, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.964+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.16, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.972+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.365, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.973+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.163, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.981+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.481, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.982+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.27, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.991+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.056, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:42.993+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.21, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.001+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.612, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.003+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.299, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.012+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.998, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.013+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.222, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.021+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.115, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.022+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.169, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.030+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.119, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.032+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.295, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.039+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.315, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.040+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.358, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.048+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.395, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.049+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.258, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.057+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.975, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.058+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.383, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.067+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.876, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.068+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.075, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.078+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.059, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.079+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.439, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.089+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.352, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.091+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.43, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.099+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.772, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:43.099+05:30", "kind": "calibration", "curve": [[15.8, 0], [88.2, 5], [162.2, 10], [239.2, 15], [314.0, 20], [387.8, 25], [463.2, 30], [544.6, 35], [617.6, 40], [689.6, 45], [768.0, 50], [845.4, 55], [917.0, 60], [993.2, 65], [1074.0, 70], [1151.0, 75], [1230.4, 80], [1306.8, 85], [1382.2, 90], [1457.4, 95], [1535.0, 100], [1616.0, 105], [1692.2, 110], [1772.0, 115], [1843.2, 120], [1919.4, 125], [1969.2, 130], [2046.0, 135], [2124.0, 140], [2199.6, 145], [2276.0, 150], [2350.8, 155], [2425.4, 160], [2499.2, 165], [2562.8, 170], [2654.2, 175], [2733.6, 180], [2805.2, 185], [2884.4, 190], [2960.4, 195], [3039.2, 200], [3123.6, 205], [3211.0, 210], [3295.6, 215], [3382.8, 220], [3479.8, 225], [3583.0, 230], [3703.8, 235], [3831.8, 240], [3974.6, 245], [4095.0, 250], [4095.0, 255]], "errors": [-7.667321946126322, -6.0383081106056125, -3.4898977181678674, -2.3167247741680512, -0.5516042316621679, 10.813636454292464, 5.367040845783322, -0.4138177887916754, -7.430322889207673, 5.772409974665152, 11.40681083661093, 5.137511416449115, 3.7478208682678087, -4.977680049117225, 3.181448524579082, -12.487980533026075, -0.04724123787912049, -6.466864593318405, 12.978072751835953, 5.353647837624067, -1.2669263461020819, 2.7595305501386065, -7.199915566187428, -2.6660822002322675, -3.9494078011107376, 7.78813618982349, -4.096651665706531, -10.275298127909082, 2.5173261292700317, -5.177816286955476, 0.38349118294672735, 17.27932572458576, 6.236748789307512, -13.67689204353701, 1.767384428765581, -0.347689355784496, 0.582367576421575, 0.747436262723113, 3.644932297770083, -3.1484128095662527, 8.997337524796421, 3.6601358719642576, 1.3125742286104014, -4.059056240676, 3.513940727755653, 5.245084554552022, -5.168511143103615, -0.6828410952925879, 3.378984949084497, -0.7041471963193544, -6.675719691716722, -2.705495056747395, -8.609586412688259, -6.35971607418378, 6.250681417464648, -6.9851567236273695, 3.461524225976518, 2.2018070445615194, -0.4669994004484579, -3.5432097730956684, 1.4540984294762893, 0.8341449517747606, -4.061984025250922, 6.118925827208386, -0.8436745167909976, 7.78782218963579, -1.1842587250802126, 7.492347269135848, -8.458441111849424, 6.957044904343547, -0.05193821218313133, -2.954576770276617, -12.366022817484918, -2.92055408414717, 1.0484721629038631, -5.714659373928498, -9.350754080866864, -3.196355491048962, 5.838394762299004, 6.252675975182228, -10.47363752622823, 12.950013590662365, -5.829477103612476, 12.176364380098676, 3.7971665699749337, -0.443739457003403, 3.807406651835663, -2.6294823069270024, 3.2390260402237345, 4.381177265539009, -1.5697674324505897, 4.732981307114642, 2.792049246299257, 3.363841140364457, 5.395942322330029, -7.3617332808587435, -7.314707543386248, 11.243392066422075, -4.853710298556962, 1.2233182110527423, 12.688561326041508, -7.678096574466053, 5.77464707699437, -4.251234239477071, -1.2533580814751986, 1.674916971717721, 3.7903763795666237, -1.7362633663096858, 5.645661487886059, 7.3017881017613036, -8.397390594462308, -6.393021575558578, -1.0045808125341864, -7.514226270967129, -6.267294298883826, -3.558062606222393, -3.421572919665323, 5.187196504473832, -3.276144310084419, 1.3029202874986368, 6.342241504214371, 1.3390637865782082, 1.3175984618792427, -2.587127872418023, 0.40467838137738, -5.4879245200068, -9.5860020796772, -2.9098642472263236, -2.8261600372352405, 3.1502571008559244, -0.5108162485958019, -0.6626898998590605, -2.016641295631871, 0.7506448056938098, -5.997568642786973, 9.888249102476493, -8.96755976398299, -8.624675229872082, 4.827381961872561, -8.67454153830704, -3.187024895444665, -0.3853107589438878, -6.235165579060322, 3.5263187199675485, -0.15561043306206557, -2.987561042206835, -0.7749464275343598, 6.060165636177771, 3.096641519039167, 0.6409403303537147, -6.38810709301174, 4.147013286974925, 6.273188285354081, -10.328743836199465, -1.0825702964216362, 3.8170449181689037, 6.618222639699297, 14.044153897821616, 5.307467150236334, 13.430061474378817, 5.220443127798262, 5.086285652831521, -5.1280093676105025, -9.09344361058129, -4.195426770441372, -2.294658494734904, -1.9459033231960348, 6.154873171298732, 4.01671492485093, -8.356655724895063, 6.563043427730918, -4.8280754543175135, -4.405095161606596, 7.708617944681464, -5.145152204088845, -4.437446855069993, -5.979716817166718, 2.3659015860012005, -0.8089435866695567, 4.716822557124942, -3.8029416752883662, 7.209333549668372, 11.093890927797474, 5.684265594050885, 1.953116060762568, -1.12304479925524, 1.235983177009075, -9.22490217269069, -0.5765429581119861, 12.796393707219067, -1.1856472241938718, 0.5793750162572451, 4.463083973013909, 0.8891977922235128, 5.36299406829994, -3.6237201714347975, -4.88162407191146, 1.3207621391893554, -6.070007321884077, 3.847887293612075, -2.3960944053171715, 3.736908174072596, -4.0218314820385785, -5.794957984379835, -4.896208163167557, 3.8566839222928593, -1.981241973987494, 0.33515055703355756, 0.8998583479744866, 6.3853226010242, -2.191949654234577, -2.4836860016534956, 0.5908874494734846, -2.326551145090889, -0.5122207793660891, 12.785278581097373, -6.00241719471137, 2.568720208648301, -0.26921524135377695, 7.534303847803585, -1.743923424638524, 6.504648915765756, -3.280696311727752, 4.243844749184063, 4.723381879827002, -3.8733498679072227, -4.592653224234709, 8.28758446655172, -1.8336649830998795, 4.252671472441762, 13.621421828017446, -3.762230305436333, -9.62306926148949, 6.384881602608175, 10.37986499767294, -0.2886209737862373, 3.9642577486690698, 0.843606356355167, 4.954198608295883, 7.1438593670541195, 0.9747493482709615, -7.069415582691818, -4.574982814528994, -7.083742461650218, 11.940858104846939, -0.25458788624302997, 5.300504103639582, 0.4357338987629191, 3.8977858653661315, 7.693836578088394, 1.8176244662968202, -4.552915449078682, -2.038924077935917, -3.8338306389546233, 3.53630556267467, -1.2838881264578959, 6.618353970307908, -0.54613356789514, -13.512797264778783, -10.721862556480119, 8.392724877447108, -4.497686560638385, 8.331768071224815, -0.8094090627100741, 4.785958218791166, -5.289004099962995, -1.989822381904105, -1.1774549557676437, 1.2216599866301294, 6.725871327021196, 4.321547386779457, -2.4935472864972326, -0.3113219834381198, -6.809145639235112, -6.161129934132987, -0.076219013748414, -0.35332403942015844, -6.359578487898034, -5.460472973625201, -7.594508224315632, -6.851363698249315, -1.8427252215005865, 0.4899625193738757, 4.379971621913455, 9.385423857884234, -7.101656689693755, -3.609124825746676, -0.3589453181807585, 5.848782486772052, -2.2375419666345806, 4.1694258873571926, 2.0551570389166045, -0.9694638097366806, -1.8693220754225877, -9.565355018330592, -0.5778528795997318, -3.5841399724258736, 2.905110996772237, 3.0032960516073217, 0.8297199841542806], "noise_bound": 28}
+{"t": "2026-12-03T00:16:43.104+05:30", "kind": "part_pass", "part": "calibration", "attempt": 1}
+{"t": "2026-12-03T00:16:46.105+05:30", "kind": "part_start", "part": "wire_level", "attempt": 1}
+{"t": "2026-12-03T00:16:46.110+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.685, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.111+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.428, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.113+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.093, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.114+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.088, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.115+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 0.987, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.115+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.034, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.117+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.174, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.118+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.058, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.118+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.925, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.120+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.069, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:46.836+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 7.587, "reply": ["RES,REJECT,CONDITION,1284,93,0", "#OK"]}
+{"t": "2026-12-03T00:16:46.919+05:30", "kind": "request", "accepted": false, "reason": "CONDITION", "value": 93, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": null}
+{"t": "2026-12-03T00:16:46.921+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.379, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:47.632+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 7.661, "reply": ["RES,REJECT,CONDITION,1108,943,0", "#OK"]}
+{"t": "2026-12-03T00:16:47.716+05:30", "kind": "request", "accepted": false, "reason": "CONDITION", "value": 943, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": null}
+{"t": "2026-12-03T00:16:47.718+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.576, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:48.430+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 7.632, "reply": ["RES,REJECT,CONDITION,1112,1819,0", "#OK"]}
+{"t": "2026-12-03T00:16:48.513+05:30", "kind": "request", "accepted": false, "reason": "CONDITION", "value": 1819, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": null}
+{"t": "2026-12-03T00:16:48.514+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.302, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:49.227+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 8.295, "reply": ["RES,REJECT,CONDITION,1114,2676,0", "#OK"]}
+{"t": "2026-12-03T00:16:49.311+05:30", "kind": "request", "accepted": false, "reason": "CONDITION", "value": 2676, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": null}
+{"t": "2026-12-03T00:16:49.311+05:30", "kind": "part_pass", "part": "wire_level", "attempt": 1}
+{"t": "2026-12-03T00:16:52.312+05:30", "kind": "part_start", "part": "wire_output", "attempt": 1}
+{"t": "2026-12-03T00:16:52.315+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 3.5, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.317+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.748, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.319+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.177, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.320+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.666, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.321+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.263, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.322+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.056, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.324+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.263, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.326+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.287, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.328+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.152, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:52.330+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.72, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:53.043+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 9.678, "reply": ["RES,ACCEPT,OK,2592,2975,1322", "#OK"]}
+{"t": "2026-12-03T00:16:53.129+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:16:53.129+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2975, "pulses": 1, "widths_us": [20040], "cert_ms": null, "mon": null}
+{"t": "2026-12-03T00:16:53.129+05:30", "kind": "part_pass", "part": "wire_output", "attempt": 1}
+{"t": "2026-12-03T00:16:56.130+05:30", "kind": "part_start", "part": "baseline", "attempt": 1}
+{"t": "2026-12-03T00:16:56.135+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.828, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.137+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.8, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.138+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.23, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.139+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.343, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.141+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.453, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.142+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.216, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.143+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.619, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.146+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.301, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.147+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.785, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.201+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.932, "reply": ["CHAL,aa636e77553187624c81386307797144", "#OK"]}
+{"t": "2026-12-03T00:16:56.209+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.827, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.215+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.033, "reply": ["ANC,ACCEPT,OK", "#OK"]}
+{"t": "2026-12-03T00:16:56.228+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.083, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:56.842+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 11.404, "reply": ["RES,ACCEPT,OK,2082,3193,1376", "CERT,627", "#OK"]}
+{"t": "2026-12-03T00:16:56.925+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:16:56.925+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3193, "pulses": 1, "widths_us": [20040], "cert_ms": 627, "mon": null}
+{"t": "2026-12-03T00:16:56.926+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.07, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:57.487+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.672, "reply": ["#OK"]}
+{"t": "2026-12-03T00:16:58.106+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.196, "reply": ["RES,ACCEPT,OK,5324,2303,4352", "CERT,628", "#OK"]}
+{"t": "2026-12-03T00:16:58.190+05:30", "kind": "wire", "count": 1, "widths_us": [20041], "level": 0}
+{"t": "2026-12-03T00:16:58.190+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2303, "pulses": 1, "widths_us": [20041], "cert_ms": 628, "mon": null}
+{"t": "2026-12-03T00:16:58.190+05:30", "kind": "part_pass", "part": "baseline", "attempt": 1}
+{"t": "2026-12-03T00:17:01.191+05:30", "kind": "part_start", "part": "observe_mode", "attempt": 1}
+{"t": "2026-12-03T00:17:01.196+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.718, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.196+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.421, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.198+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.968, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.200+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.316, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.201+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.382, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.202+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.015, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.204+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.413, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.205+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.239, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.206+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.255, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.260+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.767, "reply": ["CHAL,85a60195206cf9f25df6759c8313fe9f", "#OK"]}
+{"t": "2026-12-03T00:17:01.269+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.721, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:01.276+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.782, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:03.282+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.714, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:03.340+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.928, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:03.956+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.616, "reply": ["RES,ACCEPT,OK,2195,2303,1368", "CERT,626", "MON,VIOLATION,0,398,100", "#OK"]}
+{"t": "2026-12-03T00:17:04.041+05:30", "kind": "wire", "count": 1, "widths_us": [20041], "level": 0}
+{"t": "2026-12-03T00:17:04.041+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2303, "pulses": 1, "widths_us": [20041], "cert_ms": 626, "mon": {"result": "VIOLATION", "latched": false, "need": 398, "in_use": 100}}
+{"t": "2026-12-03T00:17:04.041+05:30", "kind": "part_pass", "part": "observe_mode", "attempt": 1}
+{"t": "2026-12-03T00:17:07.042+05:30", "kind": "part_start", "part": "failsafe", "attempt": 1}
+{"t": "2026-12-03T00:17:07.046+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.68, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.048+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.206, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.049+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.891, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.050+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.064, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.051+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.08, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.052+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 0.926, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.054+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.361, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.055+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.25, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.056+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.035, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.109+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.104, "reply": ["CHAL,d0c90e0d4292da1bc8de9e32f926a36a", "#OK"]}
+{"t": "2026-12-03T00:17:07.117+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:07.123+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.206, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:09.127+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.403, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:09.188+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.798, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:09.804+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.356, "reply": ["RES,REJECT,BOUND_VIOLATED,2065,2303,0", "CERT,-1", "MON,VIOLATION,1,398,100", "#OK"]}
+{"t": "2026-12-03T00:17:09.887+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 2303, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "VIOLATION", "latched": true, "need": 398, "in_use": 100}}
+{"t": "2026-12-03T00:17:09.890+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.712, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:09.943+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.719, "reply": ["CHAL,74d52e5f52d8bd70967ecad08ccee7df", "#OK"]}
+{"t": "2026-12-03T00:17:09.952+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.452, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:09.959+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 7.098, "reply": ["ANC,ACCEPT,OK", "MON,CONSISTENT,1,398,100", "#OK"]}
+{"t": "2026-12-03T00:17:09.973+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.55, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:10.587+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 11.414, "reply": ["RES,REJECT,BOUND_VIOLATED,705,3191,0", "CERT,-1", "MON,CONSISTENT,1,398,100", "#OK"]}
+{"t": "2026-12-03T00:17:10.672+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3191, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "CONSISTENT", "latched": true, "need": 398, "in_use": 100}}
+{"t": "2026-12-03T00:17:10.672+05:30", "kind": "part_pass", "part": "failsafe", "attempt": 1}
+{"t": "2026-12-03T00:17:13.673+05:30", "kind": "part_start", "part": "latch_persists", "attempt": 1}
+{"t": "2026-12-03T00:17:13.678+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 5.183, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.679+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.449, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.681+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.127, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.682+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.339, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.683+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.163, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.684+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 0.988, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.685+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.445, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.687+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.387, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.688+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.277, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.742+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.399, "reply": ["CHAL,682a1a0ccf965fc7e3d9a8063e6f96d4", "#OK"]}
+{"t": "2026-12-03T00:17:13.750+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.164, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:13.757+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.191, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:15.811+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 51.541, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:15.871+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.715, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.488+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.751, "reply": ["RES,REJECT,BOUND_VIOLATED,2069,2303,0", "CERT,-1", "MON,VIOLATION,1,390,100", "#OK"]}
+{"t": "2026-12-03T00:17:16.571+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 2303, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "VIOLATION", "latched": true, "need": 390, "in_use": 100}}
+{"t": "2026-12-03T00:17:16.574+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.768, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.905+05:30", "kind": "restart", "board": "authority"}
+{"t": "2026-12-03T00:17:16.907+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.26, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.907+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.399, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.910+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.7, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.912+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.408, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.924+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 12.295, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1970", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,0", "INFO,stored_ev,0", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,0", "INFO,monitor,2", "INFO,sample_ms,20", "INFO,latched,1", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:16.926+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.724, "reply": ["CHAL,510f6da5767623301bfcaf8623605eca", "#OK"]}
+{"t": "2026-12-03T00:17:16.937+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.74, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:16.943+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.772, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:16.957+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.594, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:17.572+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 11.074, "reply": ["RES,REJECT,BOUND_VIOLATED,654,3193,0", "CERT,-1", "MON,CONSISTENT,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:17.656+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3193, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "CONSISTENT", "latched": true, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:18.040+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-03T00:17:18.041+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.047, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.042+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.074, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.043+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.338, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.045+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.284, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.057+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 11.461, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1971", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,0", "INFO,stored_ev,0", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,0", "INFO,monitor,2", "INFO,sample_ms,20", "INFO,latched,1", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:18.060+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.969, "reply": ["CHAL,ad5ccbfa62433aec33b84d48f404a6f4", "#OK"]}
+{"t": "2026-12-03T00:17:18.114+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 54.108, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.121+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.649, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:18.124+05:30", "kind": "reset_glitch", "count": 2, "widths_us": [10, 2]}
+{"t": "2026-12-03T00:17:18.133+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.346, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:18.747+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.182, "reply": ["RES,REJECT,BOUND_VIOLATED,644,3190,0", "CERT,-1", "MON,CONSISTENT,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:18.834+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3190, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "CONSISTENT", "latched": true, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:19.042+05:30", "kind": "restart", "board": "sensor"}
+{"t": "2026-12-03T00:17:19.045+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.703, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.046+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.483, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.099+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.552, "reply": ["CHAL,a5ae78e591bd5c7b99731272ac43895a", "#OK"]}
+{"t": "2026-12-03T00:17:19.110+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.973, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.116+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.385, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:19.129+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.868, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.742+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.1, "reply": ["RES,REJECT,BOUND_VIOLATED,633,3193,0", "CERT,-1", "MON,CONSISTENT,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:19.825+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3193, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "CONSISTENT", "latched": true, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:19.826+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.024, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.827+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 0.986, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:19.834+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.347, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:20.448+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.649, "reply": ["RES,REJECT,BOUND_VIOLATED,720,3194,0", "MON,NONE,1,0,0", "#OK"]}
+{"t": "2026-12-03T00:17:20.532+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3194, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": {"result": "NONE", "latched": true, "need": 0, "in_use": 0}}
+{"t": "2026-12-03T00:17:20.533+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.244, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.146+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 8.554, "reply": ["RES,REJECT,BOUND_VIOLATED,1082,3129,0", "MON,NONE,1,0,0", "#OK"]}
+{"t": "2026-12-03T00:17:21.229+05:30", "kind": "request", "accepted": false, "reason": "BOUND_VIOLATED", "value": 3129, "pulses": 0, "widths_us": [], "cert_ms": null, "mon": {"result": "NONE", "latched": true, "need": 0, "in_use": 0}}
+{"t": "2026-12-03T00:17:21.230+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.096, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.232+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.465, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.233+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.28, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.239+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 6.223, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.251+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 11.179, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1971", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,0", "INFO,stored_ev,0", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,1", "INFO,monitor,2", "INFO,sample_ms,20", "INFO,latched,0", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:21.253+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.076, "reply": ["CHAL,186143b1f9f57b5ba41c8aed97b9df48", "#OK"]}
+{"t": "2026-12-03T00:17:21.260+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.279, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.267+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.26, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:21.279+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.669, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:21.898+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.467, "reply": ["RES,ACCEPT,OK,5347,3193,4547", "CERT,627", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:21.981+05:30", "kind": "wire", "count": 1, "widths_us": [20042], "level": 0}
+{"t": "2026-12-03T00:17:21.981+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3193, "pulses": 1, "widths_us": [20042], "cert_ms": 627, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:21.981+05:30", "kind": "part_pass", "part": "latch_persists", "attempt": 1}
+{"t": "2026-12-03T00:17:24.982+05:30", "kind": "part_start", "part": "adaptive", "attempt": 1}
+{"t": "2026-12-03T00:17:24.987+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.357, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.988+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.432, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.989+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.114, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.991+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.246, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.992+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.246, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.993+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.059, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.994+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.498, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.996+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.373, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:24.998+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.576, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:25.052+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.716, "reply": ["CHAL,f973823486a0281da08b1d9ef50d05c7", "#OK"]}
+{"t": "2026-12-03T00:17:25.062+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.391, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:25.068+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.652, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:26.073+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.582, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:26.134+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.562, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:26.750+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 11.139, "reply": ["RES,REJECT,MARGIN,739,2303,0", "CERT,629", "MON,VIOLATION,0,761,761", "#OK"]}
+{"t": "2026-12-03T00:17:26.834+05:30", "kind": "request", "accepted": false, "reason": "MARGIN", "value": 2303, "pulses": 0, "widths_us": [], "cert_ms": 629, "mon": {"result": "VIOLATION", "latched": false, "need": 761, "in_use": 761}}
+{"t": "2026-12-03T00:17:27.123+05:30", "kind": "restart", "board": "authority"}
+{"t": "2026-12-03T00:17:27.124+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.283, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:27.127+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.595, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:27.129+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.547, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:27.140+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 11.816, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1972", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,0", "INFO,stored_ev,0", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,0", "INFO,monitor,3", "INFO,sample_ms,20", "INFO,latched,0", "INFO,mon_observed,0", "INFO,mon_pairs,0", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:27.141+05:30", "kind": "part_pass", "part": "adaptive", "attempt": 1}
+{"t": "2026-12-03T00:17:30.142+05:30", "kind": "part_start", "part": "replay_and_signature", "attempt": 1}
+{"t": "2026-12-03T00:17:30.144+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 3.065, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.146+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.358, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.147+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.0, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.148+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.182, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.149+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.124, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.151+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.007, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.151+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.423, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.153+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.273, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.155+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.334, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.207+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.048, "reply": ["CHAL,c5c4652c0897a3f93289d5ed7205f88e", "#OK"]}
+{"t": "2026-12-03T00:17:30.215+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.524, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.221+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.055, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:30.230+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.364, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:30.846+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.654, "reply": ["RES,ACCEPT,OK,2172,3192,1362", "CERT,624", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:30.931+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:17:30.931+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3192, "pulses": 1, "widths_us": [20040], "cert_ms": 624, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:31.545+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.279, "reply": ["RES,REJECT,STALE_EV,859,-1,0", "CERT,-1", "MON,DUPLICATE,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:31.629+05:30", "kind": "request", "accepted": false, "reason": "STALE_EV", "value": -1, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "DUPLICATE", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:31.641+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 12.103, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1972", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,1796237191957", "INFO,stored_ev,5098126180361", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,1", "INFO,monitor,2", "INFO,sample_ms,20", "INFO,latched,0", "INFO,mon_observed,3", "INFO,mon_pairs,2", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:32.256+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.568, "reply": ["RES,REJECT,BAD_EV_TAG,630,-1,0", "CERT,-1", "MON,NONE,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:32.339+05:30", "kind": "request", "accepted": false, "reason": "BAD_EV_TAG", "value": -1, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "NONE", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:32.351+05:30", "kind": "cmd", "board": "authority", "cmd": "info", "rtt_ms": 12.435, "reply": ["INFO,role,authority", "INFO,arch,C", "INFO,fresh,2", "INFO,order,before", "INFO,journal,0", "INFO,window_ms,2000", "INFO,hard_max_pulse_ms,200", "INFO,cooldown_ms,500", "INFO,sensor_samples,15", "INFO,ready,1", "INFO,boot,1972", "INFO,ram_cmd,0", "INFO,ram_ev,0", "INFO,stored_cmd,1796237191957", "INFO,stored_ev,5098126180361", "INFO,stored_phase,0", "INFO,guard,1", "INFO,anchored,1", "INFO,monitor,2", "INFO,sample_ms,20", "INFO,latched,0", "INFO,mon_observed,3", "INFO,mon_pairs,2", "INFO,mon_contradictions,0", "INFO,mon_need_fall,0", "#OK"]}
+{"t": "2026-12-03T00:17:32.351+05:30", "kind": "part_pass", "part": "replay_and_signature", "attempt": 1}
+{"t": "2026-12-03T00:17:35.353+05:30", "kind": "part_start", "part": "late_reading", "attempt": 1}
+{"t": "2026-12-03T00:17:35.357+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.553, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.359+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.792, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.361+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.29, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.362+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.403, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.364+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.43, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.365+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.121, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.366+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.51, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.368+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.476, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.369+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.39, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.422+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.534, "reply": ["CHAL,9895a2610f4adbeac2dbb495c54b43c2", "#OK"]}
+{"t": "2026-12-03T00:17:35.431+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.081, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.438+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.519, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:35.644+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.52, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:35.705+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.092, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:37.707+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.846, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:37.767+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.588, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:38.383+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.49, "reply": ["RES,ACCEPT,OK,2177,2702,1365", "CERT,628", "MON,CONSISTENT,0,20,100", "#OK"]}
+{"t": "2026-12-03T00:17:38.467+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:17:38.467+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2702, "pulses": 1, "widths_us": [20040], "cert_ms": 628, "mon": {"result": "CONSISTENT", "latched": false, "need": 20, "in_use": 100}}
+{"t": "2026-12-03T00:17:39.085+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.532, "reply": ["RES,REJECT,STALE_EV,5850,-1,0", "CERT,-1", "MON,VIOLATION,1,310,100", "#OK"]}
+{"t": "2026-12-03T00:17:39.168+05:30", "kind": "request", "accepted": false, "reason": "STALE_EV", "value": -1, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "VIOLATION", "latched": true, "need": 310, "in_use": 100}}
+{"t": "2026-12-03T00:17:39.169+05:30", "kind": "part_pass", "part": "late_reading", "attempt": 1}
+{"t": "2026-12-03T00:17:42.170+05:30", "kind": "part_start", "part": "old_boot", "attempt": 1}
+{"t": "2026-12-03T00:17:42.174+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.546, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.175+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.106, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.176+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.904, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.177+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.029, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.178+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.003, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.179+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 0.83, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.181+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.312, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.182+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.411, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.184+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.21, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.242+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 7.454, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.496+05:30", "kind": "restart", "board": "sensor"}
+{"t": "2026-12-03T00:17:42.497+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.269, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.498+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.249, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.551+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.27, "reply": ["CHAL,32b4f9b16030eddb42d3d3576d83443b", "#OK"]}
+{"t": "2026-12-03T00:17:42.559+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.248, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:42.566+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.237, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:43.184+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 10.635, "reply": ["RES,REJECT,NO_BOUND,622,3193,0", "CERT,-1", "MON,NOT_USED,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:43.266+05:30", "kind": "request", "accepted": false, "reason": "NO_BOUND", "value": 3193, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "NOT_USED", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:43.266+05:30", "kind": "part_pass", "part": "old_boot", "attempt": 1}
+{"t": "2026-12-03T00:17:46.268+05:30", "kind": "part_start", "part": "clock", "attempt": 1}
+{"t": "2026-12-03T00:17:46.271+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 3.303, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.272+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.17, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.273+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.931, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.274+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.078, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.276+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.366, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.277+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.004, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.278+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.507, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.280+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.498, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.282+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.519, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.335+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.66, "reply": ["CHAL,a88341aebc3f2576509d0dc273e9e8cb", "#OK"]}
+{"t": "2026-12-03T00:17:46.347+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 12.002, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.354+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.826, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:46.368+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 10.265, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:46.985+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.57, "reply": ["RES,ACCEPT,OK,2180,3194,1357", "CERT,629", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:47.068+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:17:47.069+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3194, "pulses": 1, "widths_us": [20040], "cert_ms": 629, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:47.687+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.081, "reply": ["RES,REJECT,STALE_EV,5848,-1,0", "CERT,-1", "MON,CLOCK,1,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:47.770+05:30", "kind": "request", "accepted": false, "reason": "STALE_EV", "value": -1, "pulses": 0, "widths_us": [], "cert_ms": -1, "mon": {"result": "CLOCK", "latched": true, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:47.770+05:30", "kind": "part_pass", "part": "clock", "attempt": 1}
+{"t": "2026-12-03T00:17:50.771+05:30", "kind": "part_start", "part": "between_samples", "attempt": 1}
+{"t": "2026-12-03T00:17:50.775+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.184, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.776+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.149, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.777+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 0.958, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.778+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.057, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.780+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.068, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.781+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 0.908, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.782+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.313, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.784+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.498, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.784+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.191, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.838+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.769, "reply": ["CHAL,b5d3dadc354ba9140e42848114694b5c", "#OK"]}
+{"t": "2026-12-03T00:17:50.846+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.206, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.853+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.723, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:50.865+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 8.251, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:50.866+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.64, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:51.533+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 11.738, "reply": ["RES,ACCEPT,OK,2136,2805,1362", "CERT,680", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:51.617+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:17:51.617+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2805, "pulses": 1, "widths_us": [20040], "cert_ms": 680, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:51.619+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.629, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:52.680+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.982, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:53.300+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 16.291, "reply": ["RES,ACCEPT,OK,5999,2806,4948", "CERT,629", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:53.384+05:30", "kind": "wire", "count": 1, "widths_us": [20043], "level": 0}
+{"t": "2026-12-03T00:17:53.384+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 2806, "pulses": 1, "widths_us": [20043], "cert_ms": 629, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:53.384+05:30", "kind": "part_pass", "part": "between_samples", "attempt": 1}
+{"t": "2026-12-03T00:17:56.385+05:30", "kind": "part_start", "part": "withheld", "attempt": 1}
+{"t": "2026-12-03T00:17:56.389+05:30", "kind": "cmd", "board": "authority", "cmd": "clear", "rtt_ms": 4.534, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.391+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.704, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.393+05:30", "kind": "cmd", "board": "authority", "cmd": "mode", "rtt_ms": 1.301, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.394+05:30", "kind": "cmd", "board": "authority", "cmd": "order", "rtt_ms": 1.315, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.396+05:30", "kind": "cmd", "board": "authority", "cmd": "cooldown", "rtt_ms": 1.283, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.397+05:30", "kind": "cmd", "board": "authority", "cmd": "screen", "rtt_ms": 1.197, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.399+05:30", "kind": "cmd", "board": "authority", "cmd": "guard", "rtt_ms": 1.643, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.400+05:30", "kind": "cmd", "board": "authority", "cmd": "monitor", "rtt_ms": 1.511, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.402+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.626, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.456+05:30", "kind": "cmd", "board": "authority", "cmd": "chal", "rtt_ms": 2.776, "reply": ["CHAL,cf1d7bb89398bf468a22c075cd8630e1", "#OK"]}
+{"t": "2026-12-03T00:17:56.466+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.937, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.473+05:30", "kind": "cmd", "board": "authority", "cmd": "anchor", "rtt_ms": 6.792, "reply": ["ANC,ACCEPT,OK", "MON,FIRST,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:56.479+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.79, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:56.538+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.55, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:57.539+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.392, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:58.207+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 12.517, "reply": ["RES,ACCEPT,OK,2156,3191,1380", "CERT,1680", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:17:58.290+05:30", "kind": "wire", "count": 1, "widths_us": [20040], "level": 0}
+{"t": "2026-12-03T00:17:58.290+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3191, "pulses": 1, "widths_us": [20040], "cert_ms": 1680, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:17:58.291+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.291, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:59.343+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.631, "reply": ["#OK"]}
+{"t": "2026-12-03T00:17:59.403+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.159, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:00.405+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.741, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:01.073+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.167, "reply": ["RES,ACCEPT,OK,5365,3191,4330", "CERT,1679", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:18:01.157+05:30", "kind": "wire", "count": 1, "widths_us": [20042], "level": 0}
+{"t": "2026-12-03T00:18:01.157+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3191, "pulses": 1, "widths_us": [20042], "cert_ms": 1679, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:18:01.159+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.686, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:02.212+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.76, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:02.273+05:30", "kind": "cmd", "board": "sensor", "cmd": "read", "rtt_ms": 9.744, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:03.275+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.469, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:03.944+05:30", "kind": "cmd", "board": "authority", "cmd": "req", "rtt_ms": 15.483, "reply": ["RES,ACCEPT,OK,5920,3192,4890", "CERT,1679", "MON,CONSISTENT,0,0,100", "#OK"]}
+{"t": "2026-12-03T00:18:04.027+05:30", "kind": "wire", "count": 1, "widths_us": [20043], "level": 0}
+{"t": "2026-12-03T00:18:04.027+05:30", "kind": "request", "accepted": true, "reason": "OK", "value": 3192, "pulses": 1, "widths_us": [20043], "cert_ms": 1679, "mon": {"result": "CONSISTENT", "latched": false, "need": 0, "in_use": 100}}
+{"t": "2026-12-03T00:18:04.028+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.22, "reply": ["#OK"]}
+{"t": "2026-12-03T00:18:05.079+05:30", "kind": "part_pass", "part": "withheld", "attempt": 1}
+{"t": "2026-12-03T00:18:05.083+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.14, "reply": ["#OK"]}

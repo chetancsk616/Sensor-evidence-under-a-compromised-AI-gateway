@@ -1,0 +1,5 @@
+started
+batch10 stopped at 100 runs (5 per cell, option 2)
+batch10_true exit 1
+usb cable moved 2026-12-03 00:15 check 14/14 after (checks_after_usb); resumed true batch
+batch10_true resumed run exit 0

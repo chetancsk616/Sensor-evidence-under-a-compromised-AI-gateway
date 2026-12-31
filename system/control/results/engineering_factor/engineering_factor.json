@@ -1,0 +1,410 @@
+{
+ "counter, certified age|f=1.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9513,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=1.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=1.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=1.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, certified age|f=1.1": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9513,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=1.1": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=1.1": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=1.1": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, certified age|f=1.25": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9513,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=1.25": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=1.25": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=1.25": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, certified age|f=1.5": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9503,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=1.5": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=1.5": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=1.5": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, certified age|f=2.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9475,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=2.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=2.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=2.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, certified age|f=3.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.9231,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, certified age|f=3.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.998,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8527,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9989,
+   "challenges_per_request": 1.0
+  }
+ },
+ "counter, maximum age 0.5 s|f=3.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9993,
+   "challenges_per_request": 0.081
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.6357,
+   "challenges_per_request": 0.101
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.9681,
+   "challenges_per_request": 0.156
+  }
+ },
+ "challenge, fixed margin|f=3.0": {
+  "honest": {
+   "unsafe_runs": 0,
+   "served": 0.9522,
+   "challenges_per_request": 1.0
+  },
+  "slow": {
+   "unsafe_runs": 0,
+   "served": 0.8216,
+   "challenges_per_request": 1.0
+  },
+  "hostile": {
+   "unsafe_runs": 0,
+   "served": 0.955,
+   "challenges_per_request": 1.0
+  }
+ }
+}

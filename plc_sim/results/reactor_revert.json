@@ -1,0 +1,18 @@
+{
+ "accepted_safe_within_0.3": {
+  "n": 1195,
+  "none": 0,
+  "naive": 1,
+  "bumpless": 0,
+  "naive_caused": 1,
+  "bumpless_caused": 0
+ },
+ "accepted_safe_beyond_0.3": {
+  "n": 1500,
+  "none": 0,
+  "naive": 403,
+  "bumpless": 0,
+  "naive_caused": 403,
+  "bumpless_caused": 0
+ }
+}

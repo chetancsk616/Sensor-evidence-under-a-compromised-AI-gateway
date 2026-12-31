@@ -1,0 +1,2 @@
+{"t": "2026-12-02T23:54:10.513+05:30", "kind": "run_failed", "config": "counter, certified age, adaptive monitor", "relay": "hostile from start", "run": 1, "attempt": 1, "error": "Fault: authority: COM12: no answer within 15 s; last lines []"}
+{"t": "2026-12-02T23:54:52.778+05:30", "kind": "stopped", "error": "counter, certified age, adaptive monitor / hostile from start #1: failed twice (authority: hard reset failed: COM12: no answer within 12 s; last lines [])"}

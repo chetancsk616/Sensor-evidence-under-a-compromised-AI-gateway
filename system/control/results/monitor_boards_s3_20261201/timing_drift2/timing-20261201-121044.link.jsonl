@@ -1,0 +1,4 @@
+{"t": "2026-12-01T12:10:45.158+05:30", "kind": "hard_reset", "board": "authority"}
+{"t": "2026-12-01T12:10:45.465+05:30", "kind": "hard_reset", "board": "sensor"}
+{"t": "2026-12-01T12:10:45.466+05:30", "kind": "cmd", "board": "sensor", "cmd": "timed", "rtt_ms": 1.342, "reply": ["#OK"]}
+{"t": "2026-12-01T12:10:45.468+05:30", "kind": "cmd", "board": "sensor", "cmd": "stim", "rtt_ms": 1.229, "reply": ["#OK"]}

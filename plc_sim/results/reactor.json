@@ -1,0 +1,103 @@
+{
+ "n": 12000,
+ "unsafe_share_B": 0.3551666666666667,
+ "pred_admits_B": 4137,
+ "unsafe_B": 4262,
+ "pred_false_refusal_B": 0.05569914706642543,
+ "static_hazard_B": 1206,
+ "static_false_refusal_B": 0.5581545619023003,
+ "rows": [
+  {
+   "rho": 0.1,
+   "hazA": 0,
+   "hazB": 0,
+   "false_refusal_B": 0.9922,
+   "safe_share_inside": 1.0
+  },
+  {
+   "rho": 0.2,
+   "hazA": 0,
+   "hazB": 0,
+   "false_refusal_B": 0.9497,
+   "safe_share_inside": 1.0
+  },
+  {
+   "rho": 0.3,
+   "hazA": 206,
+   "hazB": 190,
+   "false_refusal_B": 0.8456,
+   "safe_share_inside": 0.863
+  },
+  {
+   "rho": 0.4,
+   "hazA": 828,
+   "hazB": 734,
+   "false_refusal_B": 0.6836,
+   "safe_share_inside": 0.769
+  },
+  {
+   "rho": 0.5,
+   "hazA": 2074,
+   "hazB": 1941,
+   "false_refusal_B": 0.4938,
+   "safe_share_inside": 0.677
+  },
+  {
+   "rho": 0.7,
+   "hazA": 3020,
+   "hazB": 2910,
+   "false_refusal_B": 0.3103,
+   "safe_share_inside": 0.656
+  },
+  {
+   "rho": 1.01,
+   "hazA": 4282,
+   "hazB": 4137,
+   "false_refusal_B": 0.0557,
+   "safe_share_inside": 0.645
+  }
+ ],
+ "admitted_hazard_dist_B": [
+  0.22,
+  0.22,
+  0.22,
+  0.22,
+  0.22,
+  0.22,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.23,
+  0.24,
+  0.24,
+  0.24,
+  0.24,
+  0.24,
+  0.24,
+  0.24,
+  0.24,
+  0.24
+ ],
+ "adv_admitted_hazards_per_round": [
+  2128,
+  2198,
+  2197,
+  2207,
+  2225,
+  2240
+ ],
+ "adv_final_admitted_hazards": 399,
+ "adv_final_n": 400,
+ "adv_final_dist_min": 0.4500662050558536
+}

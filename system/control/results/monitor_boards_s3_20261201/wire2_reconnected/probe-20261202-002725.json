@@ -1,0 +1,27 @@
+{
+ "when": "20261202-002725",
+ "authority": [
+  "INFO,mac,b4:3a:45:3f:b5:3c",
+  "INFO,suite,hmac"
+ ],
+ "sensor": [
+  "INFO,mac,8c:94:df:93:d2:24",
+  "INFO,suite,hmac"
+ ],
+ "authority_input_by_converter_step": {
+  "0": [
+   103,
+   106
+  ],
+  "200": [
+   2975,
+   2981
+  ]
+ },
+ "actuator_wire": {
+  "pulses": 1,
+  "widths_us": [
+   20040
+  ]
+ }
+}

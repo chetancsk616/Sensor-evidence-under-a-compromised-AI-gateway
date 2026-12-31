@@ -1,0 +1,29 @@
+{
+ "when": "2026-11-29T04:30:35+00:00",
+ "args": {
+  "where": "sim",
+  "runs": 100,
+  "auth": null,
+  "sensor": null,
+  "true_fall": 50,
+  "told_fall": 50,
+  "requests": 80,
+  "noise": 20,
+  "out": "results/age_sim_50",
+  "configs": "counter, certified age;counter, maximum age 0.5 s;counter, maximum age 2 s;counter, maximum age 5 s;counter, maximum age 10 s",
+  "config_list": [
+   "counter, certified age",
+   "counter, maximum age 0.5 s",
+   "counter, maximum age 2 s",
+   "counter, maximum age 5 s",
+   "counter, maximum age 10 s"
+  ]
+ },
+ "constants": {
+  "LIMIT": 2000,
+  "WINDOW_MS": 2000,
+  "DRIFT_PPM": 100,
+  "TAIL_MS": 100,
+  "ANCHOR_EVERY_S": 30.0
+ }
+}

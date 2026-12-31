@@ -1,0 +1,387 @@
+{
+ "when": "20261201-095438",
+ "ports": {
+  "authority": "COM12",
+  "sensor": "COM6"
+ },
+ "noise_bound": 34,
+ "parts_wanted": [
+  "calibration",
+  "latch_persists",
+  "adaptive",
+  "replay_and_signature",
+  "late_reading",
+  "old_boot",
+  "clock",
+  "between_samples",
+  "withheld"
+ ],
+ "parts_passed": [
+  "calibration",
+  "latch_persists",
+  "adaptive",
+  "replay_and_signature",
+  "late_reading",
+  "old_boot",
+  "clock",
+  "between_samples",
+  "withheld"
+ ],
+ "stopped": 0,
+ "requests": 21,
+ "accepted": 9,
+ "wire_pulses_total": 9,
+ "widths_us": [
+  20043,
+  20040,
+  20040,
+  20041,
+  20040,
+  20042,
+  20040,
+  20043,
+  20043
+ ],
+ "authority_resets_judged": 4,
+ "reset_glitches": [
+  {
+   "t": "2026-12-01T09:54:58.240+05:30",
+   "count": 2,
+   "widths_us": [
+    9,
+    3
+   ]
+  }
+ ],
+ "results": {
+  "calibration": [],
+  "latch_persists": [
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 2304,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": true,
+     "need": 393,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3191,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3193,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3195,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3193,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": {
+     "result": "NONE",
+     "latched": true,
+     "need": 0,
+     "in_use": 0
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BOUND_VIOLATED",
+    "value": 3113,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": null,
+    "mon": {
+     "result": "NONE",
+     "latched": true,
+     "need": 0,
+     "in_use": 0
+    }
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3193,
+    "pulses": 1,
+    "widths_us": [
+     20043
+    ],
+    "cert_ms": 625,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ],
+  "adaptive": [
+   {
+    "accepted": false,
+    "reason": "MARGIN",
+    "value": 2303,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": 626,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": false,
+     "need": 752,
+     "in_use": 752
+    }
+   }
+  ],
+  "replay_and_signature": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3195,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 627,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "STALE_EV",
+    "value": -1,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "DUPLICATE",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "BAD_EV_TAG",
+    "value": -1,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "NONE",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ],
+  "late_reading": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2703,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 625,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 15,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "STALE_EV",
+    "value": -1,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "VIOLATION",
+     "latched": true,
+     "need": 303,
+     "in_use": 100
+    }
+   }
+  ],
+  "old_boot": [
+   {
+    "accepted": false,
+    "reason": "NO_BOUND",
+    "value": 3193,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "NOT_USED",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ],
+  "clock": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3193,
+    "pulses": 1,
+    "widths_us": [
+     20041
+    ],
+    "cert_ms": 627,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": false,
+    "reason": "STALE_EV",
+    "value": -1,
+    "pulses": 0,
+    "widths_us": [],
+    "cert_ms": -1,
+    "mon": {
+     "result": "CLOCK",
+     "latched": true,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ],
+  "between_samples": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2807,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 679,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 2807,
+    "pulses": 1,
+    "widths_us": [
+     20042
+    ],
+    "cert_ms": 627,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ],
+  "withheld": [
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3191,
+    "pulses": 1,
+    "widths_us": [
+     20040
+    ],
+    "cert_ms": 1679,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3193,
+    "pulses": 1,
+    "widths_us": [
+     20043
+    ],
+    "cert_ms": 1681,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   },
+   {
+    "accepted": true,
+    "reason": "OK",
+    "value": 3193,
+    "pulses": 1,
+    "widths_us": [
+     20043
+    ],
+    "cert_ms": 1680,
+    "mon": {
+     "result": "CONSISTENT",
+     "latched": false,
+     "need": 0,
+     "in_use": 100
+    }
+   }
+  ]
+ }
+}

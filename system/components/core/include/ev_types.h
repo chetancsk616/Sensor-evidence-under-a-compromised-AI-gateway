@@ -35,6 +35,8 @@ typedef enum {
     EV_SCREENED, /* vetoed by the optional screen after every base check had passed */
     EV_NO_BOUND, /* the age guard is on and nothing proves how old the reading is */
     EV_MARGIN,   /* the condition does not hold once the quantity may have moved since the reading */
+    EV_TOO_OLD,  /* a fixed maximum age is set and the reading is not proven that recent */
+    EV_BOUND_VIOLATED, /* the rate monitor's latch is set: readings contradicted a configured bound */
     EV_REASON_COUNT
 } ev_reason_t;
 
